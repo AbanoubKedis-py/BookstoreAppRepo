@@ -1,0 +1,554 @@
+{% extends extend_template %}
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+{% load django_htmx %}
+
+{% comment %} Head part {% endcomment %}
+{% block add_new_style %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}" />
+<link rel="stylesheet" href="{% static '/css/arabic_css/login_signup_arabic.css' %}" />
+{% else %}
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}" />
+{% endif %}
+<link rel="stylesheet" href="{% static '/css/custom-select-tag.css' %}" />
+{% endblock  %}
+{% block web_title %}
+      <title>Book Store App| {% translate "Signup" %}</title>
+{% endblock %}
+
+
+{% comment %} Nav bar links left side {% endcomment %}
+{% block nav_link_1_home %}
+                  <div class="link-icon">
+                    <a href="{% url "BookstoreApp:home_page" %}">{{top_navbar_main_links_home}}</a>
+                  </div>
+{% endblock  %}
+
+
+{% block body %}
+{% include "app_templates/page_navigator.html" with navigation_pages=page_navigator %}
+<section class="singup-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        {% if messages %}
+          <div class="massages-to-user">
+            {% for message in messages  %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <div {% if message.extra_tags %} class="message_error message_body {{message.extra_tags}}" {% else %} class="message_error message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div {% if message.extra_tags %} class="message_success message_body {{message.extra_tags}}" {% else %} class="message_success message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div {% if message.extra_tags %} class="message_warning message_body {{message.extra_tags}}" {% else %} class="message_warning message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="body-form">
+          <form class="singuo-form-when-valid" action="{% url "Users:signup" %}" method="post">
+              {% csrf_token %}
+              <div class="input-sections">
+                <div class="section-title">
+                  <p>{{personal_data_field_set}}</p>
+                </div>
+                <div class="section-body-input">
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.username.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.username.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.username}}
+                      <label for="id_username" id="username_label_id">{{ form.username.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.username.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.username.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.username.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-frist-name" class="message-from-data-base"></div>
+                      {% if form.first_name.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.first_name.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.first_name }}
+                      <label for="id_first_name" class="label-of-signup-page">{{ form.first_name.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.first_name.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.first_name.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-first-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-first-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.first_name.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-first-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-first-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-middle-name" class="message-from-data-base"></div>
+                      {% if form.middle_name.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.middle_name.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.middle_name }}
+                      <label for="id_middle_name" class="label-of-signup-page">{{ form.middle_name.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.middle_name.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.middle_name.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-middle-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-middle-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.middle_name.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-middle-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-middle-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-last-name" class="message-from-data-base"></div>
+                      {% if form.last_name.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.last_name.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.last_name }}
+                      <label for="id_last_name" class="label-of-signup-page">{{ form.last_name.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.last_name.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.last_name.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-last-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-last-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.last_name.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-last-name correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-last-name wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <dir id="htmx-result-email-message" class="message-from-data-base"></dir>
+                      {% if form.email.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.email.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.email }}
+                      <label for="id_email" class="label-of-signup-page" class="label-of-signup-page">{{ form.email.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.email.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.email.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-email correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-email wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.email.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-email correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-email wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-phone-number" class="message-from-data-base"></div>
+                      {% if form.phone_number.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.phone_number.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.phone_number }}
+                      <label for="id_phone_number" class="label-of-signup-page">{{ form.phone_number.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.phone_number.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.phone_number.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-phone-number correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-phone-number wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.phone_number.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-phone-number correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-phone-number wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                      {% if form.gender.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.gender.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <label class="custom-select">
+                        {{form.gender.label}}
+                        {{form.gender}}
+                      </label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.gender.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.gender.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.gender.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="input-sections">
+                <div class="section-title">
+                  <p>{{password_fields}}</p>
+                </div>
+                <div class="section-body-input">
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-password1" class="message-from-data-base"></div>
+                      {% if form.password1.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.password1.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.password1 }}
+                      <label for="id_password1" class="label-of-signup-page">{{ form.password1.label }}</label>
+                    </div>
+                    <ul class="help_text_ul" >
+                      {% if form.password1.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.password1.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-password1 correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-password1 wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.password1.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-password1 correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-password1 wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message-for-password2" class="message-from-data-base"></div>
+                      {% if form.password2.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.password2.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      {{ form.password2 }}
+                      <label for="id_password2" class="label-of-signup-page">{{ form.password2.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.password2.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.password2.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}}
+                          <span class="correct-svg-for-password2 correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-password2 wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.password2.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-password2 correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-password2 wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="input-sections">
+                <div class="section-title">
+                  <p>{{to_be_vip_title}}</p>
+                </div>
+                <div class="section-body-input">
+                  <div class="input-external-frame">
+                    <div id="htmx-result-message-for-vip" class="message-from-data-base"></div>
+                      {% if form.vip_reader.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.vip_reader.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <div class="radio-row">
+                        <p>{{to_be_vip_subscribe}} |</p>
+                        {% for radio in form.vip_reader %}
+                        <div>{{radio}}</div>
+                        {% endfor %}
+                      </div>
+                      
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="policy-and-submit-button">
+                <p>{{privacy_and_policy_sentence}}</p>
+                <a href="{% url "Users:privacy-policy" %}">{{privacy_and_policy_sentence.translated_description}}</a>
+                {% if form.agree_to_policy.errors %}
+                <div class="error-message-for-checking animation-fade">
+                  <ul>
+                    {% for error in form.errors.errors %}
+                    <li>{{error}}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+                {% endif %}
+                {{form.agree_to_policy}}
+                <button type="submit" id="id_submit_button" class="btn_black_submit">{{signup_form_btn}}</button>
+              </div>
+              
+          </form>
+        </div>
+    </div>
+</section>
+{% endblock  %}
+
+{% block js_files %}
+<script src="{% static '/js/htmx.min.js' %}"></script>
+<script src="{% static '/js/verify_signup_fields.js' %}"></script>
+<script src="{% static '/js/message-in-app.js' %}"></script>
+<script src="{% static '/js/custom-select.js' %}"></script>
+{% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<h1>{{LANGUAGE_CODE}}</h1>
+<script src="{% static '/js/arabic_js/arabic_main.js' %}"></script>
+{% else %}
+<script src="{% static '/js/main.js' %}"></script>
+<h1>{{LANGUAGE_CODE}}</h1>
+{% endif %}
+{% endblock  %}

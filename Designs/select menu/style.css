@@ -1,0 +1,104 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+    width: 100vw;
+    min-height: 100vh;
+}
+
+
+body {
+    width: inherit;
+    min-height: inherit;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: 1348px;
+    min-height: inherit;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: antiquewhite;
+}
+
+form {
+    flex-basis: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.select-box {
+    width: 100%;
+    background-color: aqua;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.select-box > label {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    background-color: cadetblue;
+}
+
+.select-box > select {
+    width: 100%;
+    font-size: 1.6rem;
+    padding: 1rem 2rem;
+    border: 2px solid #cccccc;
+    transition: all 0.5s ease-in-out;
+    color: black;
+    border-radius: 1rem;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+}
+
+
+.select-box > select:hover {
+    border-color: #ff8e8e;
+    color: #f75454;
+}
+
+.select-box > select:focus {
+    border-color: #ff8e8e;
+    color: #f75454;
+}
+
+select::-ms-expand {
+    display: none; /* Hide the default arrow in Internet Explorer 10 and Internet Explorer 11 */
+}
+
+
+/* 
+option:hover {
+    background-color: #ff8e8e;
+    color: white;
+} */
+
+
+option:before {
+    content: ">";
+    font-size: 20px;
+    display: none;
+    padding-right: 10px;
+    padding-left: 5px;
+    color: #fff;
+}
+ 
+option:hover:before {
+    display: inline;
+}
+
+
+

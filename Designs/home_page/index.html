@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <!--Font Awesome Lib-->
+
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left_side">
+                <div class="list">
+                    <div class="logo">
+                        <a href="">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                width="170px" height="30px">
+                                <path fill-rule="evenodd" fill="rgb(25, 17, 11)"
+                                    d="M166.225,28.691 L165.065,15.398 L160.598,28.691 L158.229,28.691 L153.762,15.398 L152.590,28.691 L148.928,28.691 L150.405,11.052 L155.629,11.052 L159.389,22.124 L163.198,11.052 L168.422,11.052 L169.875,28.691 L166.225,28.691 ZM142.641,28.691 L138.051,20.928 L136.989,20.928 L136.989,28.691 L133.327,28.691 L133.327,11.052 L139.724,11.052 C140.692,11.052 141.546,11.189 142.287,11.461 C143.028,11.734 143.620,12.112 144.063,12.596 C144.507,13.081 144.840,13.636 145.064,14.263 C145.288,14.889 145.400,15.577 145.400,16.326 C145.400,17.506 145.078,18.472 144.436,19.225 C143.793,19.978 142.869,20.484 141.665,20.745 L146.975,28.691 L142.641,28.691 ZM141.896,16.204 C141.896,15.544 141.673,15.028 141.225,14.653 C140.777,14.279 140.086,14.092 139.150,14.092 L136.989,14.092 L136.989,18.303 L139.150,18.303 C140.981,18.303 141.896,17.603 141.896,16.204 ZM125.570,27.831 C124.206,28.567 122.666,28.936 120.949,28.936 C119.224,28.936 117.680,28.567 116.317,27.831 C114.953,27.094 113.881,26.034 113.100,24.651 C112.319,23.267 111.928,21.672 111.928,19.866 C111.928,18.051 112.319,16.454 113.100,15.074 C113.881,13.695 114.953,12.639 116.317,11.907 C117.680,11.174 119.224,10.808 120.949,10.808 C122.674,10.808 124.217,11.174 125.576,11.907 C126.935,12.639 128.005,13.695 128.786,15.074 C129.567,16.454 129.958,18.051 129.958,19.866 C129.958,21.672 129.567,23.267 128.786,24.651 C128.005,26.034 126.933,27.094 125.570,27.831 ZM124.807,15.715 C123.797,14.690 122.512,14.177 120.949,14.177 C119.387,14.177 118.101,14.690 117.092,15.715 C116.083,16.741 115.578,18.124 115.578,19.866 C115.578,21.616 116.083,23.005 117.092,24.034 C118.101,25.064 119.387,25.579 120.949,25.579 C122.512,25.579 123.797,25.064 124.807,24.034 C125.816,23.005 126.320,21.616 126.320,19.866 C126.320,18.124 125.816,16.741 124.807,15.715 ZM66.872,28.691 L61.391,21.196 L60.097,21.196 L60.097,28.691 L56.435,28.691 L56.435,11.052 L60.097,11.052 L60.097,17.986 L61.342,17.986 L66.872,11.052 L71.340,11.052 L64.504,19.487 L71.547,28.691 L66.872,28.691 ZM48.677,27.831 C47.314,28.567 45.774,28.936 44.057,28.936 C42.332,28.936 40.788,28.567 39.425,27.831 C38.061,27.094 36.989,26.034 36.208,24.651 C35.427,23.267 35.036,21.672 35.036,19.866 C35.036,18.051 35.427,16.454 36.208,15.074 C36.989,13.695 38.061,12.639 39.425,11.907 C40.788,11.174 42.332,10.808 44.057,10.808 C45.782,10.808 47.324,11.174 48.684,11.907 C50.043,12.639 51.113,13.695 51.894,15.074 C52.675,16.454 53.066,18.051 53.066,19.866 C53.066,21.672 52.675,23.267 51.894,24.651 C51.113,26.034 50.040,27.094 48.677,27.831 ZM47.915,15.715 C46.905,14.690 45.620,14.177 44.057,14.177 C42.495,14.177 41.209,14.690 40.200,15.715 C39.191,16.741 38.686,18.124 38.686,19.866 C38.686,21.616 39.191,23.005 40.200,24.034 C41.209,25.064 42.495,25.579 44.057,25.579 C45.620,25.579 46.905,25.064 47.915,24.034 C48.924,23.005 49.428,21.616 49.428,19.866 C49.428,18.124 48.924,16.741 47.915,15.715 ZM28.487,27.831 C27.124,28.567 25.584,28.936 23.867,28.936 C22.141,28.936 20.597,28.567 19.234,27.831 C17.871,27.094 16.799,26.034 16.018,24.651 C15.236,23.267 14.846,21.672 14.846,19.866 C14.846,18.051 15.236,16.454 16.018,15.074 C16.799,13.695 17.871,12.639 19.234,11.907 C20.597,11.174 22.141,10.808 23.867,10.808 C25.592,10.808 27.134,11.174 28.493,11.907 C29.852,12.639 30.922,13.695 31.704,15.074 C32.485,16.454 32.875,18.051 32.875,19.866 C32.875,21.672 32.485,23.267 31.704,24.651 C30.922,26.034 29.850,27.094 28.487,27.831 ZM27.724,15.715 C26.715,14.690 25.429,14.177 23.867,14.177 C22.304,14.177 21.018,14.690 20.009,15.715 C19.000,16.741 18.496,18.124 18.496,19.866 C18.496,21.616 19.000,23.005 20.009,24.034 C21.018,25.064 22.304,25.579 23.867,25.579 C25.429,25.579 26.715,25.064 27.724,24.034 C28.733,23.005 29.238,21.616 29.238,19.866 C29.238,18.124 28.733,16.741 27.724,15.715 ZM11.672,27.367 C10.736,28.250 9.361,28.691 7.546,28.691 L0.283,28.691 L0.283,11.052 L5.996,11.052 C7.875,11.052 9.314,11.478 10.311,12.328 C11.308,13.178 11.806,14.365 11.806,15.886 C11.806,16.676 11.633,17.374 11.287,17.980 C10.941,18.586 10.431,19.052 9.755,19.377 C11.969,19.988 13.076,21.445 13.076,23.748 C13.076,25.278 12.608,26.484 11.672,27.367 ZM7.827,14.647 C7.420,14.277 6.821,14.092 6.032,14.092 L3.811,14.092 L3.811,18.242 L6.191,18.242 C6.940,18.242 7.501,18.047 7.875,17.656 C8.250,17.266 8.437,16.753 8.437,16.118 C8.437,15.508 8.233,15.018 7.827,14.647 ZM8.876,21.709 C8.445,21.278 7.749,21.062 6.789,21.062 L3.811,21.062 L3.811,25.554 L6.862,25.554 C7.782,25.554 8.455,25.347 8.883,24.932 C9.310,24.517 9.523,23.988 9.523,23.345 C9.523,22.686 9.308,22.140 8.876,21.709 Z">
+                                </path>
+                                <path class="fill-primary" fill-rule="evenodd" fill="#F75454"
+                                    d="M105.996,23.499 C105.995,26.752 103.950,29.265 100.748,29.950 C100.713,29.958 100.681,29.983 100.647,30.000 C100.588,30.000 100.529,30.000 100.471,30.000 C100.467,28.585 100.460,27.171 100.466,25.756 C100.467,25.675 100.550,25.565 100.626,25.518 C101.352,25.068 101.714,24.425 101.711,23.571 C101.707,22.020 101.710,20.469 101.710,18.892 C103.133,18.892 104.546,18.892 105.996,18.892 C105.996,18.989 105.996,19.093 105.996,19.196 C105.996,20.630 105.997,22.065 105.996,23.499 ZM101.715,17.089 C101.715,15.990 101.683,14.917 101.724,13.847 C101.767,12.679 102.761,11.806 103.931,11.838 C105.060,11.869 105.978,12.794 105.993,13.940 C106.005,14.954 105.995,15.969 105.995,16.983 C105.995,17.011 105.987,17.040 105.980,17.089 C104.569,17.089 103.157,17.089 101.715,17.089 ZM96.421,29.234 C94.322,27.983 93.199,26.136 93.155,23.703 C93.108,21.138 93.145,18.571 93.146,16.005 C93.146,15.957 93.153,15.910 93.159,15.841 C94.572,15.841 95.976,15.841 97.426,15.841 C97.426,15.948 97.426,16.060 97.426,16.172 C97.426,18.602 97.430,21.031 97.423,23.461 C97.421,24.364 97.757,25.066 98.548,25.540 C98.629,25.589 98.688,25.740 98.689,25.844 C98.699,27.122 98.695,28.401 98.696,29.679 C98.696,29.786 98.703,29.893 98.707,30.000 C98.648,30.000 98.590,30.000 98.531,30.000 C97.799,29.823 97.075,29.624 96.421,29.234 ZM93.145,14.043 C93.145,13.935 93.145,13.823 93.145,13.711 C93.145,11.318 93.137,8.926 93.149,6.534 C93.154,5.625 92.818,4.928 92.023,4.460 C91.961,4.424 91.894,4.332 91.894,4.265 C91.886,2.850 91.888,1.436 91.888,0.000 C93.423,0.232 94.703,0.889 95.731,2.009 C96.833,3.209 97.413,4.630 97.421,6.261 C97.433,8.791 97.426,11.319 97.427,13.849 C97.427,13.906 97.421,13.964 97.416,14.043 C96.005,14.043 94.599,14.043 93.145,14.043 ZM89.588,4.782 C89.034,5.128 88.866,5.768 88.868,6.431 C88.875,8.061 88.870,9.692 88.869,11.322 C88.869,12.143 88.869,12.963 88.867,13.783 C88.867,13.869 88.857,13.954 88.851,14.051 C87.434,14.051 86.035,14.051 84.587,14.051 C84.587,13.958 84.587,13.866 84.587,13.774 C84.588,11.294 84.579,8.814 84.590,6.334 C84.605,3.158 86.853,0.543 90.000,0.018 C90.028,0.013 90.058,0.017 90.125,0.017 C90.125,0.639 90.125,1.243 90.125,1.848 C90.125,2.405 90.109,2.962 90.130,3.518 C90.149,4.032 90.126,4.447 89.588,4.782 ZM84.585,15.837 C86.015,15.837 87.420,15.837 88.868,15.837 C88.868,15.951 88.868,16.065 88.868,16.179 C88.868,18.608 88.849,21.039 88.873,23.468 C88.908,27.007 86.358,29.493 83.589,29.955 C83.552,29.961 83.518,29.985 83.482,30.000 C83.424,30.000 83.365,30.000 83.306,30.000 C83.310,28.634 83.319,27.268 83.313,25.902 C83.311,25.691 83.376,25.580 83.559,25.467 C84.268,25.031 84.587,24.371 84.587,23.549 C84.587,21.099 84.586,18.650 84.585,16.201 C84.585,16.085 84.585,15.970 84.585,15.837 ZM81.366,30.000 C80.875,29.844 80.360,29.740 79.897,29.524 C77.435,28.380 76.120,26.440 76.027,23.732 C75.974,22.192 76.017,20.649 76.016,19.107 C76.016,19.040 76.016,18.973 76.016,18.886 C77.447,18.886 78.859,18.886 80.303,18.886 C80.303,19.000 80.303,19.104 80.303,19.209 C80.303,20.663 80.308,22.117 80.302,23.571 C80.298,24.427 80.666,25.065 81.387,25.518 C81.463,25.566 81.547,25.675 81.547,25.756 C81.553,27.171 81.546,28.585 81.542,30.000 C81.484,30.000 81.425,30.000 81.366,30.000 ZM76.017,17.097 C76.017,16.540 76.017,15.997 76.017,15.453 C76.017,14.965 76.012,14.478 76.017,13.990 C76.030,12.831 76.911,11.892 78.032,11.838 C79.203,11.781 80.217,12.619 80.282,13.797 C80.341,14.885 80.294,15.978 80.294,17.097 C78.857,17.097 77.452,17.097 76.017,17.097 Z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="home">
+                        <div class="link">
+                            <a href="#">Home</a>
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" />
+                            </svg>
+                            <div class="drop-down-menu">
+                                <ul>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 2</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 1</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 3</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 4</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 5</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 6</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 7</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 8</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 9</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 10</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 11</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 12</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 13</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="categories">
+                        <div class="link">
+                            <a href="">Categories</a>
+                        </div>
+
+                    </div>
+
+                    <div class="shop">
+                        <div class="link">
+                            <a href="">Shop</a>
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" />
+                            </svg>
+                            <div class="drop-down-menu">
+                                <ul>
+                                    <li>
+                                        <div class="nested_link">
+                                            <a href="" class="drop-down-menu-list-link">Shop List</a>
+                                            <div class="svg">
+                                                <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                                <svg width="1em" height="2em" viewBox="-4.5 0 20 20" version="1.1"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                                                    <g id="Page-1" stroke="#19110B" stroke-width="1.2"
+                                                        fill="currentColor" fill-rule="evenodd">
+                                                        <g id="Dribbble-Light-Preview"
+                                                            transform="translate(-305.000000, -6679.000000)"
+                                                            fill="currentColor">
+                                                            <g id="icons" transform="translate(56.000000, 160.000000)">
+                                                                <path
+                                                                    d="M249.365851,6538.70769 L249.365851,6538.70769 C249.770764,6539.09744 250.426289,6539.09744 250.830166,6538.70769 L259.393407,6530.44413 C260.202198,6529.66364 260.202198,6528.39747 259.393407,6527.61699 L250.768031,6519.29246 C250.367261,6518.90671 249.720021,6518.90172 249.314072,6519.28247 L249.314072,6519.28247 C248.899839,6519.67121 248.894661,6520.31179 249.302681,6520.70653 L257.196934,6528.32352 C257.601847,6528.71426 257.601847,6529.34685 257.196934,6529.73759 L249.365851,6537.29462 C248.960938,6537.68437 248.960938,6538.31795 249.365851,6538.70769"
+                                                                    id="arrow_right-[#336]">
+
+                                                                </path>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </svg>
+                                            </div>
+                                            <div class="nested-drop-down-menu">
+                                                <ul>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop List
+                                                            v1</a></li>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop List
+                                                            v1</a></li>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop List
+                                                            v1</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="nested_link">
+                                            <a href="" class="drop-down-menu-list-link">Single Product</a>
+                                            <div class="svg">
+                                                <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                                <svg width="1em" height="2em" viewBox="-4.5 0 20 20" version="1.1"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                                                    <g id="Page-1" stroke="#19110B" stroke-width="1.2"
+                                                        fill="currentColor" fill-rule="evenodd">
+                                                        <g id="Dribbble-Light-Preview"
+                                                            transform="translate(-305.000000, -6679.000000)"
+                                                            fill="currentColor">
+                                                            <g id="icons" transform="translate(56.000000, 160.000000)">
+                                                                <path
+                                                                    d="M249.365851,6538.70769 L249.365851,6538.70769 C249.770764,6539.09744 250.426289,6539.09744 250.830166,6538.70769 L259.393407,6530.44413 C260.202198,6529.66364 260.202198,6528.39747 259.393407,6527.61699 L250.768031,6519.29246 C250.367261,6518.90671 249.720021,6518.90172 249.314072,6519.28247 L249.314072,6519.28247 C248.899839,6519.67121 248.894661,6520.31179 249.302681,6520.70653 L257.196934,6528.32352 C257.601847,6528.71426 257.601847,6529.34685 257.196934,6529.73759 L249.365851,6537.29462 C248.960938,6537.68437 248.960938,6538.31795 249.365851,6538.70769"
+                                                                    id="arrow_right-[#336]">
+
+                                                                </path>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </svg>
+                                            </div>
+                                            <div class="nested-drop-down-menu">
+                                                <ul>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop Single
+                                                            v1</a></li>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop Single
+                                                            v2</a></li>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop Single
+                                                            v3</a></li>
+                                                    <li><a href="" class="nested-drop-down-menu-list-link">Shop Single
+                                                            v4</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 3</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 4</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 5</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 6</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pages">
+                        <div class="link">
+                            <a href="">Pages</a>
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" />
+                            </svg>
+                            <div class="drop-down-menu">
+                                <div class="col col1-5">
+                                    <div class="row row1-1">
+                                        <h3>Home</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v1</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v2</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v3</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v4</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v5</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v6</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v7</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v8</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v9</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v10</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v11</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v12</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Home v13</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col col2-5">
+                                    <div class="row row1-2">
+                                        <h3>Single Product</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v1</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v2</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v3</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v4</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v5</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v6</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Single Product v6</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="row row2-2">
+                                        <h3>Shop Pages</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop Cart</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop Checkout</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop My account</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop Store Location</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col col3-5">
+                                    <div class="row row1-2">
+                                        <h3>Shop List</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v1</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v2</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v3</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v4</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v5</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v6</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v7</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v8</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Shop List v9</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="row row2-2">
+                                        <h3>Blog</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">Blog</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Blog Single</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col col4-5">
+                                    <div class="row row1-2">
+                                        <h3>Others</h3>
+                                        <ul>
+                                            <li class="big-drop-down-menu-links"><a href="">404</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">About Us</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Authors List</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Authors single</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Coming Soon</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Contact Us</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">FAQ</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Pricing Table</a></li>
+                                            <li class="big-drop-down-menu-links"><a href="">Terms and Conditions</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="row row2-2">
+                                        <a href="" class="btn-middle-pink">Buy Now</a><br>
+                                        <a href="" class="btn-middle-black">Documentation</a>
+                                    </div>
+                                </div>
+                                <div class="col col5-5">
+                                    <div class="row row1-2">
+                                        <p class="deal">Deals In</p>
+                                        <p>Books</p>
+                                        <small>Shop Now</small>
+                                    </div>
+                                    <div class="row row1-2">
+                                        <div class="img">
+                                            <img src="./images/megamenu.png" alt="book-image">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog">
+                        <div class="link">
+                            <a href="">Blog</a>
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" />
+                            </svg>
+                            <div class="drop-down-menu">
+                                <ul>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 1</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 2</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 3</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 4</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 5</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 6</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="others">
+                        <div class="link">
+                            <a href="">Others</a>
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" />
+                            </svg>
+                            <div class="drop-down-menu">
+                                <ul>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 1</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 2</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 3</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 4</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 5</a></li>
+                                    <li><a href="" class="drop-down-menu-list-link">Home 6</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="right_side">
+                <div class="search-bar">
+                    <div class="form">
+                        <form action="">
+                            <button type="submit">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                                    <path fill="none" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="2"
+                                        d="m21 21l-4.343-4.343m0 0A8 8 0 1 0 5.343 5.343a8 8 0 0 0 11.314 11.314" />
+                                </svg>
+                            </button>
+                            <div class="input">
+                                <input type="text" name="home-search" id="home-search" placeholder="Search In Bookstor">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="header-icon-box">
+                    <div class="icons icon-location">
+                        <a href="" class="header-icons-links">
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg fill="currentColor" width="1em" height="1em" stroke="currentColor" stroke-width="1"
+                                viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M16.114-0.011c-6.559 0-12.114 5.587-12.114 12.204 0 6.93 6.439 14.017 10.77 18.998 0.017 0.020 0.717 0.797 1.579 0.797h0.076c0.863 0 1.558-0.777 1.575-0.797 4.064-4.672 10-12.377 10-18.998 0-6.618-4.333-12.204-11.886-12.204zM16.515 29.849c-0.035 0.035-0.086 0.074-0.131 0.107-0.046-0.032-0.096-0.072-0.133-0.107l-0.523-0.602c-4.106-4.71-9.729-11.161-9.729-17.055 0-5.532 4.632-10.205 10.114-10.205 6.829 0 9.886 5.125 9.886 10.205 0 4.474-3.192 10.416-9.485 17.657zM16.035 6.044c-3.313 0-6 2.686-6 6s2.687 6 6 6 6-2.687 6-6-2.686-6-6-6zM16.035 16.044c-2.206 0-4.046-1.838-4.046-4.044s1.794-4 4-4c2.207 0 4 1.794 4 4 0.001 2.206-1.747 4.044-3.954 4.044z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="icons icon-white-list">
+                        <a href="" class="header-icons-links">
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" fill="transparent"
+                                    d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="icons icon-account">
+                        <a href="" class="header-icons-links">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
+                                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="32"
+                                    d="M344 144c-3.92 52.87-44 96-88 96s-84.15-43.12-88-96c-4-55 35-96 88-96s92 42 88 96" />
+                                <path fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"
+                                    d="M256 304c-87 0-175.3 48-191.64 138.6C62.39 453.52 68.57 464 80 464h352c11.44 0 17.62-10.48 15.65-21.4C431.3 352 343 304 256 304Z" />
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="icons icon-cart">
+                        <a href="" class="header-icons-links">
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M8.4179 3.25077C8.69861 2.65912 9.30146 2.25 9.99986 2.25H13.9999C14.6983 2.25 15.3011 2.65912 15.5818 3.25077C16.2654 3.25574 16.7981 3.28712 17.2737 3.47298C17.8418 3.69505 18.3361 4.07255 18.6998 4.5623C19.0667 5.05639 19.2389 5.68968 19.476 6.56133C19.4882 6.60604 19.5005 6.65137 19.513 6.69735L20.1039 8.86428C20.4914 9.06271 20.8304 9.32993 21.1133 9.6922C21.7353 10.4888 21.8454 11.4377 21.7348 12.5261C21.6274 13.5822 21.2949 14.9122 20.8787 16.577L20.8523 16.6824C20.5891 17.7352 20.3755 18.59 20.1213 19.2572C19.8563 19.9527 19.5199 20.5227 18.9653 20.9558C18.4107 21.3888 17.7761 21.5769 17.0371 21.6653C16.3282 21.75 15.4472 21.75 14.362 21.75H9.63771C8.55255 21.75 7.67147 21.75 6.96266 21.6653C6.22365 21.5769 5.58901 21.3888 5.03439 20.9558C4.47977 20.5227 4.14337 19.9527 3.8784 19.2572C3.62426 18.5901 3.41058 17.7353 3.1474 16.6825L3.121 16.5769C2.70479 14.9121 2.37229 13.5822 2.26492 12.5261C2.15427 11.4377 2.26442 10.4888 2.88642 9.6922C3.16927 9.32993 3.50834 9.06271 3.89582 8.86428L4.48667 6.69735C4.49921 6.65137 4.51154 6.60604 4.5237 6.56134C4.76077 5.68968 4.93302 5.05639 5.29995 4.5623C5.66367 4.07255 6.15788 3.69505 6.72607 3.47298C7.20162 3.28712 7.73436 3.25574 8.4179 3.25077ZM8.41931 4.75219C7.75748 4.75888 7.4919 4.78416 7.2721 4.87007C6.96615 4.98964 6.70003 5.19291 6.50419 5.45662C6.32808 5.69376 6.22474 6.02508 5.93384 7.09195L5.58026 8.38869C6.61806 8.24996 7.95786 8.24998 9.62247 8.25H14.3772C16.0419 8.24998 17.3817 8.24996 18.4195 8.38869L18.0659 7.09194C17.775 6.02508 17.6716 5.69377 17.4955 5.45663C17.2997 5.19291 17.0336 4.98964 16.7276 4.87007C16.5078 4.78416 16.2422 4.75888 15.5804 4.75219C15.2991 5.34225 14.6971 5.75 13.9999 5.75H9.99986C9.30262 5.75 8.70062 5.34225 8.41931 4.75219ZM9.99986 3.75C9.86179 3.75 9.74986 3.86193 9.74986 4C9.74986 4.13807 9.86179 4.25 9.99986 4.25H13.9999C14.1379 4.25 14.2499 4.13807 14.2499 4C14.2499 3.86193 14.1379 3.75 13.9999 3.75H9.99986ZM5.69971 9.88649C4.78854 10.0183 4.34756 10.2582 4.06873 10.6153C3.78989 10.9725 3.66411 11.4584 3.75723 12.3744C3.85233 13.3099 4.15656 14.5345 4.59127 16.2733C4.86853 17.3824 5.06163 18.1496 5.28013 18.7231C5.49144 19.2778 5.69835 19.5711 5.95751 19.7735C6.21667 19.9758 6.5514 20.1054 7.14076 20.1759C7.75015 20.2488 8.54133 20.25 9.68452 20.25H14.3152C15.4584 20.25 16.2496 20.2488 16.859 20.1759C17.4483 20.1054 17.783 19.9758 18.0422 19.7735C18.3014 19.5711 18.5083 19.2778 18.7196 18.7231C18.9381 18.1496 19.1312 17.3824 19.4084 16.2733C19.8432 14.5345 20.1474 13.3099 20.2425 12.3744C20.3356 11.4584 20.2098 10.9725 19.931 10.6153C19.6522 10.2582 19.2112 10.0183 18.3 9.88649C17.3694 9.75187 16.1075 9.75 14.3152 9.75H9.68452C7.89217 9.75 6.63034 9.75187 5.69971 9.88649Z"
+                                        fill="currentColor"></path>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+        <div class="slider">
+            <div class="container">
+                <div class="slider-header">
+                    <div class="slider-text">
+                        <small>
+                            THE BOOKWORM EDITORS
+                        </small>
+                        <span class="span-normal">
+                            Featured Books of the
+                        </span>
+                        <span class="span-bold">February</span><br>
+                        <a href="" class="btn btn-black">See More</a>
+                    </div>
+                    <div class="slider-images">
+                        <img src="./images/img1-12.png" alt="slider-image">
+                    </div>
+                </div>
+                <div class="slider-dots">
+                    <!-- <h1>hallo</h1> -->
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="book-categories">
+            <div class="container">
+                <div class="section-title">
+                    <div class="col col1-2">
+                        <h1>Featured Categories</h1>
+                        <a href="">All Categories
+                            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg width="1em" height="2em" viewBox="-4.5 0 20 20" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g id="Page-1" stroke="#19110B" stroke-width="0" fill="currentColor"
+                                    fill-rule="evenodd">
+                                    <g id="Dribbble-Light-Preview" transform="translate(-305.000000, -6679.000000)"
+                                        fill="currentColor">
+                                        <g id="icons" transform="translate(56.000000, 160.000000)">
+                                            <path
+                                                d="M249.365851,6538.70769 L249.365851,6538.70769 C249.770764,6539.09744 250.426289,6539.09744 250.830166,6538.70769 L259.393407,6530.44413 C260.202198,6529.66364 260.202198,6528.39747 259.393407,6527.61699 L250.768031,6519.29246 C250.367261,6518.90671 249.720021,6518.90172 249.314072,6519.28247 L249.314072,6519.28247 C248.899839,6519.67121 248.894661,6520.31179 249.302681,6520.70653 L257.196934,6528.32352 C257.601847,6528.71426 257.601847,6529.34685 257.196934,6529.73759 L249.365851,6537.29462 C248.960938,6537.68437 248.960938,6538.31795 249.365851,6538.70769"
+                                                id="arrow_right-[#336]">
+
+                                            </path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col1-5">
+                        <a class="card" href="">
+                            <div class="img">
+                                <svg fill="currentColor" stroke="currentColor" stroke-width="1" version="1.1"
+                                    id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="1em" height="1em"
+                                    viewBox="0 0 92 92" enable-background="new 0 0 92 92" xml:space="preserve">
+                                    <path id="XMLID_1952_" d="M91.7,25.4l-9.5,45.8c-0.3,1.4-1.5,2.4-2.9,2.4c-0.2,0-0.4,0-0.6-0.1c-1.6-0.3-2.7-1.9-2.3-3.5l8.9-42.8
+	L27.9,15.5l-1.4,6.4c-0.4,1.6-2,2.6-3.6,2.3c-1.6-0.4-2.6-2-2.3-3.6l2.1-9.3c0.4-1.6,1.9-2.6,3.5-2.3l63.2,12.8
+	c0.8,0.2,1.5,0.6,1.9,1.3C91.7,23.8,91.8,24.6,91.7,25.4z M73,80c0,2.2-1.8,4-4,4H4c-2.2,0-4-1.8-4-4V31c0-2.2,1.8-4,4-4h65
+	c2.2,0,4,1.8,4,4V80z M8,35v24.7L24.9,46c1.3-1.1,3.4-1.1,4.7,0.1l19,16.8l7.9-6.8c1.3-1.1,2.8-1.1,4.1,0l3.3,3.4V35H8z M64,76v-7.3
+	l-5.6-5.3l-7.6,6.8c-1.3,1.1-3.2,1.1-4.5,0L27,53.3L8,68.8V76H64z M47.4,51.3c3.4,0,6.1-2.7,6.1-6.1c0-3.4-2.8-6.1-6.1-6.1
+	c-3.4,0-6.1,2.7-6.1,6.1C41.2,48.5,44,51.3,47.4,51.3z" />
+                                </svg>
+                            </div>
+                            <div class="title">Arts & Photography</div>
+                            <small>Shop Now</small>
+                        </a>
+                    </div>
+                    <div class="col col2-5">
+                        <a class="card" href="">
+                            <div class="img">
+                                <?xml version="1.0" encoding="utf-8"?>
+
+                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                <svg width="1em" height="1em" viewBox="0 -4.83 52 52"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <g id="Group_49" data-name="Group 49" transform="translate(-788.946 -1785.428)">
+                                        <path id="Path_131" data-name="Path 131"
+                                            d="M814.946,1793.095a24,24,0,0,0-24,24h48A24,24,0,0,0,814.946,1793.095Z"
+                                            fill="transparent" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="4" />
+                                        <line id="Line_51" data-name="Line 51" x2="48"
+                                            transform="translate(790.946 1825.761)" fill="transparent"
+                                            stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="4" />
+                                        <line id="Line_52" data-name="Line 52" y2="5.667"
+                                            transform="translate(814.946 1787.428)" fill="transparent"
+                                            stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="4" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="title">Food & Drink</div>
+                            <small>Shop Now</small>
+                        </a>
+                    </div>
+                    <div class="col col3-5">
+                        <a class="card" href="">
+                            <div class="img">
+                                <?xml version="1.0" encoding="iso-8859-1"?>
+                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                <!DOCTYPE svg
+                                    PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+                                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="1emn" height="1em"
+                                    viewBox="0 0 46.117 46.117" xml:space="preserve">
+                                    <g>
+                                        <g>
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M10.396,34.525c-0.747-2.512-3.386-3.951-5.906-3.213c-2.523,0.737-3.971,3.386-3.229,5.909
+			c0.035,0.124,1.801,6.095,2.452,8.294c0.131,0.442,0.598,0.697,1.04,0.567c2.201-0.639,8.182-2.376,8.306-2.413
+			c2.524-0.738,3.972-3.387,3.23-5.908C15.55,35.242,12.914,33.8,10.396,34.525z" />
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M30.601,18.271c-2.81-1.95-6.663-1.258-8.623,1.54c-2.812-1.937-6.666-1.237-8.617,1.573
+			c-1.956,2.813-1.256,6.682,1.56,8.635c0.138,0.097,6.813,4.706,9.273,6.403c0.494,0.343,1.177,0.22,1.519-0.274
+			c1.709-2.448,6.353-9.104,6.447-9.242C34.115,24.093,33.416,20.222,30.601,18.271z" />
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M43.004,32.912c-1.859-1.29-4.41-0.832-5.708,1.021c-1.861-1.283-4.413-0.819-5.704,1.04
+			c-1.296,1.861-0.832,4.424,1.032,5.718c0.092,0.062,4.51,3.115,6.139,4.238c0.327,0.227,0.779,0.146,1.006-0.183
+			c1.133-1.62,4.204-6.024,4.269-6.118C45.331,36.766,44.869,34.203,43.004,32.912z" />
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M2.429,17.762c0.07,0.049,3.479,2.403,4.735,3.27c0.252,0.175,0.601,0.112,0.775-0.14c0.873-1.25,3.243-4.648,3.292-4.72
+			c0.999-1.438,0.643-3.414-0.796-4.41C9,10.767,7.033,11.12,6.032,12.549c-1.436-0.989-3.404-0.632-4.4,0.803
+			C0.633,14.788,0.99,16.764,2.429,17.762z" />
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M18.655,12.164c0.184,0.337,0.607,0.464,0.945,0.28c1.678-0.904,6.235-3.361,6.329-3.414
+			c1.925-1.042,2.641-3.448,1.595-5.37c-1.04-1.918-3.436-2.631-5.355-1.6c-1.046-1.912-3.445-2.621-5.363-1.581
+			c-1.924,1.041-2.637,3.446-1.593,5.37C15.262,5.944,17.74,10.489,18.655,12.164z" />
+                                            <path fill="transparent" stroke="currentColor" stroke-width="2" d="M38.909,21.056c0.213,0.229,0.576,0.243,0.805,0.029c1.143-1.062,4.246-3.948,4.31-4.009
+			c1.308-1.222,1.379-3.276,0.154-4.58c-1.219-1.304-3.264-1.375-4.569-0.163c-1.223-1.298-3.27-1.365-4.573-0.146
+			c-1.311,1.222-1.376,3.273-0.155,4.58C34.94,16.831,37.84,19.92,38.909,21.056z" />
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="title">Romance</div>
+                            <small>Shop Now</small>
+                        </a>
+                    </div>
+                    <div class="col col4-5">
+                        <a class="card" href="">
+                            <div class="img">
+                                <?xml version="1.0" encoding="iso-8859-1"?>
+                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                <!DOCTYPE svg
+                                    PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+                                <svg fill="transparent" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="1em" height="1em"
+                                    viewBox="0 0 50 50" xml:space="preserve">
+                                    <g>
+                                        <g>
+                                            <path fill="currentColor" d="M46.966,23.345c0-3.814-3.115-6.92-6.931-6.92s-6.933,3.105-6.933,6.92c0,3.435,2.496,6.267,5.769,6.813v7.267
+			c0,5.664-4.597,10.261-10.261,10.261c-5.664,0-10.262-4.598-10.262-10.261L18.323,29.1c2.686-0.358,5.311-1.929,7.646-4.612
+			c0.343-0.394,0.447-0.902,0.388-1.387c3.052-4.035,4.945-9.53,4.945-13.754c0-6.521-2.922-7.198-7.754-8.304l-0.007-0.012
+			C23.244,0.433,22.644,0,21.917,0c-1.021,0-1.849,0.827-1.849,1.836c0,1.021,0.827,1.848,1.849,1.848
+			c0.404,0,0.783-0.168,1.084-0.407l0.043,0.016c4.691,1.077,5.957,1.369,5.957,6.054c0,3.715-1.758,8.69-4.445,12.282
+			c-0.445,0.026-0.885,0.222-1.214,0.588c-1.373,1.589-3.567,3.491-6.159,3.491c-2.59,0-4.782-1.884-6.155-3.469
+			c-0.33-0.366-0.769-0.562-1.211-0.587c-2.694-3.605-4.456-8.586-4.456-12.306c0-4.688,1.245-4.979,5.965-6.056l0.016-0.015
+			c0.324,0.239,0.677,0.408,1.107,0.408c1.021,0,1.848-0.828,1.848-1.848C14.296,0.827,13.47,0,12.448,0
+			c-0.729,0-1.328,0.433-1.646,1.029L10.798,1.03C5.961,2.146,3.034,2.811,3.034,9.347c0,4.228,1.9,9.743,4.979,13.777
+			c-0.059,0.485,0.046,0.994,0.389,1.387c2.333,2.665,4.933,4.23,7.616,4.589l0.003,8.324C16.022,44.359,21.676,50,28.61,50
+			c6.934,0,12.564-5.641,12.564-12.576v-7.267C44.446,29.611,46.966,26.779,46.966,23.345z M40.035,27.975
+			c-2.543,0-4.63-2.074-4.63-4.628c0-2.544,2.087-4.617,4.63-4.617s4.606,2.073,4.606,4.617
+			C44.642,25.9,42.578,27.975,40.035,27.975z" />
+                                            <path fill="currentColor" d="M40.035,19.891c-1.91,0-3.466,1.545-3.466,3.455c0,1.921,1.556,3.464,3.466,3.464c1.909,0,3.466-1.543,3.466-3.464
+			C43.501,21.436,41.944,19.891,40.035,19.891z" />
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="title">Health</div>
+                            <small>Shop Now</small>
+                        </a>
+                    </div>
+                    <div class="col col5-5">
+                        <a class="card" href="">
+                            <div class="img">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M21 5v2H3V5zM3 17h9v-2H3zm0-5h18v-2H3zm15 2a2 2 0 1 1 0 4c-1.11 0-2-.89-2-2s.9-2 2-2m-4 8v-1c0-1.1 1.79-2 4-2s4 .9 4 2v1z" />
+                                </svg>
+                            </div>
+                            <div class="title">Biography</div>
+                            <small>Shop Now</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bestselling">
+            <div class="container">
+                <div class="slider-buttons">
+                    <div class="slider-btn right">
+                        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <svg width="1em" height="1em" viewBox="-4.5 0 20 20" version="1.1"
+                            xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                            <g id="Page-1" stroke="#19110B" stroke-width="0" fill="currentColor" fill-rule="evenodd">
+                                <g id="Dribbble-Light-Preview" transform="translate(-305.000000, -6679.000000)"
+                                    fill="currentColor">
+                                    <g id="icons" transform="translate(56.000000, 160.000000)">
+                                        <path
+                                            d="M249.365851,6538.70769 L249.365851,6538.70769 C249.770764,6539.09744 250.426289,6539.09744 250.830166,6538.70769 L259.393407,6530.44413 C260.202198,6529.66364 260.202198,6528.39747 259.393407,6527.61699 L250.768031,6519.29246 C250.367261,6518.90671 249.720021,6518.90172 249.314072,6519.28247 L249.314072,6519.28247 C248.899839,6519.67121 248.894661,6520.31179 249.302681,6520.70653 L257.196934,6528.32352 C257.601847,6528.71426 257.601847,6529.34685 257.196934,6529.73759 L249.365851,6537.29462 C248.960938,6537.68437 248.960938,6538.31795 249.365851,6538.70769"
+                                            id="arrow_right-[#336]">
+
+                                        </path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="slider-btn left">
+                        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <svg width="1em" height="1em" viewBox="-4.5 0 20 20" version="1.1"
+                            xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+                            <title>arrow_left [#335]</title>
+                            <desc>Created with Sketch.</desc>
+                            <defs>
+
+                            </defs>
+                            <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <g id="Dribbble-Light-Preview" transform="translate(-345.000000, -6679.000000)"
+                                    fill="currentColor">
+                                    <g id="icons" transform="translate(56.000000, 160.000000)">
+                                        <path
+                                            d="M299.633777,6519.29231 L299.633777,6519.29231 C299.228878,6518.90256 298.573377,6518.90256 298.169513,6519.29231 L289.606572,6527.55587 C288.797809,6528.33636 288.797809,6529.60253 289.606572,6530.38301 L298.231646,6538.70754 C298.632403,6539.09329 299.27962,6539.09828 299.685554,6538.71753 L299.685554,6538.71753 C300.100809,6538.32879 300.104951,6537.68821 299.696945,6537.29347 L291.802968,6529.67648 C291.398069,6529.28574 291.398069,6528.65315 291.802968,6528.26241 L299.633777,6520.70538 C300.038676,6520.31563 300.038676,6519.68305 299.633777,6519.29231"
+                                            id="arrow_left-[#335]">
+
+                                        </path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="section-title">
+                    <div class="col col1-2">
+                        <h1>Bestselling Books</h1>
+                        <a href="">View All
+                            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg width="1em" height="2em" viewBox="-4.5 0 20 20" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g id="Page-1" stroke="#19110B" stroke-width="0" fill="currentColor"
+                                    fill-rule="evenodd">
+                                    <g id="Dribbble-Light-Preview" transform="translate(-305.000000, -6679.000000)"
+                                        fill="currentColor">
+                                        <g id="icons" transform="translate(56.000000, 160.000000)">
+                                            <path
+                                                d="M249.365851,6538.70769 L249.365851,6538.70769 C249.770764,6539.09744 250.426289,6539.09744 250.830166,6538.70769 L259.393407,6530.44413 C260.202198,6529.66364 260.202198,6528.39747 259.393407,6527.61699 L250.768031,6519.29246 C250.367261,6518.90671 249.720021,6518.90172 249.314072,6519.28247 L249.314072,6519.28247 C248.899839,6519.67121 248.894661,6520.31179 249.302681,6520.70653 L257.196934,6528.32352 C257.601847,6528.71426 257.601847,6529.34685 257.196934,6529.73759 L249.365851,6537.29462 C248.960938,6537.68437 248.960938,6538.31795 249.365851,6538.70769"
+                                                id="arrow_right-[#336]">
+
+                                            </path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col1-5"></div>
+                    <div class="col col2-5"></div>
+                    <div class="col col3-5"></div>
+                    <div class="col col4-5"></div>
+                    <div class="col col5-5"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

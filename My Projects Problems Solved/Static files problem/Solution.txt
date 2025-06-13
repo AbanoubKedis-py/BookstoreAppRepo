@@ -1,0 +1,44 @@
+When the Django is in the development mode (DEBUG == True => in project settings file)
+The Django load the static files from the STATICFILES_DIRS list inside the project setting files.
+
+But when we change to production mode (DEBUG == False => in project settings file)
+We should create a root directory for the all static Django file, this root dir  should be saved in that settings variable 
+STATIC_ROOT = os.path.join(BASE_DIR, "STATIC_ROOT") like that
+					|-> the static root directory name
+
+Note you should do this transformation like that
+1) add create static root dir
+2) add  the created static root to the Django projects settings file like that:
+	if DEBUG:
+    		STATICFILES_DIRS = [
+        		BASE_DIR / "BookstoreApp/static",
+        		BASE_DIR / "Payments/static",
+        		BASE_DIR / "Users/static",
+        		BASE_DIR / "BooksStoreProjectSetting/static",
+        
+    		]
+	else:
+    		STATIC_ROOT = os.path.join(BASE_DIR, "STATIC_ROOT")
+3)  update the root url.py file exists in the project dir like that
+	from django.urls import re_path
+	from django.views.static import serve
+	from django.conf import settings
+
+	if settings.DEBUG:
+    		urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+	else:
+    		urlpatterns += [
+        	re_path(r'^media/(?P<path>.*)$', serve,{'document_root': settings.MEDIA_ROOT}),
+        	re_path(r'^static/(?P<path>.*)$', serve,{'document_root': settings.STATIC_ROOT}),
+    	]
+
+4) if you added a url.py file to each Django app, and inside it you specify  that the static file we loaded from STATICFILES_DIR
+   You should add that part under a DEBUG condition like that:
+	if settings.DEBUG:
+    		urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[3])
+	
+
+to make Django collect all static files from all apps use the following command
+"py manage.py collectstatic"
+
+useful link: https://stackoverflow.com/questions/78389355/how-do-i-setup-django-to-generate-multiple-static-root-deployment-directorie 

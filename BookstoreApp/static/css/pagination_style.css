@@ -1,0 +1,62 @@
+.pagination {
+    width: min(700px,90%);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0rem 3.4rem;
+    margin: 3rem 0;
+}
+
+
+.pagination > .pagination-list {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+
+}
+
+.pagination > .pagination-list > .pagination-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagination > .pagination-list > .pagination-item > span{
+    width: 5px;
+    height: 5px;
+    background-color: var(--secondary);
+    margin: 0 3px;
+    border-radius: 5px;
+    cursor: context-menu;
+}
+
+.pagination > .pagination-list > .pagination-item > a {
+    height: 38px;
+    min-width: 38px;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem; /* font size to be modified */
+    font-weight: bold;
+    color: var(--secondary);
+    margin: 0 0.3rem 0.6rem 0.3rem;
+    padding: 0 1.6rem;
+    border-radius: 38px;
+    border: 1.6px solid var(--primary);
+    transition: all 0.3s ease-in-out;
+
+}
+
+.pagination > .pagination-list > .pagination-item > a:hover {
+    color: var(--white);
+    background-color: var(--primary);
+}
+
+.pagination > .pagination-list > .pagination-item > .current_page {
+    color: var(--white) !important;
+    background-color: var(--primary);
+}

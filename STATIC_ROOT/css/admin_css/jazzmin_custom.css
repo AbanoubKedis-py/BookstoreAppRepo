@@ -1,0 +1,628 @@
+/* arabic rtl design */
+/* fro home page */
+html[dir="rtl"] .navbar-nav{
+    justify-content: flex-end; 
+    padding-inline-start: 0 !important; 
+    padding-inline-end: 40px;
+}
+
+html[dir="rtl"] .brand-link{
+    display:flex;
+}
+html[dir="rtl"] .nav-pills{
+    padding-inline-start:0 !important; 
+    padding-inline-end: 40px;
+    
+}
+html[dir="rtl"] .nav-item{
+    text-align:right;
+}
+html[dir="rtl"] .nav-header{
+    text-align:right;
+}
+
+html[dir="rtl"] .ml-auto{
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    align-self: flex-start;
+    padding-left: 0 !important;
+    padding-right: 40px !important;
+}
+html[dir="rtl"] .input-group{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .col-12.col-md-auto.d-flex.flex-grow-1.align-items-center > h1{
+    border-right: none !important;
+    border-left: 1px solid #dee2e6 !important;
+    margin: 0 0 0 16px !important;
+    padding: 0 0 0 16px !important;
+}
+html[dir="rtl"] .col-12.col-md-auto.d-flex.flex-grow-1.align-items-center > .breadcrumb > .breadcrumb-item{
+    padding-left: 8px;
+    position: relative;
+    margin-left: 8px;
+}
+
+html[dir="rtl"] .col-12.col-md-auto.d-flex.flex-grow-1.align-items-center > .breadcrumb > .breadcrumb-item::before {
+    position: absolute;
+    right: -8px;
+    padding: 0;
+}
+html[dir="rtl"] .card-header {
+    text-align: right;
+}
+html[dir="rtl"] .card-body {
+    text-align: right;
+}
+
+html[dir="rtl"] .card-body > table > tbody > tr > td:last-child {
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+}
+html[dir="rtl"] .card-body .btn-group{
+    display: flex;
+    flex-direction: row-reverse;
+}
+html[dir="rtl"] #recent-actions-module > h4{
+    text-align: right;
+}
+
+html[dir="rtl"] .timeline::before{
+    left: auto !important;
+    right: 0px !important;
+}
+
+html[dir="rtl"] .timeline>div>.fas{
+    left: auto !important;
+    right: -23px !important;
+}
+html[dir="rtl"] .timeline>div>.fa{
+    left: auto !important;
+    right: -23px !important;
+    top: -2px !important;
+
+}
+
+html[dir="rtl"] .timeline-item{
+ text-align: right;
+}
+html[dir="rtl"] .timeline-item > .time{
+ float: left;
+ display: flex;
+ flex-direction: row-reverse;
+ align-items: center;
+
+}
+html[dir="rtl"] .timeline-item > .time > i {
+    padding: 0 5px;
+}
+  
+html[dir="rtl"] .layout-top-nav .wrapper .content-wrapper,
+html[dir="rtl"] .layout-top-nav .wrapper .main-header,
+html[dir="rtl"] .layout-top-nav .wrapper .main-footer {
+  margin-right: 0 !important;
+}
+
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .content-wrapper, 
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .content-wrapper::before,
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .main-footer,
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .main-footer::before,
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .main-header,
+html[dir="rtl"] body.sidebar-collapse:not(.sidebar-mini-xs):not(.sidebar-mini-md):not(.sidebar-mini) .main-header::before {
+  margin-right: 0 !important;
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper,
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-footer,
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-header {
+    transition: margin-right 0.3s ease-in-out;
+    margin-right: 250px;
+    margin-left: 0px;
+  }
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-collapse body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper, 
+  html[dir="rtl"] .sidebar-collapse body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-footer, 
+  html[dir="rtl"] .sidebar-collapse body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-header {
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper,
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-footer,
+  html[dir="rtl"] body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-header {
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-mini-md .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-md .main-footer,
+  html[dir="rtl"] .sidebar-mini-md .main-header {
+    transition-delay: 0.3s;
+    transition: margin-right 0.3s ease-in-out;
+    margin-right: 250px !important;
+    background-color: red;
+  }
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-collapse .sidebar-mini-md .content-wrapper, .sidebar-collapse
+  .sidebar-mini-md .main-footer, .sidebar-collapse
+  .sidebar-mini-md .main-header {
+    margin-right: 4.6rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[dir="rtl"] .sidebar-mini-md .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-md .main-footer,
+  html[dir="rtl"] .sidebar-mini-md .main-header {
+    margin-right: 4.6rem !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html[dir="rtl"] .sidebar-mini-md .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-md .main-footer,
+  html[dir="rtl"] .sidebar-mini-md .main-header {
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-mini-xs .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-xs .main-footer,
+  html[dir="rtl"] .sidebar-mini-xs .main-header {
+    transition: margin-right 0.3s ease-in-out !important;;
+    margin-right: 250px !important;
+  }
+}
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-collapse .sidebar-mini-xs .content-wrapper, 
+  html[dir="rtl"] .sidebar-collapse .sidebar-mini-xs .main-footer, 
+  html[dir="rtl"] .sidebar-collapse .sidebar-mini-xs .main-header {
+    margin-right: 4.6rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[dir="rtl"] .sidebar-mini-xs .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-xs .main-footer,
+  html[dir="rtl"] .sidebar-mini-xs .main-header {
+    margin-right: 4.6rem !important;
+  }
+  
+  html[dir="rtl"] .sidebar-collapse .main-sidebar, 
+  html[dir="rtl"] .sidebar-collapse .main-sidebar::before {
+  margin-right: -250px !important;
+  margin-left: 0px !important;
+}
+}
+
+html[dir="rtl"] .main-sidebar, 
+html[dir="rtl"] .main-sidebar::before {
+  transition: margin-right 0.4s ease-in-out, width 0.4s ease-in-out;
+  width: 250px;
+}
+
+
+@media (min-width: 992px) {
+  html[dir="rtl"] .sidebar-mini.sidebar-collapse .content-wrapper,
+  html[dir="rtl"] .sidebar-mini.sidebar-collapse .main-footer,
+  html[dir="rtl"] .sidebar-mini.sidebar-collapse .main-header {
+    margin-right: 4.6rem !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .sidebar-mini-md.sidebar-collapse .content-wrapper,
+  html[dir="rtl"] .sidebar-mini-md.sidebar-collapse .main-footer,
+  html[dir="rtl"] .sidebar-mini-md.sidebar-collapse .main-header {
+    margin-right: 4.6rem;
+  }
+}
+
+html[dir="rtl"] .sidebar-mini-xs.sidebar-collapse .content-wrapper,
+html[dir="rtl"] .sidebar-mini-xs.sidebar-collapse .main-footer,
+html[dir="rtl"] .sidebar-mini-xs.sidebar-collapse .main-header {
+  margin-right: 4.6rem !important;
+}
+
+html[dir="rtl"] .control-sidebar-push-slide .content-wrapper,
+html[dir="rtl"] .control-sidebar-push-slide .main-footer {
+  transition: margin-left 0.3s ease-in-out !important;
+}
+
+html[dir="rtl"] .control-sidebar-open.control-sidebar-push .content-wrapper,
+html[dir="rtl"] .control-sidebar-open.control-sidebar-push .main-footer,
+html[dir="rtl"] .control-sidebar-open.control-sidebar-push-slide .content-wrapper,
+html[dir="rtl"] .control-sidebar-open.control-sidebar-push-slide .main-footer {
+  margin-left: 250px !important;
+  margin-right: 0 !important;
+}
+
+html[dir="rtl"] .control-sidebar-open .control-sidebar,
+html[dir="rtl"] .control-sidebar-open .control-sidebar::before {
+  right: auto !important;
+  left: 0;
+}
+
+.control-sidebar,
+.control-sidebar::before {
+  bottom: calc(3.5rem + 1px);
+  display: none;
+  right: auto !important;
+  left: -250px;
+  width: 250px;
+  transition: left 0.3s ease-in-out, display 0.3s ease-in-out !important;
+}
+
+html[dir="rtl"] .control-sidebar-slide-open .control-sidebar,
+html[dir="rtl"] .control-sidebar-slide-open .control-sidebar::before {
+  left: 0;
+}
+/* ------------------------- */
+
+/* for model list window */
+html[dir="rtl"] .djn-checkbox-select-all,
+html[dir="rtl"] .action-checkbox
+{
+    padding: 12px 24px 12px 12px !important;
+}
+html[dir="rtl"] .select2-selection__arrow {
+    justify-self: flex-end;
+}
+html[dir="rtl"] .select2-results__options {
+    text-align: right !important;
+}
+/* ********************************* */
+/* form django-import-export */
+.guess_format {
+    width: 100%;
+    border: 1px solid #ced4da;
+    /* padding: 10px; */
+    border-radius: 0.25rem;
+    transition: all 0.3s ease-in-out;
+    margin-bottom: 5px;
+
+}
+
+.guess_format::-webkit-file-upload-button {
+    background-color: var(--danger);
+    color: var(--white);
+    padding: 20px 15px;
+    border: none;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+    margin-right: 10px;
+    border-right: 1px solid #ced4da;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    font-weight: bold;
+}
+.guess_format::-webkit-file-upload-button:hover {
+    background-color: red;
+}
+
+.border-dashed-green {
+    border: 2px dashed green;
+    background-color: rgba(0, 137, 0, 0.359);
+    color: white;
+}
+/* --------------------------- */
+.row {
+    width: 100% !important;
+    /* background-color: aqua; */
+}
+
+.related-widget-wrapper {
+    width: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    
+}
+
+.select2-container--default {
+    
+    flex-grow: 3 !important;
+}
+
+.selection {
+    width: 100% !important;
+}
+
+.select2-container {
+    width: 100% !important;
+}
+
+.select2-selection {
+    width: 100% !important;
+    background-color: aqua;
+}
+
+.select2-selection--multiple {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+}
+
+.select2-selection__rendered {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    padding: 0 5px 0 10px !important;
+}
+
+.select2-selection__choice {
+    width: 100% !important;
+    margin: 5px 0 !important;
+    /* margin-bottom: 10px !important; */
+}
+
+.select2-selection__choice__display {
+    /* margin-left: 20px; */
+    font-weight: bold;
+}
+
+.select2-search--inline {
+    width: 100% !important;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 5px 0;
+    /* padding: 10px; */
+}
+
+.select2-search__field {
+    width: 100% !important;
+    padding: 15px !important;
+    border-radius: 5px;
+    font-size: 12px;
+    text-indent: 0 !important;
+}
+
+.select2-selection__choice__display{
+    margin-left: 10px;
+}
+
+/* The selected item inside m2m file */
+.select2-selection__choice__remove {
+    padding-right: 10px !important;
+}
+/* The close btn exists on the selected item inside m2m */
+.select2-selection__choice__remove > span {
+    font-size: 15px !important;
+}
+
+/* make the input type numbers fill all the parent width */
+input[type="number"] {
+    width: 100%;
+}
+
+
+/* input[type="file"] {
+    width: fit-content;
+} */
+
+/* jazzmin container with mobile */
+
+@media screen and (max-width:600px){
+
+    .card {
+        width: 100%;
+    }
+
+    .row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .content {
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        padding: 0 !important;
+    }
+    .container-fluid {
+        width: 100% !important;
+    }
+
+    .container-fluid > .content > .row > .col-12 > form > .row{
+        width: 100% !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 0 !important;
+    }
+
+    .container-fluid > .content > .row > .col-12 > form > .row > .col-12 {
+        padding: 0 !important;
+    }
+
+    .container-fluid > .content > .row > .col-12 > form > .row > .col-12 > .card > .card-body > .tab-content > .tab-pane > .card > .card-body {
+        padding: 12px !important;
+    }
+
+    .container-fluid > .content > .row > .col-12 > form > .row > .col-12 > .card > .card-body > .tab-content > .tab-pane > .inline-group > .card > .card-body {
+        padding: 0% !important;
+    }
+
+    .related-widget-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .inline-related {
+        padding: 0 !important;
+        border-top: none !important;
+        border-left: none !important;
+        border-right: none !important;
+    }
+
+    .content > .container-fluid:has(section) {
+        padding: 0 !important;
+    }
+
+    #content-main {
+        padding: 15px !important;
+    }
+    
+    /* home page */
+    .col-lg-9 {
+        padding: 0 !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    /* Model DB List View */
+    /* Header (page navigator and the object buttons tools) */
+    .content:has(.container-fluid > .row > .col-12 > h1){
+        border-bottom: none !important;
+    }
+
+    .container-fluid:has(.row > .col-12  > h1) {
+        padding: 0 !important;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none !important;;
+    }
+    
+    .row:has(div[class~="col-12"] > h1) {
+        /* background-color: red; */
+        padding: 0 !important;
+        width: 100%;
+        /* display: flex; */
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        
+    }
+    .col-12:has(h1) {
+        border-bottom: 1px solid #dee2e6;
+        width: 100%;
+        margin-bottom: 20px;
+        
+    }
+
+    .col-12:has(ul[class="object-tools"]) {
+        width: 100%;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        
+    }
+    /* Body */
+    .col-12:has(div > form) {
+        padding: 0 !important;
+    }
+
+    .col-12:has(div > form) > div > form {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .col-12:has(div > form) > div > form > #content-main {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .col-12:has(div > form) > div > form > #content-main > #changelist {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    /* User action part */
+    .actions {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .actions > label {
+        width: 100%;
+    }
+    .actions > button {
+       margin-left: 0 !important;
+       margin-right: 15px !important; 
+    }
+
+
+    /* customize the inputs */
+    .tab-pane[id="general-tab"] {
+        width: 100% !important;
+    }
+
+    .related-widget-wrapper {
+        width: fit-content !important;
+    }
+    
+    .select2-container {
+        min-width: fit-content !important;
+        width: 100% !important;
+    }
+
+    .p-5 {
+        padding: 20px 10px !important;
+    }
+    .col-12:has( > div.change-list-actions) {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 0px !important;
+    }
+
+    .col-12:has( > div.change-list-actions) > .change-list-actions {
+        width: 100%;
+    }
+
+    .col-12:has( > div.change-list-actions) > .change-list-actions > .col-12 {
+        padding: 0 !important;
+    }
+
+
+    /* The django messages */
+    section:has(div.alert) {
+        width: 100%;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .alert {
+        margin: 20px 0px !important;
+    }
+
+    /**/
+
+}
+
+

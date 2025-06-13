@@ -1,0 +1,7 @@
+.page_navigator > .container > .navigator {
+    margin-right: 2rem !important;
+}
+
+.page_navigator > .container > .navigator > .svg {
+    transform: rotate(180deg) !important;
+}

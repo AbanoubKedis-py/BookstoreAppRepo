@@ -1,0 +1,92 @@
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+<div class="pagination">
+        <ul class="pagination-list">
+            {% comment %} if the page current page has a previous page {% endcomment %}
+            {% if page_obj.has_previous %}
+                <li class="pagination-item"><a href="?page={{page_obj.previous_page_number}}" class="link-not-go-anywhere">{% translate "Previous" %}</a></li>
+            {% endif %}
+            <!--This will always exists because its refers to the first page .-->
+            {% if page_obj.number == 1 %}
+                <li class="pagination-item"><a class="current_page link-not-go-anywhere" href="?page=1">1</a></li>
+            {% else %}
+                <li class="pagination-item"><a href="?page=1" class="link-not-go-anywhere">1</a></li>
+            {% endif %}
+            {% comment %} if the current page number is less than 5 so it will show the design of (previous 1 2 3 ... last_page_number next) {% endcomment %}
+            {% if page_obj.number < 5 and page_obj.paginator.num_pages > 10 %}
+                {% with iteration_limit=page_obj.number|add:2 %}
+                    {% for page_num in 2|range_to_list:iteration_limit %}
+                        {% if page_num == page_obj.number %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="current_page link-not-go-anywhere">{{page_num}}</a></li>
+                        {% else %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="link-not-go-anywhere">{{page_num}}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                {% endwith %}
+                <li class="pagination-item">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </li>
+            {% comment %} if the current page is grater than 5 and smaller than the max page number - 3 {% endcomment %}
+            {% elif page_obj.number >= 5 and page_obj.number < page_obj.paginator.num_pages|subtract:3 %}
+                <li class="pagination-item">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </li>
+                {% with iterate_from=page_obj.number|subtract:2 iterate_to=page_obj.number|add:2 %}
+                    {% for page_num in iterate_from|range_to_list:iterate_to %}
+                        {% if page_num == page_obj.number %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="current_page  link-not-go-anywhere">{{page_num}}</a></li>
+                        {% else %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="link-not-go-anywhere">{{page_num}}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                {% endwith %}
+                <li class="pagination-item">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </li>
+            {% elif page_obj.number >= 5 and page_obj.number < page_obj.paginator.num_pages|subtract:1 %}
+                <li class="pagination-item">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </li>
+                {% with iterate_from=page_obj.number|subtract:2 iterate_to=page_obj.paginator.num_pages|subtract:1 %}
+                    {% for page_num in iterate_from|range_to_list:iterate_to %}
+                        {% if page_num == page_obj.number %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="current_page link-not-go-anywhere">{{page_num}}</a></li>
+                        {% else %}
+                            <li class="pagination-item"><a href="?page={{page_num}}" class="link-not-go-anywhere">{{page_num}}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                {% endwith %}
+                {% else %}
+                    {% with iterate_to=page_obj.paginator.num_pages|subtract:1 %}
+                        {% for page_num in 2|range_to_list:iterate_to %}
+                            {% if page_num == page_obj.number %}
+                                <li class="pagination-item"><a href="?page={{page_num}}" class="current_page link-not-go-anywhere">{{page_num}}</a></li>
+                            {% else %}
+                                <li class="pagination-item"><a href="?page={{page_num}}" class="link-not-go-anywhere">{{page_num}}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    {% endwith %}
+            {% endif %}
+            
+            <!--This will always exists because its refers to the last page .-->
+            {% if page_obj.number == page_obj.paginator.num_pages %}
+                <li class="pagination-item"><a class="current_page link-not-go-anywhere" href="?page={{page_obj.paginator.num_pages}}">{{page_obj.paginator.num_pages}}</a></li>
+            {% else %}
+                <li class="pagination-item"><a href="?page={{page_obj.paginator.num_pages}}" class="link-not-go-anywhere">{{page_obj.paginator.num_pages}}</a></li>
+            {% endif %}
+            {% comment %} if the page current page has a next page {% endcomment %}
+            {% if page_obj.has_next %}
+                <li class="pagination-item"><a href="?page={{page_obj.next_page_number}}" class="link-not-go-anywhere">{% translate "Next" %}</a></li>
+            {% endif %}
+            
+        </ul>
+    </div>

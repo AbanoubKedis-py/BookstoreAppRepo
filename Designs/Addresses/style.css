@@ -1,0 +1,403 @@
+/* Styles to be removed and replaced by the static files of django */
+
+:root {
+    --blue: #3259ea;
+    --indigo: #a200fc;
+    --purple: #6f42c1;
+    --pink: #e83e8c;
+    --red: #f75454;
+    --orange: #fd7e14;
+    --yellow: #fced70;
+    --green: #88cf00;
+    --teal: #20c997;
+    --cyan: #17a2b8;
+    --white: #fff;
+    --gray: #7f7f83;
+    --gray-dark: #232f3e;
+    --primary: #f75454;
+    --secondary: #161619;
+    --success: #88cf00;
+    --info: #17a2b8;
+    --warning: #fced70;
+    --danger: #f75454;
+    --light: #f8f9fa;
+    --dark: #161619;
+    --primary-green: #88cf00;
+    --primary-yellow: #fced70;
+    --yellow-darker: #ffbd00;
+    --primary-home-v3: #041e42;
+    --primary-indigo: #a200fc;
+    --indigo-light: #faf1ff;
+    --tangerine: #f79400;
+    --tangerine-light: #faf4eb;
+    --chili: #f01000;
+    --chili-light: #f4e6e5;
+    --carolina: #00cdef;
+    --carolina-light: #e6f2f4;
+    --punch: #ff8e8e;
+    --punch-light: #fff6f6;
+    --secondary-gray-700: #7c6e65;
+    --secondary-gray-800: #232f3e;
+    --secondary-gray-1080: #cccccc;
+    --secondary-gray-1090: #7e7e7e;
+    --secondary-black-100: #19110b;
+    --secondary-black-200: #1c2633;
+    --dark-1: #2d3942;
+    --red-1: #ff7160;
+    --swiper-theme-color: #007aff;
+    --jp-carousel-primary-color: #fff;
+    --jp-carousel-primary-subtle-color: #999;
+    --jp-carousel-bg-color: #000;
+    --jp-carousel-bg-faded-color: #222;
+    --jp-carousel-border-color: #3a3a3a;
+    --jetpack--contact-form--border: 1px solid #8c8f94;
+    --jetpack--contact-form--border-color: #8c8f94;
+    --jetpack--contact-form--border-size: 1px;
+    --jetpack--contact-form--border-style: solid;
+    --jetpack--contact-form--border-radius: 0px;
+    --jetpack--contact-form--input-padding: 16px;
+    --jetpack--contact-form--font-size: 16px;
+    --jetpack--contact-form--error-color: #b32d2e;
+    --jetpack--contact-form--inverted-text-color: #fff;
+    --wp--preset--color--black: #000000;
+    --wp--preset--color--cyan-bluish-gray: #abb8c3;
+    --wp--preset--color--white: #ffffff;
+    --wp--preset--color--pale-pink: #f78da7;
+    --wp--preset--color--vivid-red: #cf2e2e;
+    --wp--preset--color--luminous-vivid-orange: #ff6900;
+    --wp--preset--color--luminous-vivid-amber: #fcb900;
+    --wp--preset--color--light-green-cyan: #7bdcb5;
+    --wp--preset--color--vivid-green-cyan: #00d084;
+    --wp--preset--color--pale-cyan-blue: #8ed1fc;
+    --wp--preset--color--vivid-cyan-blue: #0693e3;
+    --wp--preset--color--vivid-purple: #9b51e0;
+    --wp--preset--color--primary: #f75454;
+    --wp--preset--color--secondary: #161619;
+    --wp--preset--color--primary-green: #88cf00;
+    --wp--preset--color--primary-yellow: #fced70;
+    --wp--preset--color--info: #17a2b8;
+    --wp--preset--color--yellow-darker: #ffbd00;
+    --wp--preset--color--bg-gray-200: #fff6f6;
+    --wp--preset--color--primary-home-v-3: #041e42;
+    --wp--preset--color--primary-indigo: #a200fc;
+    --wp--preset--color--bg-white: #ffffff;
+    --wp--preset--color--tangerine: #f79400;
+    --wp--preset--color--tangerine-light: #faf4eb;
+    --wp--preset--color--chili: #f01000;
+    --wp--preset--color--chili-light: #f4e6e5;
+    --wp--preset--color--carolina: #00cdef;
+    --wp--preset--color--carolina-light: #e6f2f4;
+    --wp--preset--color--punch: #ff8e8e;
+    --wp--preset--color--bg-dark-1: #2d3942;
+    --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg, rgba(6, 147, 227, 1) 0%, rgb(155, 81, 224) 100%);
+    --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg, rgb(122, 220, 180) 0%, rgb(0, 208, 130) 100%);
+    --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg, rgba(252, 185, 0, 1) 0%, rgba(255, 105, 0, 1) 100%);
+    --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg, rgba(255, 105, 0, 1) 0%, rgb(207, 46, 46) 100%);
+    --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg, rgb(238, 238, 238) 0%, rgb(169, 184, 195) 100%);
+    --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg, rgb(74, 234, 220) 0%, rgb(151, 120, 209) 20%, rgb(207, 42, 186) 40%, rgb(238, 44, 130) 60%, rgb(251, 105, 98) 80%, rgb(254, 248, 76) 100%);
+    --wp--preset--gradient--blush-light-purple: linear-gradient(135deg, rgb(255, 206, 236) 0%, rgb(152, 150, 240) 100%);
+    --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg, rgb(254, 205, 165) 0%, rgb(254, 45, 45) 50%, rgb(107, 0, 62) 100%);
+    --wp--preset--gradient--luminous-dusk: linear-gradient(135deg, rgb(255, 203, 112) 0%, rgb(199, 81, 192) 50%, rgb(65, 88, 208) 100%);
+    --wp--preset--gradient--pale-ocean: linear-gradient(135deg, rgb(255, 245, 203) 0%, rgb(182, 227, 212) 50%, rgb(51, 167, 181) 100%);
+    --wp--preset--gradient--electric-grass: linear-gradient(135deg, rgb(202, 248, 128) 0%, rgb(113, 206, 126) 100%);
+    --wp--preset--gradient--midnight: linear-gradient(135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
+    --border-color-drop-down-menu: rgb(22, 22, 25);
+    --drop-down-menu-bg-item-color-on-hover: #F7F7F7;
+    --border-left-side-bar-color: rgb(234, 232, 228);
+    --side-bar-item-hover-colo: #FFF8F8;
+    --side-bar-item-active: #FEEEEE;
+    --btn-on-hover-primary: #F52323;
+    --home-search-bar-bg-color: #F6F5F3;
+    --home-search-bar-font-color: #8A9199;
+    --cart-product-cart-color: #F86767;
+    --card-color-light-purple: rgb(250, 241, 255);
+    --card-color-dark-purple: rgb(162, 0, 252);
+    --card-color-light-orange: rgb(250, 244, 235);
+    --card-color-dark-orange: rgb(247, 148, 0);
+    --card-color-light-red: rgb(244, 230, 229);
+    --card-color-dark-red: rgb(240, 16, 0);
+    --card-color-light-skyblue: rgb(230, 242, 244);
+    --card-color-dark-skyblue: rgb(0, 205, 239);
+    --card-color-light-pink: rgb(255, 246, 246);
+    --card-color-dark-pink: rgb(255, 142, 142);
+    --color-slider-bestselling-btns: rgb(133, 131, 128);
+    --border-color-slider-bestselling-btns: rgb(182, 181, 178);
+    --border-color-slider-frame-bestselling: rgb(234, 232, 228);
+    --slider-bestselling-books-author-font-color: rgb(124, 110, 101);
+    --light-gray-font-color: #BEB4B4;
+    --wp--preset--font-size--small: 13px;
+    --wp--preset--font-size--medium: 20px;
+    --wp--preset--font-size--large: 36px;
+    --wp--preset--font-size--x-large: 42px;
+    --wp--preset--spacing--20: 0.44rem;
+    --wp--preset--spacing--30: 0.67rem;
+    --wp--preset--spacing--40: 1rem;
+    --wp--preset--spacing--50: 1.5rem;
+    --drop-down-menu-top: 13.3rem;
+    --drop-down-menu-top-negative: -13.3rem;
+    --height-of-bestselling-part: 38.5rem;
+    --margin-32: 3.2rem;
+    --size-10: 1rem;
+    --size-11: 1.1rem;
+    --size-12: 1.2rem;
+    --size-13: 1.3rem;
+    --size-14: 1.4rem;
+    --size-15: 1.5rem;
+    --size-30: 3rem;
+    --size-16: 1.6rem;
+    --size-18: 1.8rem;
+    --size-19: 1.9rem;
+    --size-20: 2rem;
+    --size-21: 2.1rem;
+    --size-22: 2.2rem;
+    --size-30: 3rem;
+    --size-31: 3.1rem;
+    --size-32: 3.2rem;
+    --size-33: 3.3rem;
+    --size-34: 3.4rem;
+    --size-35: 3.5rem;
+    --size-40: 4rem;
+    --size-41: 4.1rem;
+    --size-42: 4.2rem;
+    --size-43: 4.3rem;
+    --size-44: 4.4rem;
+    --size-45: 4.5rem;
+    --size-46: 4.6rem;
+    --size-47: 4.7rem;
+    --size-48: 4.8rem;
+    --size-49: 4.9rem;
+    --size-50: 5rem;
+    --height-featured-categories: 19.4rem;
+    --top-3rem: 3rem;
+    --sections-padding-top: 9.6rem;
+    --animation-duration-time: 0.3s;
+    --animation-duration-time-04s: 0.4s;
+    --animation-duration-time-05s: 0.5s;
+    --animation-delay-time-01s: 0.1s;
+    --animation-delay-time-02s: 0.2s;
+    --animation-delay-time-03s: 0.3s;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    font-family: "Roboto", sans-serif;
+    color: var(--dark);
+    background-color: var(--white);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+}
+
+section {
+    width: 100%;
+    margin-bottom: var(--sections-padding-top);
+    height: fit-content;
+    scroll-margin: calc(var(--drop-down-menu-top) + 5rem);
+}
+
+.container {
+    max-width: min(1430px, 90vw);
+    margin: 0 auto;
+    padding: 0 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+}
+
+.addresses-container {
+    width: min(90%, 1000px);
+    background-color: white;
+    margin: 0 auto;
+    margin-top: 5.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+}
+
+.addresses-container > .title {
+    width: 100%;
+    padding: 3.4rem;
+    margin-bottom: 2rem;
+    color: var(--secondary-black-100);
+    border-bottom: 1px solid var(--secondary-gray-1080);
+}
+
+.addresses-container > .title > h1 {
+    font-weight: bold;
+    font-size: 3.2rem;
+}
+
+.grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Adjust minmax as needed */
+    gap: 20px; /* Adjust the gap as needed */
+    padding: 0 3.4rem;
+}
+
+.grid > .grid-cards {
+    width: 100%;
+    min-height: 28rem;
+    border-radius: 1rem;
+    border: 1px solid var(--secondary-gray-1080);
+    transition: all 0.3s ease-in-out;
+    padding: 1rem 1.5rem;
+
+}
+
+.grid > .add-address {
+    border: 3px dashed var(--primary);
+    transition: all 0.3s ease-in-out;
+
+}
+
+.grid > .add-address > .add-address-link {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none !important;
+    padding: 2.5rem;
+}
+
+.grid > .add-address > .add-address-link > .svg {
+    font-size: 10rem;
+    color: var(--primary);
+    transition: all 0.3s ease-in-out;
+}
+
+.grid > .add-address > .add-address-link > .text {
+    font-size: 2.5rem;
+    color: var(--jp-carousel-border-color);
+    transition: all 0.3s ease-in-out;
+}
+
+.grid > .add-address:hover {
+    background-color: var(--primary);
+    box-shadow: 7px 5px 8px 6px rgba(173, 173, 173, 0.419);
+}
+
+.grid > .add-address:active {
+    background-color: var(--primary);
+    box-shadow: 0px 0px 8px 6px rgba(128, 128, 128, 0.419) !important;
+}
+
+.grid > .add-address:hover > .add-address-link > *{
+    color: var(--white);
+}
+
+.grid > .grid-cards:hover {
+    box-shadow: 10px 5px 8px 6px rgba(173, 173, 173, 0.419);
+}
+
+.grid-card-body {
+    width: 100%;
+    height: 100%;
+}
+
+.grid-card-body > .flex-column {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.grid-card-body > .flex-column > .address-details {
+    width: 80%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    font-size: 1.2rem;
+}
+
+.grid-card-body > .flex-column > .address-details > *{
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.grid-card-body > .flex-column > .address-details > .address-property-name {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.grid-card-body > .flex-column > .address-details > .address-detailed, .phone-number {
+    font-size: 1.45rem;
+}
+
+.grid-card-body > .flex-column > .address-actions {
+    width: 100%;
+    display: flex;
+    margin-bottom: 1.5rem;
+    justify-content: space-between;
+
+
+}
+
+.grid-card-body > .flex-column > .address-actions > a {
+    text-decoration: none;
+    color: var(--secondary-gray-1090);
+    font-size: 1.3rem;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.grid-card-body > .flex-column > .address-actions > a:hover {
+    color: var(--danger);
+}
+
+.grid-card-body > .flex-column > .address-actions > a:nth-child(3) {
+    color: var(--danger);
+}
+.grid-card-body > .flex-column > .address-actions > a:nth-child(3):hover {
+    color: red !important;
+    
+}
+
+/* Arabic Style */
+html[direction="rtl"] body {
+    background-color: red !important;
+}
+
+/* Responsiveness */
+@media screen and (max-width: 500px) {
+    .container {
+        padding: 0 2rem;
+    }
+
+    .addresses-container > .grid {
+        padding: 0;
+    }
+
+    .addresses-container > .title  {
+        padding: 1.4rem;
+    }
+}
+
+
+
+

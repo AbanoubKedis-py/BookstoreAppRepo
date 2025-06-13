@@ -1,0 +1,1409 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-31 14:37+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\BooksStoreProjectSetting\admin.py:52
+#: .\BooksStoreProjectSetting\admin.py:138
+#: .\BooksStoreProjectSetting\admin.py:178
+msgid "Main fields"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\admin.py:55
+#: .\BooksStoreProjectSetting\admin.py:81
+#: .\BooksStoreProjectSetting\admin.py:89
+#: .\BooksStoreProjectSetting\admin.py:141
+#: .\BooksStoreProjectSetting\admin.py:153
+#: .\BooksStoreProjectSetting\admin.py:160
+#: .\BooksStoreProjectSetting\admin.py:181
+msgid "Those are the main fields for this database table"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\admin.py:241
+msgid "The maximum language number can the app support is 325"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\admin.py:246
+#: .\BooksStoreProjectSetting\admin.py:273
+msgid ""
+"Those fields for the translation system.\n"
+" If there is a language field is not field, the data will appear in the "
+"English form"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\admin_supplement.py:30
+msgid "Translation fields"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:46
+msgid "country numeric code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:46
+msgid "Entre the country numeric Code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:47
+#: .\BooksStoreProjectSetting\models.py:132
+#: .\BookstoreApp\templates\base.html:1086
+#: .\BookstoreApp\templates\base.html:1090
+#: .\BookstoreApp\templates\base.html:1176
+#: .\BookstoreApp\templates\base.html:1181
+#: .\BookstoreApp\templates\base.html:3266
+#: .\BookstoreApp\templates\base.html:3270
+#: .\BookstoreApp\templates\base_arabic.html:1087
+#: .\BookstoreApp\templates\base_arabic.html:1091
+#: .\BookstoreApp\templates\base_arabic.html:1177
+#: .\BookstoreApp\templates\base_arabic.html:1182
+#: .\BookstoreApp\templates\base_arabic.html:3273
+#: .\BookstoreApp\templates\base_arabic.html:3277
+msgid "Country"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:47
+msgid "Enter the country name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:48
+msgid "Country phone code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:48
+msgid "Enter the phone code of the country"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:49
+msgid "Country iso code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:49
+msgid "Enter country iso code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:50
+msgid "Country Location"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:50
+msgid "Enter the country location link"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:51
+msgid "Country flag image"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:51
+msgid "Upload the country flag image"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:56
+#: .\BooksStoreProjectSetting\models.py:57
+msgid "Countries"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:71
+msgid "The country name must be greater than 3 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:75
+msgid "The country iso must be 3 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:89
+msgid "Language name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:89
+msgid "Enter the language name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:90
+msgid "Spoken in"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:91
+msgid "Main language for"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:91
+msgid "Select the country in which the language is the main one"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:108
+msgid "The language name must be at least 3 characters characters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:114
+#, python-format
+msgid ""
+"Invalid language name. This language %(language_name)s is not exists in ISO"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:132
+msgid "Select the country"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:133
+msgid "Enter the governorate abbreviation"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:134
+msgid "Governorate name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:134
+msgid "Enter the governorate name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:135
+msgid "Governorate phone code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:135
+msgid "Enter the governorate phone code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:136
+msgid "Governorate location"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:136
+msgid "Enter the governorate location link"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:139
+#: .\BooksStoreProjectSetting\models.py:140
+msgid "Governorates"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:144
+msgid "Governorate:"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:149
+msgid "The governorate name must be greater than 3 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:153
+msgid "The governorate abbreviation must be greater than 2 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:176
+msgid "Governorate"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:176
+msgid "Select the Governorate"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:177
+msgid "Enter the city abbreviation"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:178
+msgid "City name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:178
+msgid "Enter the city name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:179
+msgid "City location"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:179
+msgid "Enter the city location link"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:180
+msgid "City postal code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:180
+msgid "please entre the city postal code"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:183
+#: .\BooksStoreProjectSetting\models.py:184
+msgid "Cites"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:188
+msgid "City:"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:193
+msgid "The city name must be greater than 3 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:197
+msgid "The city abbreviation must be greater than 2 letters"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:223
+msgid "Benefits name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:223
+msgid "Enter the benefit name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:224
+msgid "This Benefits is..."
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:224
+msgid "Benefit description"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:224
+msgid "Please describe this benefit"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:227
+msgid "User benefit: "
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:233
+msgid "Type name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:233
+msgid "Enter the name of the type of user"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:234
+msgid "Benefits"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:234
+msgid "Select the benefits that this type of user will have"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:235
+msgid "Type Description"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:235
+msgid "Describe this user type can do what"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:235
+msgid "This type of user can do..."
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:238
+msgid "Type of user:"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:244
+msgid "Web page name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:244
+msgid ""
+"Enter the web page name.\n"
+"It mus be unique name"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:245
+msgid "Web page description"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:245
+msgid "Describe this web page"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:245
+msgid "This web page is...."
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:248
+msgid "WPN(Website Page Name) | "
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:259
+msgid "Policy title"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:259
+msgid "Enter the policy title"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:260
+msgid "Policy"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:260
+msgid "Enter the policy"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:260
+msgid "This policy is..."
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:266
+msgid "Policy: "
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:280
+msgid "Text title"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:280
+msgid "Write the text title. It must be in english"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:281
+msgid "Text Description"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:281
+msgid "Describe this text"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:281
+msgid "This text is..."
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:282
+msgid "Illustrations Image"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:282
+msgid "Upload an illustration image of the position of the text in the webpage"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:283
+msgid "Default Webpage Text"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:283
+msgid "Enter the text"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:288
+msgid "Default Text in Webpage"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:289
+msgid "Default Texts in Webpages"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:296
+#: .\BooksStoreProjectSetting\models.py:303
+msgid "The  dropped image will be displayed here"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:320 .\BookstoreApp\models.py:231
+msgid "Display image"
+msgstr ""
+
+#: .\BooksStoreProjectSetting\models.py:361
+msgid "WSI(Website Image) | "
+msgstr ""
+
+#: .\BookstoreApp\admin.py:58
+msgid "Book fields"
+msgstr ""
+
+#: .\BookstoreApp\admin.py:59
+msgid "Those are the main fields for the Book table"
+msgstr ""
+
+#: .\BookstoreApp\admin.py:64
+msgid "Book Relations Fields"
+msgstr ""
+
+#: .\BookstoreApp\admin.py:65
+msgid ""
+"Those are the fields that make relations between other important tables link "
+"the Book Category, Book Copy type, etc..."
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "add book_id or leave it blank"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "Add the book title"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "Add the book publication date"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "Add the book publication number"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "Add a description for the book"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "insert here the path in which the book sample pdf exists"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "insert here the book quantity"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "insert here the book price"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "insert here the book inventory sku code"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid "insert here the book series name"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid ""
+"insert here the book author nickname, note that you can add more than one "
+"other by separating them using comma (,)"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid ""
+"insert here the book category name, note that you can add more than one "
+"other by separating them using comma (,)"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:42
+msgid ""
+"insert here the book copy  type, note that you can add more than one other "
+"by separating them using comma (,)"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:76
+msgid "Video"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:76
+msgid "Video as link"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:76 .\BookstoreApp\models.py:238
+msgid "ALL"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:134
+msgid "Book ID for media"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:135 .\BookstoreApp\models.py:239
+msgid "Book media type"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:136 .\BookstoreApp\models.py:241
+msgid "Book video"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:137
+msgid "Book video link"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:138
+msgid "Book media file"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:140
+msgid "Book ID form image"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:141
+msgid "Book image name"
+msgstr ""
+
+#: .\BookstoreApp\import_export_resources.py:142
+msgid "Book image path"
+msgstr ""
+
+#: .\BookstoreApp\models.py:33
+#, python-format
+msgid ""
+"\n"
+"                                Image not valid.\n"
+"\n"
+"                                The image width must be 300px, not "
+"%(img_width)spx; and height must be 449px not %(img_height)spx\n"
+"                                "
+msgstr ""
+
+#: .\BookstoreApp\models.py:45
+msgid "Unsupported file extension."
+msgstr ""
+
+#: .\BookstoreApp\models.py:114
+msgid "SKU code:"
+msgstr ""
+
+#: .\BookstoreApp\models.py:114
+msgid "Enter the SKU (Stock keeping Unit) code, for that inventory"
+msgstr ""
+
+#: .\BookstoreApp\models.py:115
+msgid "Inventory name:"
+msgstr ""
+
+#: .\BookstoreApp\models.py:115
+msgid "Enter the inventory name"
+msgstr ""
+
+#: .\BookstoreApp\models.py:116
+msgid "Inventory location link: "
+msgstr ""
+
+#: .\BookstoreApp\models.py:116
+msgid "Enter the inventory location link"
+msgstr ""
+
+#: .\BookstoreApp\models.py:117
+msgid "Inventory description:"
+msgstr ""
+
+#: .\BookstoreApp\models.py:117
+msgid "Please enter the inventory description as json data"
+msgstr ""
+
+#: .\BookstoreApp\models.py:124
+#, python-format
+msgid "Inventory name: %(inv_name)s"
+msgstr ""
+
+#: .\BookstoreApp\models.py:172
+msgid "Book Format"
+msgstr ""
+
+#: .\BookstoreApp\models.py:178
+msgid "Book Inventory: "
+msgstr ""
+
+#: .\BookstoreApp\models.py:178
+msgid "Select the book inventory"
+msgstr ""
+
+#: .\BookstoreApp\models.py:191 .\BookstoreApp\models.py:197
+msgid "Show & download book sample"
+msgstr ""
+
+#: .\BookstoreApp\models.py:200
+msgid "Display book sample"
+msgstr ""
+
+#: .\BookstoreApp\models.py:206
+msgid "Image name:"
+msgstr ""
+
+#: .\BookstoreApp\models.py:206
+msgid "Enter the image name"
+msgstr ""
+
+#: .\BookstoreApp\models.py:207
+msgid "Image"
+msgstr ""
+
+#: .\BookstoreApp\models.py:207
+msgid ""
+"\n"
+"                                                                       Browse "
+"the image.\n"
+"\n"
+"                                                                       The "
+"image size must be width 300px and height 449px.\n"
+"\n"
+"                                                                       "
+msgstr ""
+
+#: .\BookstoreApp\models.py:211
+msgid "Book: "
+msgstr ""
+
+#: .\BookstoreApp\models.py:211 .\BookstoreApp\models.py:240
+msgid "Select the book"
+msgstr ""
+
+#: .\BookstoreApp\models.py:238
+msgid "Video as Link"
+msgstr ""
+
+#: .\BookstoreApp\models.py:238
+msgid "Video upload"
+msgstr ""
+
+#: .\BookstoreApp\models.py:239
+msgid "Chose the boom media type, that  you want to add"
+msgstr ""
+
+#: .\BookstoreApp\models.py:240
+msgid "Book"
+msgstr ""
+
+#: .\BookstoreApp\models.py:241
+msgid ""
+"\n"
+"                                                                   Browse "
+"the video.\n"
+"\n"
+"                                                                   The video "
+"extension must be one of the following (mp4, wmv, flv)."
+msgstr ""
+
+#: .\BookstoreApp\models.py:244
+msgid "Video URL"
+msgstr ""
+
+#: .\BookstoreApp\models.py:244
+msgid "Insert the video url"
+msgstr ""
+
+#: .\BookstoreApp\models.py:245
+msgid "Book file"
+msgstr ""
+
+#: .\BookstoreApp\models.py:245
+msgid "Browse any file"
+msgstr ""
+
+#: .\BookstoreApp\models.py:259
+msgid ""
+"At least one media type (video link, video file, or file) should be selected."
+msgstr ""
+
+#: .\BookstoreApp\models.py:261 .\BookstoreApp\models.py:264
+#: .\BookstoreApp\models.py:267 .\BookstoreApp\models.py:270
+#, python-format
+msgid "Invalid file type \"%(type)s\"."
+msgstr ""
+
+#: .\BookstoreApp\models.py:261
+msgid "You should select the correct file type, before uploading it (File)."
+msgstr ""
+
+#: .\BookstoreApp\models.py:264
+msgid ""
+"You should select the correct file type, before uploading it (Video upload)."
+msgstr ""
+
+#: .\BookstoreApp\models.py:267
+msgid ""
+"You should select the correct file type, before uploading it (Video as Link)."
+msgstr ""
+
+#: .\BookstoreApp\models.py:270
+msgid ""
+"If you select the \"All\" choice from Book media type, you should fill all "
+"the below fields"
+msgstr ""
+
+#: .\BookstoreApp\models.py:278 .\BookstoreApp\models.py:284
+msgid "Show & download book file"
+msgstr ""
+
+#: .\BookstoreApp\models.py:287
+msgid "Display book file"
+msgstr ""
+
+#: .\BookstoreApp\models.py:294 .\BookstoreApp\models.py:300
+msgid "Show & download book video"
+msgstr ""
+
+#: .\BookstoreApp\models.py:303
+msgid "Display book video"
+msgstr ""
+
+#: .\BookstoreApp\templates\admin_templates\books_list.html:12
+msgid "Add books from sheet"
+msgstr ""
+
+#: .\BookstoreApp\templates\app_templates\about_us.html:19
+msgid "About Us"
+msgstr ""
+
+#: .\BookstoreApp\templates\app_templates\pagination.html:9
+msgid "Previous"
+msgstr ""
+
+#: .\BookstoreApp\templates\app_templates\pagination.html:92
+msgid "Next"
+msgstr ""
+
+#: .\BookstoreApp\templates\base.html:1206
+#: .\BookstoreApp\templates\base.html:1295
+#: .\BookstoreApp\templates\base.html:3312
+#: .\BookstoreApp\templates\base_arabic.html:1207
+#: .\BookstoreApp\templates\base_arabic.html:1296
+#: .\BookstoreApp\templates\base_arabic.html:3319
+msgid "Language"
+msgstr ""
+
+#: .\BookstoreApp\templates\resuable-templates\tool-tip.html:10
+msgid "{{tool_tip_message}}"
+msgstr ""
+
+#: .\BookstoreApp\views.py:198 .\BookstoreApp\views.py:318 .\Users\views.py:133
+#: .\Users\views.py:305
+msgid "Page not found"
+msgstr ""
+
+#: .\Bookstore\settings.py:214 .\Bookstore\settings.py:234
+msgid "English"
+msgstr ""
+
+#: .\Bookstore\settings.py:391
+msgid "View Site"
+msgstr ""
+
+#: .\Users\forms.py:30 .\Users\forms.py:286 .\Users\models.py:360
+msgid "E-mail"
+msgstr ""
+
+#: .\Users\forms.py:30 .\Users\forms.py:286
+msgid "Enter a valid e-mail address.\\nThe e-mail has max character of 150.\\n"
+msgstr ""
+
+#: .\Users\forms.py:31 .\Users\forms.py:256
+msgid "Username"
+msgstr ""
+
+#: .\Users\forms.py:31 .\Users\forms.py:256
+msgid ""
+"Required 150 characters or fewer.\\nLetters, digits and @/./+/-/_ only.\\n"
+msgstr ""
+
+#: .\Users\forms.py:32 .\Users\forms.py:246
+msgid "First name"
+msgstr ""
+
+#: .\Users\forms.py:32 .\Users\forms.py:246
+msgid ""
+"Enter your first name, the first name must be less than 150 characters.\\n"
+msgstr ""
+
+#: .\Users\forms.py:33 .\Users\forms.py:247
+msgid "Middle name"
+msgstr ""
+
+#: .\Users\forms.py:33 .\Users\forms.py:247
+msgid ""
+"Enter your middle/father name, the middle/father name must be less than 150 "
+"characters.\\n"
+msgstr ""
+
+#: .\Users\forms.py:34 .\Users\forms.py:248
+msgid "Last name"
+msgstr ""
+
+#: .\Users\forms.py:34 .\Users\forms.py:248
+msgid ""
+"Enter your last/family name, the last/family name must be less than 150 "
+"characters.\\n"
+msgstr ""
+
+#: .\Users\forms.py:35 .\Users\forms.py:314
+msgid "Phone number"
+msgstr ""
+
+#: .\Users\forms.py:35 .\Users\forms.py:314
+msgid ""
+"Enter your phone number.\\nThe phone number must start with your country "
+"code.\\n"
+msgstr ""
+
+#: .\Users\forms.py:36 .\Users\forms.py:155 .\Users\forms.py:223
+#: .\Users\templates\verify_account_using_password.html:87
+msgid "Password"
+msgstr ""
+
+#: .\Users\forms.py:36 .\Users\forms.py:223 .\Users\forms.py:242
+msgid ""
+"Your password can’t be too similar to your other personal information."
+"\\nYour password must contain at least 8 characters.\\nYour password can’t "
+"be a commonly used password.\\nYour password can’t be entirely numeric.\\n"
+msgstr ""
+
+#: .\Users\forms.py:37 .\Users\forms.py:224
+msgid "Confirm Password"
+msgstr ""
+
+#: .\Users\forms.py:37 .\Users\forms.py:224
+msgid "Enter the same password as before, for verification.\\n"
+msgstr ""
+
+#: .\Users\forms.py:38
+msgid "Yes, i want"
+msgstr ""
+
+#: .\Users\forms.py:38
+msgid "No, thanks"
+msgstr ""
+
+#: .\Users\forms.py:63 .\Users\forms.py:273
+#, python-format
+msgid ""
+"The username is not valid, because it's contain not allowed special "
+"character (%(not_allowed_char)s)"
+msgstr ""
+
+#: .\Users\forms.py:66 .\Users\forms.py:276
+msgid "This username is already exists"
+msgstr ""
+
+#: .\Users\forms.py:72
+msgid "Please enter your first name, it's important."
+msgstr ""
+
+#: .\Users\forms.py:78
+msgid "Please enter your middle name, it's important."
+msgstr ""
+
+#: .\Users\forms.py:84
+msgid "Please enter your last name, it's important."
+msgstr ""
+
+#: .\Users\forms.py:93 .\Users\forms.py:96 .\Users\forms.py:295
+#: .\Users\forms.py:298
+msgid "This email is already exists"
+msgstr ""
+
+#: .\Users\forms.py:98 .\Users\forms.py:300
+msgid "The email is not valid"
+msgstr ""
+
+#: .\Users\forms.py:102 .\Users\forms.py:304
+msgid "Please enter your email, it's important."
+msgstr ""
+
+#: .\Users\forms.py:109 .\Users\forms.py:321
+msgid "This phone number is already exists"
+msgstr ""
+
+#: .\Users\forms.py:112 .\Users\forms.py:324
+msgid "Please enter your phone number, it's important."
+msgstr ""
+
+#: .\Users\forms.py:118
+msgid "You must agree to our policy to register."
+msgstr ""
+
+#: .\Users\forms.py:129
+msgid "Please enter your password, it's important"
+msgstr ""
+
+#: .\Users\forms.py:131
+msgid "Your password must not contain any personal information"
+msgstr ""
+
+#: .\Users\forms.py:133
+msgid ""
+"Your password must contain at least one uppercase letter, one lowercase "
+"letter, one number, and one special character"
+msgstr ""
+
+#: .\Users\forms.py:135
+msgid "Your password must contain at least 8 characters"
+msgstr ""
+
+#: .\Users\forms.py:148 .\Users\forms.py:230
+msgid "The two password dose not matches"
+msgstr ""
+
+#: .\Users\forms.py:154
+msgid "Username or Email"
+msgstr ""
+
+#: .\Users\forms.py:154
+msgid "Enter your username or your email"
+msgstr ""
+
+#: .\Users\forms.py:155
+msgid "Enter your account password"
+msgstr ""
+
+#: .\Users\forms.py:160
+#, python-format
+msgid ""
+"\n"
+"                          Username/E-mail is not correct.\n"
+"                          Please enter a correct %(username)s or E-mail and "
+"password.\n"
+"                          Note that both fields are case-sensitive.\"\n"
+"                          "
+msgstr ""
+
+#: .\Users\forms.py:166
+msgid "This account is inactive."
+msgstr ""
+
+#: .\Users\forms.py:241
+msgid "Old Password"
+msgstr ""
+
+#: .\Users\forms.py:242
+msgid "New password"
+msgstr ""
+
+#: .\Users\forms.py:243
+msgid "New password confirmation"
+msgstr ""
+
+#: .\Users\models.py:73 .\Users\models.py:97 .\Users\models.py:135
+msgid "[CLIENT NAME]"
+msgstr ""
+
+#: .\Users\models.py:75 .\Users\models.py:99 .\Users\models.py:137
+msgid "[OTP CODE]"
+msgstr ""
+
+#: .\Users\models.py:251
+msgid "Male"
+msgstr ""
+
+#: .\Users\models.py:251
+msgid "Female"
+msgstr ""
+
+#: .\Users\models.py:261
+msgid "Gender"
+msgstr ""
+
+#: .\Users\models.py:261
+msgid "Select your gender"
+msgstr ""
+
+#: .\Users\models.py:325
+msgid "Default address"
+msgstr ""
+
+#: .\Users\models.py:325
+msgid "Do you want to make this address as default?"
+msgstr ""
+
+#: .\Users\models.py:346
+msgid "OTP code"
+msgstr ""
+
+#: .\Users\models.py:347
+msgid "OTP valid until"
+msgstr ""
+
+#: .\Users\models.py:348
+msgid "OTP expiration interval"
+msgstr ""
+
+#: .\Users\models.py:348
+msgid "The OTP expiration interval is in minutes"
+msgstr ""
+
+#: .\Users\models.py:350
+msgid "Email verification"
+msgstr ""
+
+#: .\Users\models.py:351
+msgid "Phone number verification"
+msgstr ""
+
+#: .\Users\models.py:352
+msgid "Forget password verification"
+msgstr ""
+
+#: .\Users\models.py:353
+msgid "Authentication"
+msgstr ""
+
+#: .\Users\models.py:355
+msgid "OTP verification type"
+msgstr ""
+
+#: .\Users\models.py:356
+msgid "User"
+msgstr ""
+
+#: .\Users\models.py:357
+msgid "Message OTP sent to user"
+msgstr ""
+
+#: .\Users\models.py:358
+msgid "OTP message sent at"
+msgstr ""
+
+#: .\Users\models.py:361
+msgid "Phone SMS"
+msgstr ""
+
+#: .\Users\models.py:363
+msgid "OTP message sent via"
+msgstr ""
+
+#: .\Users\models.py:364
+msgid "OTP verified at"
+msgstr ""
+
+#: .\Users\models.py:366
+msgid "Confirmed"
+msgstr ""
+
+#: .\Users\models.py:367
+msgid "On hold"
+msgstr ""
+
+#: .\Users\models.py:368
+msgid "Cancelled"
+msgstr ""
+
+#: .\Users\models.py:369
+msgid "Expired"
+msgstr ""
+
+#: .\Users\models.py:370
+msgid "Error occurred during otp verification process (Invalid session error)"
+msgstr ""
+
+#: .\Users\models.py:372
+msgid "OTP status"
+msgstr ""
+
+#: .\Users\models.py:377
+#, python-format
+msgid "OTP number: (%(otp)s), for user (%(user)s)"
+msgstr ""
+
+#: .\Users\templates\access_and_security.html:12 .\Users\views.py:415
+#: .\Users\views.py:578 .\Users\views.py:629 .\Users\views.py:681
+#: .\Users\views.py:736
+msgid "Access and security"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:20
+#: .\Users\templates\activate_phone_number.html:76
+#: .\Users\templates\forget_password.html:20
+#: .\Users\templates\forget_password.html:76
+msgid "OTP Verification"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:87
+#: .\Users\templates\email_verification_otp.html:89
+#: .\Users\templates\forget_password.html:87
+msgid "Insert OTP"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:90
+#: .\Users\templates\forget_password.html:93
+msgid "Insert the otp sent to your phone number"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:94
+#: .\Users\templates\email_verification_otp.html:96
+#: .\Users\templates\forget_password.html:98
+msgid "Resend OTP?"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:95
+#: .\Users\templates\email_verification_otp.html:97
+msgid "Use another email?"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:98
+#: .\Users\templates\email_verification_otp.html:100
+#: .\Users\templates\forget_password.html:101
+msgid "The otp will expire in:"
+msgstr ""
+
+#: .\Users\templates\activate_phone_number.html:100
+#: .\Users\templates\change_forgotten_password.html:144
+#: .\Users\templates\change_password.html:171
+#: .\Users\templates\email_verification_otp.html:102
+#: .\Users\templates\forget_password.html:103
+#: .\Users\templates\forget_password_email_phone.html:93
+#: .\Users\templates\verify_account_using_password.html:96
+msgid "Confirm"
+msgstr ""
+
+#: .\Users\templates\addresses_list.html:14 .\Users\views.py:256
+msgid "My addresses"
+msgstr ""
+
+#: .\Users\templates\addresses_list.html:63
+msgid "Apartment n."
+msgstr ""
+
+#: .\Users\templates\addresses_list.html:63
+msgid "floor"
+msgstr ""
+
+#: .\Users\templates\change_account_holder_name.html:22 .\Users\views.py:578
+msgid "Change your name"
+msgstr ""
+
+#: .\Users\templates\change_email.html:24
+#: .\Users\templates\change_username.html:23 .\Users\views.py:629
+msgid "Change your username"
+msgstr ""
+
+#: .\Users\templates\change_forgotten_password.html:22
+#: .\Users\templates\change_forgotten_password.html:78
+#: .\Users\templates\change_password.html:21
+#: .\Users\templates\change_password.html:77
+msgid "Change password"
+msgstr ""
+
+#: .\Users\templates\change_phone_number.html:23 .\Users\views.py:736
+msgid "Change your phone number"
+msgstr ""
+
+#: .\Users\templates\email_verification_otp.html:20
+#: .\Users\templates\email_verification_otp.html:78
+#: .\Users\templates\verify_otp_another_email.html:21
+msgid "Email confirmation"
+msgstr ""
+
+#: .\Users\templates\email_verification_otp.html:92
+#: .\Users\templates\forget_password.html:91
+msgid "Insert the otp sent to your email"
+msgstr ""
+
+#: .\Users\templates\forget_password_email_phone.html:20
+msgid "Forget Password"
+msgstr ""
+
+#: .\Users\templates\forget_password_email_phone.html:76
+#: .\Users\templates\verify_account_using_password.html:94
+msgid "Forget password"
+msgstr ""
+
+#: .\Users\templates\forget_password_email_phone.html:87
+msgid "E-mail or Phone number"
+msgstr ""
+
+#: .\Users\templates\forget_password_email_phone.html:90
+msgid "Insert your e-mail or phone number"
+msgstr ""
+
+#: .\Users\templates\user_signup.html:20 .\Users\views.py:318
+msgid "Signup"
+msgstr ""
+
+#: .\Users\templates\verify_account_using_password.html:20
+msgid "Verify Access and Security"
+msgstr ""
+
+#: .\Users\templates\verify_account_using_password.html:76
+msgid "Access and Security Verification"
+msgstr ""
+
+#: .\Users\templates\verify_account_using_password.html:90
+msgid "Insert your account password"
+msgstr ""
+
+#: .\Users\templates\verify_otp_another_email.html:76
+msgid "Change Email"
+msgstr ""
+
+#: .\Users\templates\verify_otp_another_email.html:88
+msgid "Email"
+msgstr ""
+
+#: .\Users\templates\verify_otp_another_email.html:91
+msgid "Enter a new valid email"
+msgstr ""
+
+#: .\Users\templates\verify_otp_another_email.html:94
+msgid "Change"
+msgstr ""
+
+#: .\Users\views.py:79
+msgid "The account is not activated"
+msgstr ""
+
+#: .\Users\views.py:143 .\Users\views.py:256 .\Users\views.py:318
+#: .\Users\views.py:415 .\Users\views.py:578 .\Users\views.py:629
+#: .\Users\views.py:681 .\Users\views.py:736
+msgid "Home"
+msgstr ""
+
+#: .\Users\views.py:143
+msgid "Login"
+msgstr ""
+
+#: .\Users\views.py:147
+msgid "You have been successfully logged out"
+msgstr ""
+
+#: .\Users\views.py:256 .\Users\views.py:415 .\Users\views.py:578
+#: .\Users\views.py:629 .\Users\views.py:681 .\Users\views.py:736
+msgid "Your account"
+msgstr ""
+
+#: .\Users\views.py:342
+#, python-format
+msgid ""
+"Congratulations %(user)s you have successfully created your account.\n"
+"        You account now is not active.\n"
+"        To activate it you should verify you e-mail, so we have sent to your "
+"e-mail an OTP for verification"
+msgstr ""
+
+#: .\Users\views.py:369
+msgid "Password not correct."
+msgstr ""
+
+#: .\Users\views.py:369
+msgid "Try again"
+msgstr ""
+
+#: .\Users\views.py:432 .\Users\views.py:885
+msgid "We have successfully sent an OTP to your email"
+msgstr ""
+
+#: .\Users\views.py:436 .\Users\views.py:451
+msgid "The email or phone number not exists"
+msgstr ""
+
+#: .\Users\views.py:445 .\Users\views.py:889 .\Users\views.py:1207
+msgid "We have successfully sent an OTP via SMS your phone"
+msgstr ""
+
+#: .\Users\views.py:448
+msgid "This phone number is not active, you cannot  use it"
+msgstr ""
+
+#: .\Users\views.py:505
+msgid "Password has been changed successfully."
+msgstr ""
+
+#: .\Users\views.py:536
+msgid "Password has been changed successfully"
+msgstr ""
+
+#: .\Users\views.py:583 .\Users\views.py:634
+msgid "The name of this account holder has been changed successfully"
+msgstr ""
+
+#: .\Users\views.py:681
+msgid "Change your email"
+msgstr ""
+
+#: .\Users\views.py:686 .\Users\views.py:741
+msgid ""
+"\n"
+"                                         You have successfully changed you e-"
+"mail.\n"
+"                                         You have to verify it to make it "
+"active, so we have sent to your email an OTP\n"
+"                                         "
+msgstr ""
+
+#: .\Users\views.py:831
+msgid "Verification success, now you can change your password"
+msgstr ""
+
+#: .\Users\views.py:835 .\Users\views.py:959 .\Users\views.py:1152
+msgid ""
+"\n"
+"                                                  Invalid OTP.\n"
+"                                                  Try agin\n"
+"                                                  "
+msgstr ""
+
+#: .\Users\views.py:851 .\Users\views.py:975 .\Users\views.py:1170
+msgid "The OTP has expired"
+msgstr ""
+
+#: .\Users\views.py:864 .\Users\views.py:988 .\Users\views.py:1185
+msgid "Invalid session OTP"
+msgstr ""
+
+#: .\Users\views.py:911 .\Users\views.py:1010 .\Users\views.py:1033
+msgid "We have sent a new OTP to your email."
+msgstr ""
+
+#: .\Users\views.py:914 .\Users\views.py:1248
+msgid "We have sent a new OTP to your phone number."
+msgstr ""
+
+#: .\Users\views.py:955
+msgid "Your have successfully verified your email"
+msgstr ""
+
+#: .\Users\views.py:1058
+msgid "Invalid email"
+msgstr ""
+
+#: .\Users\views.py:1072
+#, python-format
+msgid "We have sent a new OTP to your new email (%(email)s)"
+msgstr ""
+
+#: .\Users\views.py:1147
+msgid "Your have successfully activate your phone number"
+msgstr ""
+
+#: .\Users\views.py:1219
+msgid "We are not able to send the otp via this phone number"
+msgstr ""
+
+#: .\Users\views.py:1284
+msgid "This username already exists"
+msgstr ""
+
+#: .\Users\views.py:1286
+msgid "This username is available"
+msgstr ""
+
+#: .\Users\views.py:1296
+msgid "This email already exists"
+msgstr ""
+
+#: .\Users\views.py:1298
+msgid "This email is available"
+msgstr ""
+
+#: .\Users\views.py:1307
+msgid "This phone number already exists"
+msgstr ""
+
+#: .\Users\views.py:1309
+msgid "This phone number is available"
+msgstr ""
+
+#: .\Users\views.py:1328 .\Users\views.py:1342
+msgid ""
+"\n"
+"                                          \"Invalid image extension.\n"
+"                                          The image extension must be one of "
+"this (.jpg, .png, .jpeg).\n"
+"                                          Try again\"\n"
+"                                          "
+msgstr ""
+
+#: .\Users\views.py:1339
+msgid "You have successfully add your profile image"
+msgstr ""
+
+#: .\Users\views.py:1356
+msgid "The image has been successfully deleted"
+msgstr ""
+
+#: .\Users\views.py:1359
+msgid "No image found to delete"
+msgstr ""

@@ -1,0 +1,28 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  font-size: 28px;
+  font-family: sans-serif;
+}
+
+.container {
+  background-color: #eee;
+  width: 80vw;
+  margin: 0 auto;
+
+  display: grid;
+  grid-gap: 20px;
+  grid-template-rows: 150px;
+
+  grid-template-rows: repeat(2, 150px);
+  /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+  grid-template-columns: repeat(auto-fit, 50px);
+}
+.container > * {
+  background-color: dodgerblue;
+  color: #eee;
+  padding: 1rem;
+}

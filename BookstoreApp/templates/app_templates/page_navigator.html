@@ -1,0 +1,29 @@
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+{% block add_new_style %}
+    {% get_current_language as LANGUAGE_CODE %}
+    {% if LANGUAGE_CODE == "ar" %}
+        <link rel="stylesheet" href="{% static '/css/arabic_css/page_navigator_arabic.css' %}" />
+    {% else %}
+        <link rel="stylesheet" href="{% static '/css/page_navigator.css' %}" />
+    {% endif %}
+{% endblock %}
+<section class="page_navigator">
+    <div class="container">
+        <div class="navigator">
+            {% for page in navigation_pages %}
+                {% if page|length > 2 %}
+                <a href="{% url page.0 page.2 %}">{{page.1}}</a>
+                {% else %}
+                <a href="{% url page.0 %}">{{page.1}}</a>
+                {% endif %}
+                {% if page != navigation_pages|last %}
+                {% comment %} remove the extra arrow angle at the last item in the list {% endcomment %}
+                {% include "svg/arrow_angle_right_left.html" %}
+                {% endif %}
+            {% endfor %}
+            
+        </div>
+    </div>
+</section>

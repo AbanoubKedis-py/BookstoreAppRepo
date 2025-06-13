@@ -1,0 +1,496 @@
+import os,uuid,json
+# twilio for SMS service
+from twilio.rest import Client
+from twilio.base.exceptions import TwilioRestException
+
+from django.contrib.auth.password_validation import validate_password
+from django.db import models
+from django.conf import settings
+from django.contrib.auth.models import AbstractUser
+from phonenumber_field.modelfields import PhoneNumberField
+from django.core.exceptions import ValidationError
+from django.core.mail import send_mail
+from django.core.cache import cache
+from django.utils import timezone
+from django.utils.html import format_html
+from django.utils.timezone import timedelta
+from BooksStoreProjectSetting.models import Country, Governorate, Cites, LastStavedJSON, SupportedLanguages
+from django.dispatch import receiver
+from django.db.models.signals import post_save, pre_delete
+from django.conf import settings
+from django.utils.translation import gettext_lazy as _
+from .utils import create_otp_with_interval
+# background tasks using celery beat
+from django_celery_beat.models import ClockedSchedule, PeriodicTask
+import json
+
+# import from another django apps
+from BooksStoreProjectSetting.models import SupportedLanguages
+
+
+# important functions
+# will be executed to make the OTP status in OTPVerifications, cancelled if the user not use it in the determined time
+def schedule_task_to_update_the_otp_status(otp_db_pk, otp_cache_key, period_in_minutes):
+    print("executing")
+    clocked, _ = ClockedSchedule.objects.get_or_create(
+        clocked_time = timezone.now() + timedelta(minutes=period_in_minutes)
+    )
+    PeriodicTask.objects.create(
+        name = f"Update otp status for {otp_cache_key}-{otp_db_pk}",
+        task = "Users.tasks.make_otp_status_cancelled_after_interval",
+        clocked = clocked,
+        one_off = True,
+        args = json.dumps([otp_db_pk, otp_cache_key]),
+    )
+def get_formal_messages_from_cache(message_title):
+    name = "messages_and_emails_forms_sent_to_user_text"
+    all_formal_messages = cache.get(name)
+    if all_formal_messages is not None:
+        return all_formal_messages[message_title]
+def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for_email_confirmation=True, for_phone_confirmation=False, for_forget_password=False, send_by_email=True, set_task_schedule_time_minutes=10, cache_custom_key=""):
+    """
+    This function ta as a parameters the user_id and the expiration interval time 
+    
+    """
+    # None modified parts
+    # here whe use the function of otp creation to create a new otp
+    otp_dict = create_otp_with_interval(expiration_interval_time)
+        # Saving the new otp to the cache
+    otp_updated_cache = {
+            'user': user,
+            'otp_data': otp_dict,
+            'otp_expired': False,
+    }
+    # if the otp is for email confirmation
+    if for_email_confirmation:
+        # send the email to the user to verify it
+        # get the formal message from cache
+        formal_message = get_formal_messages_from_cache("email_verification")
+        email_subject = formal_message.translated_text()
+        message = str(formal_message.translated_description())
+        # replace some text with data
+        # replace the client name with the name of the user
+        message = message.replace(str(_("[CLIENT NAME]")), f"{user.first_name} {user.last_name}")
+        # replace the otp code with the real otp code
+        message = message.replace(str(_("[OTP CODE]")), otp_dict["otp"])
+        # replace link with real link
+        message = message.replace("[LINK]", f"https://72bd-154-177-216-77.ngrok-free.app/users/email_verification_otp_page/{user.username}/")
+        email_receiver = [user.email,]
+        email_sender = settings.EMAIL_HOST_USER
+        send_mail(email_subject,message, email_sender, email_receiver, fail_silently=False)
+        # create a OTPVerifications instance fro the email sent with otp
+        otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_email", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="email")
+        otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
+        # save to the cache
+        cache.set(f"otp_{user.username}", otp_updated_cache, timeout=None)
+        # set schedule tasks to make the otp status "cancelled" if user not use it in specified time
+        schedule_task_to_update_the_otp_status(otp_verifications_instance.otp_secret_key_id, f"otp_{user.username}", set_task_schedule_time_minutes)
+    if for_phone_confirmation:
+        # get the formal message from cache
+        formal_message = get_formal_messages_from_cache("phone_number_verification")
+        # message subject
+        email_subject = formal_message.translated_text() + "\n--------------------------------\n"
+        # message body
+        message = email_subject + str(formal_message.translated_description())
+        # replace some text with data
+        # replace the client name with the name of the user
+        message = message.replace(str(_("[CLIENT NAME]")), f"{user.first_name} {user.last_name}")
+        # replace the otp code with the real otp code
+        message = message.replace(str(_("[OTP CODE]")), otp_dict["otp"])
+        # replace link with real link
+        message = message.replace("[LINK]", "https://72bd-154-177-216-77.ngrok-free.app/users/verify-phone-number-otp/")
+        # send message here
+        my_client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+        try:
+            message_sent = my_client.messages.create(
+                # body=message,
+                content_sid='HX229f5a04fd0510ce1b071852155d3e75',
+                content_variables='{"1":"409173"}',
+                # content_variables='{"1":"' + message + '"}',
+                from_ = f"whatsapp:{settings.TWILIO_PHONE_NUMBER}",
+                to=f"whatsapp:{str(user.phone_number)}"
+            )
+            print(message_sent, f"user phone: {user.phone_number}")
+            # create a OTPVerifications instance fro the email sent with otp
+            otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_phone", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="sms")
+            otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
+            # save to the cache
+            cache.set(cache_custom_key, otp_updated_cache, timeout=None)
+            # set schedule tasks to make the otp status "cancelled" if user not use it in specified time
+            schedule_task_to_update_the_otp_status(otp_verifications_instance.otp_secret_key_id, cache_custom_key, set_task_schedule_time_minutes)
+        except TwilioRestException as e:
+            return "Error\n" + str(e)
+        
+    
+    
+        
+    if for_forget_password:
+        # get the formal message from cache
+        formal_message = get_formal_messages_from_cache("forget_password_verification")
+        print(formal_message)
+        email_subject = formal_message.translated_text()
+        message = str(formal_message.translated_description())
+        # replace some text with data
+        # replace the client name with the name of the user
+        message = message.replace(str(_("[CLIENT NAME]")), f"{user.first_name} {user.last_name}")
+        # replace the otp code with the real otp code
+        message = message.replace(str(_("[OTP CODE]")), otp_dict["otp"])
+        # replace link with real link
+        # http://127.0.0.1:8000/en/users/forget-password/{user.username}/otp-verification
+        message = message.replace("[LINK]", f"https://72bd-154-177-216-77.ngrok-free.app/en/users/forget-password/{user.username}/otp-verification")
+        
+        if send_by_email:
+            email_receiver = [user.email,]
+            email_sender = settings.EMAIL_HOST_USER
+            send_mail(email_subject,message, email_sender, email_receiver, fail_silently=False)
+            # create a OTPVerifications instance fro the email sent with otp
+            otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_password", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="email")
+            otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
+            # save to the cache
+            cache.set(f"otp_{user.username}_for_forget_password", otp_updated_cache, timeout=600)
+            # set schedule tasks to make the otp status "cancelled" if user not use it in specified time
+            # make_otp_status_cancelled_after_interval(otp_verifications_instance.otp_secret_key_id, f"otp_{user.username}", schedule=(set_task_schedule_time_minutes*60))
+            schedule_task_to_update_the_otp_status(otp_verifications_instance.otp_secret_key_id, f"otp_{user.username}_for_forget_password", 10)
+            
+        else:
+            print("otp sent to phone is: ", otp_dict["otp"])
+
+
+# global_db_temporary_variables
+otp_emil_user_data_dic = {}
+
+def create_user_data_dictionary_cache(is_authenticated, user_ip_or_id):
+    if is_authenticated:
+        return {
+            "user_object": ExtendedUser.objects.get(user_id=user_ip_or_id),
+            "selected_country": None,
+            "supported_languages_for_country": [],
+            "selected_language": None,
+            "access_and_security_verified": False,
+            "user_addresses": []
+        }
+    else:
+        return {
+            "selected_country": None,
+            "supported_languages_for_country": [],
+            "selected_language": None
+        }
+        
+def get_user_addresses(user_id):
+    """
+    This function will search in the DB for all user addresses using the user_id which is the primary key
+
+    Args:
+        user_id (uuid4): the id of the user
+
+    Returns:
+        list: will return a list of address object that belong to the user if exists, otherwise will return empty string
+    """
+    # get all addresses for that user
+    user_addresses = UserAddress.objects.select_related("user").filter(user__user_id=user_id)
+    # check if the user already added addresses
+    if user_addresses.exists():
+        # create the addresses list in which, each item will be a dict that contain the address obj and the related data objs like country, city, etc..
+        addresses_list_dict = []
+        # Loop inside the objects
+        for user_address in user_addresses:
+            addresses_list_dict.append({
+                "address_obj": user_address,
+                "address_country": user_address.country,
+                "address_city": user_address.city,
+                "address_governorate": user_address.governorate,
+            })
+        # will return a list of addresses that belong to that user
+        return addresses_list_dict
+    else:
+        # will return empty list, which means that there is no addresses found for that user
+        return []
+
+# function to help the db models
+# Validate the img extension is .jpg, .png and .jpeg
+def upload_user_profile_image(user , filename):
+    """_summary_
+
+    Args:
+        user: take the username (Primary key)
+        filename: take the photo
+
+    Returns:
+        a new path to store the image of the user profile
+    """
+    # return u'users_media/%s/images/%s/%s' % (str(user.username), str(timezone.now().strftime("/%Y/%m/%d")).replace('.' , '/'), filename)
+    return f"""users_media/{user.username}/images/{timezone.now().strftime("%Y")}/{timezone.now().strftime("%m")}/{timezone.now().strftime("%d")}/{filename}"""
+
+def validate_image_extensions(value) :
+    ext = os.path.splitext(value.name)[1]  # [0] returns path+filename
+    valid_extensions = ['.jpg', '.png', '.jpeg']
+    if not ext.lower() in valid_extensions :
+        raise ValidationError('Unsupported file extension.')
+    
+
+# DB Model Manage class
+class ExtendedUserManger(models.Manager):
+    def get_all_supported_languages(self):
+        get_get_all_supported_languages_from_cache = cache.get("supported_languages")
+        if get_get_all_supported_languages_from_cache is not None:
+            return get_get_all_supported_languages_from_cache
+        else:
+            del get_get_all_supported_languages_from_cache
+            get_supported_languages = SupportedLanguages.objects.all()
+            pass_to_dic_supported_languages = {}
+            for db_obj in get_supported_languages:
+                pass_to_dic_supported_languages[f'{db_obj.language_slug}'] = db_obj.language_name
+            cache.set("supported_languages", pass_to_dic_supported_languages, timeout=None)
+            return pass_to_dic_supported_languages
+    
+
+    
+
+# Create your models here.
+class ExtendedUser(AbstractUser):
+    GENDERS = {"M":_("Male"),"F":_("Female")}
+    SOCIAL_STATE = {"S":"Single","M":"Married"}
+    user_id = models.UUIDField(editable=False, null=False, primary_key=True, default=uuid.uuid4)
+    username = models.CharField(max_length=500, null=False, blank=False, unique=True, verbose_name="Username", help_text="Enter a new username")
+    password = models.CharField(max_length=1000, null=False, blank=False, verbose_name="Password", help_text="Enter your password", validators=[validate_password])
+    first_name = models.CharField(max_length=500, null=False, blank=False, verbose_name="First name", help_text="Enter your first name")
+    middle_name = models.CharField(max_length=500, null=False, blank=False, verbose_name="Middle name", help_text="Enter your Middle name")
+    last_name = models.CharField(max_length=500, null=False, blank=False, verbose_name="Last name", help_text="Enter your last/family name")
+    email = models.EmailField(max_length=512, null=False, blank=False, verbose_name="E-mail", help_text="Enter your email", unique=True)
+    phone_number = PhoneNumberField(null=False, blank=False, unique=True,verbose_name = "Phone number", help_text="Enter her your phone number")
+    gender = models.CharField(max_length=1, null=False, blank=False, verbose_name=_("Gender"), help_text=_("Select your gender"), choices=GENDERS)
+    social_state = models.CharField(max_length=1, null=False, blank=False, verbose_name="Social state", help_text="Select your social state single or married", choices=SOCIAL_STATE)
+    profile_img = models.ImageField(validators=[validate_image_extensions], upload_to=upload_user_profile_image, blank=True, verbose_name="Profile Image", help_text="If you want, you can add a profile image")
+    number_of_addressed = models.PositiveBigIntegerField(editable=False, null=False, default=0)
+    is_client_vip = models.BooleanField(default=False, null=False, blank=False, verbose_name="Is prime", help_text="Click if the client is prime")
+    is_have_read_policy = models.BooleanField(verbose_name="User reed policy", default=False, blank=False, null=False)
+    is_have_active_email = models.BooleanField(editable=False, default=False, null=False)
+    is_have_active_phone = models.BooleanField(editable=False, default=False, null=False)
+    user_preferred_language = models.ForeignKey(SupportedLanguages, null=True, blank=False, verbose_name="Preferred Language", on_delete=models.SET_NULL)
+    user_country = models.ForeignKey(Country, blank=False, null=True, verbose_name="Country", help_text="Select your Country", on_delete=models.SET_NULL)
+    
+    
+    class Meta:
+        verbose_name_plural="Users"
+    
+    
+    
+    def __str__(self):
+        if self.gender == "F":
+            if self.social_state == "S":
+                return f"User {self.username} | Mrs. {self.first_name} {self.last_name}"
+            else:
+                return f"User {self.username} | Miss. {self.first_name} {self.last_name}"
+        else:
+            return f"User {self.username} | Mr. {self.first_name} {self.last_name}"
+        
+    def validate_image(self, value):
+        ext = os.path.splitext(value)[1]  # [0] returns path+filename
+        valid_extensions = ['.jpg', '.png', '.jpeg']
+        if not ext.lower() in valid_extensions :
+            return False
+        else:
+            return True
+
+        
+class UserDeletedData(models.Model):
+    user_deleted_data_id = models.UUIDField(primary_key=True, null=False, default=uuid.uuid4, editable=False)
+    user_id = models.UUIDField(blank=False, null=False, verbose_name="User_id", unique=True)
+    user_deleted_addresses = models.JSONField(null=True, blank=True)
+    
+    class Meta:
+        verbose_name_plural = "Deleted User Data"
+        verbose_name = "Deleted User Data"
+        ordering = ("user_id",)
+        
+    def __str__(self):
+        return f"{self.user_id} | {self.user_deleted_addresses[f'{self.user_id}'][0]['username']}"
+        
+        
+class UserAddress(models.Model):
+    address_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
+    user = models.ForeignKey(ExtendedUser, on_delete=models.CASCADE, blank=False, null=True, verbose_name="Select User", help_text="Select the user", related_name="address_user")
+    full_name = models.CharField(max_length=30, blank=False, null=False, verbose_name="Full name", help_text="Enter your full name for the owner of the address")
+    phone_number = models.CharField(max_length=30, blank=True, null=True, verbose_name="Backup phone", help_text="Enter your backup phone number")
+    building_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Building number", help_text="Enter your building number")
+    floor_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Floor number", help_text="Enter your floor number")
+    apartment_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Apartment number", help_text="Enter your apartment number")
+    street_name = models.CharField(max_length=200, blank=False, null=False, verbose_name="Street name", help_text="Enter your street number")
+    postal_code = models.CharField(max_length=30, blank=False, null=False, verbose_name="Postal code", help_text="Enter your postal code")
+    neighborhood = models.CharField(max_length=200, blank=False, null=False, verbose_name="Neighborhood/Zone name", help_text="Enter your neighborhood/zone name")
+    city = models.ForeignKey(Cites, blank=False, null=False, verbose_name="Select city", help_text="Select your city", on_delete=models.PROTECT)
+    country = models.ForeignKey(Country, on_delete=models.PROTECT, verbose_name="Select country", related_name="address_country", blank=False, null=False)
+    governorate = models.ForeignKey(Governorate, on_delete=models.PROTECT, verbose_name="Select governorate", related_name="address_country_governorate", blank=False, null=False)
+    additional_instruction = models.TextField(max_length=10000, blank=True, null=True, verbose_name="Additional instruction", help_text="Add additional instruction")
+    is_default = models.BooleanField(blank=False, null=False, default=False, verbose_name=_("Default address"), help_text=_("Do you want to make this address as default?"))
+    
+    class Meta:
+        verbose_name_plural = "User Addresses"
+        verbose_name = "Address"
+        
+        
+    def __str__(self):
+        return f"{self.user.username}| {self.full_name}, {self.street_name}, {self.governorate}, {self.country}"
+        
+        
+    
+    # def save(self, *args, **kwargs):
+    #     num_of_addresses = self.user.number_of_addressed
+    #     ExtendedUser.objects.filter(self.user.)
+    #     super(UserAddress, self).save(*args, **kwargs)
+    
+        
+class OTPVerifications(models.Model):
+    # the otp secret key will be the primary key of this table as it's unique
+     otp_secret_key_id = models.CharField(max_length=64, null=False, editable=False, primary_key=True)
+     otp = models.CharField(max_length=10, null=False, blank=False, verbose_name=(_("OTP code")))
+     otp_valid_until = models.DateTimeField(blank=False, null=False, verbose_name=_("OTP valid until"))
+     otp_expire_interval = models.PositiveIntegerField(blank=False, null=False, verbose_name=_("OTP expiration interval"), help_text=_("The OTP expiration interval is in minutes"))
+     OTP_TYPE = (
+         ("otp_email", _("Email verification")),
+         ("otp_phone", _("Phone number verification")),
+         ("otp_password", _("Forget password verification")),
+         ("otp_auth", _("Authentication")),
+     )
+     otp_type = models.CharField(max_length=16, blank=False, null=False, verbose_name=_("OTP verification type"), choices=OTP_TYPE)
+     otp_user = models.ForeignKey(ExtendedUser,null=False, blank=False, on_delete=models.CASCADE, verbose_name=_("User"), related_name="otp_users")
+     otp_message_sent = models.TextField(verbose_name=_("Message OTP sent to user"), max_length=10000, blank=False, null=False)
+     otp_message_sent_at = models.DateTimeField(null=False, blank=False, default=timezone.now, verbose_name=_("OTP message sent at"))
+     OTP_MESSAGE_SENT_VIA = (
+         ("email", _("E-mail")),
+         ("sms", _("Phone SMS")),
+     )
+     otp_message_sent_via = models.CharField(max_length=32, blank=False, null=False, verbose_name=_("OTP message sent via"), choices=OTP_MESSAGE_SENT_VIA)
+     otp_verified_at = models.DateTimeField(null=True, blank=True, verbose_name=_("OTP verified at"))
+     OTP_STATUS = (
+         ("confirmed", _("Confirmed")), # user has verified the OTP in the allowed period
+          ("hold", _("On hold")), # User not verified yet the OTP, but still at the allowed period
+          ("cancelled", _("Cancelled")), # User not verified the OTP and the allowed period is finished (The otp expiration interval is max 10 minutes)
+          ("expired",_("Expired")), # When otp is expired
+          ("error_session", _("Error occurred during otp verification process (Invalid session error)"),), # An error occurred in system
+     )
+     otp_status = models.CharField(max_length=255, blank=False, null=False, choices=OTP_STATUS, default="hold", verbose_name=_("OTP status"))
+     otp_json = models.JSONField(null=True, blank=True,)
+     
+     
+     def __str__(self):
+         return _("OTP number: (%(otp)s), for user (%(user)s)") % {"otp": self.otp, "user":self.otp_user.username}
+   
+  
+
+    
+    
+
+
+# DB Signals
+# Post save signals
+# Post save signal for update the field "number_of_addressed" in db model "ExtendedUser", when the user add new address
+@receiver(post_save, sender=UserAddress)
+def update_num_of_addresses_on_create_new_address_for_user(sender, instance, **kwargs):
+    # Increase the number of address the user have, when create new address
+    get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
+    if kwargs.get("created"):
+        get_recent_number_of_addressed += 1
+        ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
+        del get_recent_number_of_addressed
+
+@receiver(post_save, sender=UserAddress)      
+def update_user_address_list_in_user_data_cache(sender, instance, **kwargs):
+    """
+    In this db signal the user list addresses inside the user data cache dict will be update on create and updated
+    """
+    # ge the user id from foreign key "user"
+    user_id = instance.user.user_id
+    # get the user data dict from the cache
+    get_user_data_cache = cache.get(user_id)
+    # update the user addresses list in the user data dict
+    get_user_data_cache["user_addresses"] = get_user_addresses(user_id)
+    # update the cache
+    cache.set(f"{user_id}", get_user_data_cache, None)
+        
+        
+# Create otp and send it by email when a new user is created
+@receiver(post_save, sender=ExtendedUser)
+# This function is responsible for sending and email to the new user with an otp to verify the email
+def create_otp_and_send_email_when_user_created(sender, instance, created, **kwargs):
+    # check if the post save signal is for new user created
+    if created:
+        # if this new user is a super user, so we will another codes
+        if instance.is_superuser:
+            pass
+        # if normal user (not an admin)
+        else:
+            # send email
+            send_otp_to_email_or_phone_when_user_ask(instance, 2)
+            # # set the interval time of expiration otp to 2 minutes 
+            # expiration_interval = 2
+            # # create and return, the otp code, the secret key, the validation of the code until, and the expiration_interval, in a form of a python dictionary
+            # otp_data = create_otp_with_interval(expiration_interval)
+            # # create data dictionary to save it in cache
+            # cache_dictionary_otp = {
+            #     'user':instance,
+            #     'otp_data': otp_data,  
+            # }
+            # # we will store this dic otp_emil_user_data_dic in db model called LastStavedJSON, that take only one record of type json
+            
+            # # send the email to the user
+            # # print(otp_data['otp'])
+            # email_subject = "Email verification"
+            # message = f"""
+            # Hi {instance.first_name} {instance.last_name}, here is your OTP ({otp_data['otp']})\n
+            # Il will expire in {expiration_interval} minute.\n
+            # you can go to the activation page using this link: http://127.0.0.1:8000/users/email_verification_otp_page/{instance.username}
+            # """
+            # email_receiver = [instance.email,]
+            # email_sender = settings.EMAIL_HOST_USER
+            # # print("OTP = ", otp_data["otp"])
+            # send_mail(email_subject,message, email_sender, email_receiver, fail_silently=False)
+            # # create a OTPVerifications instance fro the email sent with otp
+            # otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_data["secret_key"], otp=otp_data["otp"], otp_valid_until=otp_data["valid_til"], otp_expire_interval=otp_data["interval"], otp_type="otp_email", otp_user=instance, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="email")
+            # cache_dictionary_otp["otp_verifications_instance"] = otp_verifications_instance
+            # # save to the cache
+            # cache.set(f"otp_{instance.username}", cache_dictionary_otp, timeout=None)
+        
+# Pre delete signals
+@receiver(pre_delete, sender=UserAddress)
+def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
+    # Decrease the number of address the user have, when delete an address
+    get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
+    get_recent_number_of_addressed -= 1
+    ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
+    del get_recent_number_of_addressed
+    
+@receiver(pre_delete, sender=UserAddress)
+def store_all_user_address_when_user_delete(sender, instance, **kwargs):
+    if UserDeletedData.objects.filter(user_id = instance.user.user_id).exists():
+        get_exists_delete_user_address = UserDeletedData.objects.get(user_id = instance.user.user_id).user_deleted_addresses
+        get_exists_delete_user_address[f"{instance.user.user_id}"].append(
+            {"address_id":str(instance.address_id),"username": instance.user.username,"full_name": instance.full_name, "phone_number": instance.phone_number, "building_number": instance.building_number, "floor_number": instance.floor_number, "apartment_number": instance.apartment_number, "street_name": instance.street_name, "postal_code": instance.postal_code, "neighborhood": instance.neighborhood, "city": instance.city.city_name, "country": instance.country.country_name, "governorate": instance.governorate.governorate_name})
+        UserDeletedData.objects.filter(user_id = instance.user.user_id).update(user_deleted_addresses = get_exists_delete_user_address)
+    else:
+        # Store all address data as JSON on the record when user deleted
+        user_deleted_addresses = {str(instance.user.user_id): [
+            {"address_id":str(instance.address_id),"username": instance.user.username,"full_name": instance.full_name, "phone_number": instance.phone_number, "building_number": instance.building_number, "floor_number": instance.floor_number, "apartment_number": instance.apartment_number, "street_name": instance.street_name, "postal_code": instance.postal_code, "neighborhood": instance.neighborhood, "city": instance.city.city_name, "country": instance.country.country_name, "governorate": instance.governorate.governorate_name}]}
+        UserDeletedData.objects.create(user_deleted_addresses=user_deleted_addresses, user_id=instance.user.user_id)
+        del user_deleted_addresses
+        
+        
+# update the cache when user is updated
+@receiver(post_save, sender=ExtendedUser)
+def update_user_cache(sender, instance, created, **kwargs):
+    if not created:
+        user_data_cache_dict = {}
+        try:
+            user_data_cache_dict = cache.get(f"{instance.user_id}")
+        except:
+          pass
+        # check that user_data_cache_dict contains dictionary not None
+        if user_data_cache_dict == None: 
+            user_data_cache_dict = {}
+        get_user_db_object = instance
+        user_data_cache_dict["user_object"] = instance
+        user_data_cache_dict["selected_country"] = get_user_db_object.user_country
+        user_data_cache_dict["supported_languages_for_country"] = [language for language in SupportedLanguages.objects.filter(country=user_data_cache_dict["selected_country"])]
+        user_data_cache_dict["selected_language"] = get_user_db_object.user_preferred_language
+        cache.set(f"{instance.user_id}", user_data_cache_dict, None)
+        

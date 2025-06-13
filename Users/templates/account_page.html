@@ -1,0 +1,246 @@
+{% extends extend_template %}
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+{% load django_htmx %}
+
+{% comment %} Head part {% endcomment %}
+{% block add_new_style %}
+<link rel="stylesheet" href="{% static '/css/account_page_style.css' %}" />
+{% endblock  %}
+{% block web_title %}
+      <title>Book Store App| Account</title>
+{% endblock %}
+
+
+{% comment %} Nav bar links left side {% endcomment %}
+{% block nav_link_1_home %}
+                  <div class="link-icon">
+                    <a href="{% url "BookstoreApp:home_page" %}">{{top_navbar_main_links_home}}</a>
+                  </div>
+{% endblock  %}
+
+{% block nav_link_icon_account %}
+  <div class="icons account">
+    <a href="{% url "Users:profile" username=user.username %}" class="icon">
+      <div class="svg">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="1em"
+          height="1em"
+          viewBox="0 0 512 512"
+        >
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="32"
+            d="M344 144c-3.92 52.87-44 96-88 96s-84.15-43.12-88-96c-4-55 35-96 88-96s92 42 88 96"
+          />
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-miterlimit="10"
+            stroke-width="32"
+            d="M256 304c-87 0-175.3 48-191.64 138.6C62.39 453.52 68.57 464 80 464h352c11.44 0 17.62-10.48 15.65-21.4C431.3 352 343 304 256 304Z"
+          />
+        </svg>
+      </div>
+    </a>
+    
+  </div>
+{% endblock  %}
+
+
+{% block body %}
+<section class="account">
+    <div class="container">
+        {% if messages %}
+          <h1>Message</h1>
+          <div class="massages-to-user">
+            {% for message in messages  %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <div {% if message.extra_tags %} class="message_error message_body {{message.extra_tags}}" {% else %} class="message_error message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div {% if message.extra_tags %} class="message_success message_body {{message.extra_tags}}" {% else %} class="message_success message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div {% if message.extra_tags %} class="message_warning message_body {{message.extra_tags}}" {% else %} class="message_warning message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="row photo-welcome-text">
+            <div class="profile-img" >
+                <div class="image" id="user_profile_img_id">
+                  {% if user.profile_img %}
+                    
+                    <img src="{{user.profile_img.url}}" alt="User" class="user-photo">
+                  {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6m0 14c-2.03 0-4.43-.82-6.14-2.88a9.95 9.95 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20"/></svg>
+                  {% endif %}
+                </div>
+                {% if user.profile_img %}
+                  <label for="add_or_edite_image_profile_id">
+                    <div class="svg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                            <g fill="none">
+                                <path
+                                    d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                                <path fill="currentColor"
+                                    d="M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095l-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z" />
+                            </g>
+                        </svg>
+                    </div>
+                    {% comment %} Tool-tip message added {% endcomment %}
+                    {% include "reusable_templates/tool_tip.html" with tool_tip_message=account_page_tool_tip_1 dir="l" %}
+                  </label>
+                  <div class="delete_image_profile" hx-get="{% url "Users:delete-profile-image" username=user.username %}" hx-trigger="click">
+                    <div class="svg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm2 4l6 6m0-6l-6 6"/></svg>
+                    </div>
+                    {% comment %} Tool-tip message added {% endcomment %}
+                    {% include "reusable_templates/tool_tip.html" with tool_tip_message=account_page_tool_tip_2 dir="r" %}
+                  </div>
+                {% else %}
+                  <label for="add_or_edite_image_profile_id" >
+                    <div class="svg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="currentColor" d="M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5z"/></g></svg>
+                    </div>
+                    {% include "reusable_templates/tool_tip.html" with tool_tip_message=account_page_tool_tip_3 dir="l" %}
+                  </label>
+                {% endif %}
+              <form class="edit-upload-img">
+                  {% csrf_token %}
+                  <input type="file" accept="image/png, image/jpeg, image/jpg" name="add_or_update_image_profile" id="add_or_edite_image_profile_id" hx-encoding='multipart/form-data' hx-trigger="change" hx-post="{% url "Users:update-profile-image" username=user.username %}" hx-target="#user_profile_img_id" hx-swap="outerhtml">
+              </form>
+            </div>
+            <p class="welcome-text">
+                <span>Welcome</span>{{user.first_name}} {{user.last_name}}!
+            </p>
+        </div>
+        <div class="row account-pages-card">
+            <a href="" class="card card1-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{my_orders_card_icon.wsi_image.url}}" alt="{{my_orders_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_orders_card}}</h3>
+                    <p>{{account_page_orders_card.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="{% url "Users:access-and-security" username=request.user.username %}" class="card card2-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{access_and_security_card_icon.wsi_image.url}}" alt="{{access_and_security_card_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_access_and_security}}</h3>
+                    <p>{{account_page_access_and_security.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="" class="card card3-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{vip_card_icon.wsi_image.url}}" alt="{{vip_card_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_vip_card}}</h3>
+                    <p>{{account_page_vip_card.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="{% url "Users:user-addresses" username=request.user.username %}" class="card card4-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{my_addresses_card_icon.wsi_image.url}}" alt="{{my_addresses_card_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_addresses_card}}</h3>
+                    <p>{{account_page_addresses_card.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="" class="card card5-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{my_payments_card_icon.wsi_image.url}}" alt="{{my_payments_card_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_payments_card}}</h3>
+                    <p>{{account_page_payments_card.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="" class="card card6-7">
+                <div class="left-side-card">
+                    <div class="img">
+                        <img src="{{my_account_balance_card_icon.wsi_image.url}}" alt="{{my_account_balance_card_icon.wsi_image_name}}">
+                    </div>
+                </div>
+                <div class="right-size-card">
+                    <h3>{{account_page_account_wallet_card}}</h3>
+                    <p>{{account_page_account_wallet_card.translated_description|linebreaks}}</p>
+                </div>
+            </a>
+
+            <a href="{% url 'Users:logout' username=request.user.username %}" class="card card7-7">
+              <div class="left-side-card">
+                  <div class="img">
+                      <img src="{{logout_card_icon.wsi_image.url}}" alt="{{my_account_balance_card_icon.wsi_image_name}}">
+                  </div>
+              </div>
+              <div class="right-size-card">
+                  <h3>{{account_page_logout_card}}</h3>
+                  <p>{{account_page_logout_card.translated_description|linebreaks}}</p>
+              </div>
+          </a>
+        </div>
+    </div>
+</section>
+{% endblock  %}
+
+{% block js_files %}
+<script src="{% static '/js/htmx.min.js' %}"></script>
+<script src="{% static '/js/message-in-app.js' %}"></script>
+{% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<h1>{{LANGUAGE_CODE}}</h1>
+<script src="{% static '/js/arabic_js/arabic_main.js' %}"></script>
+{% else %}
+<script src="{% static '/js/main.js' %}"></script>
+<h1>{{LANGUAGE_CODE}}</h1>
+{% endif %}
+{% endblock  %}

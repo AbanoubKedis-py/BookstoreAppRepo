@@ -1,0 +1,186 @@
+html {
+    direction: rtl;
+}
+
+.svg {
+
+}
+
+.page_navigator > .container > .navigator {
+    margin-right: 2rem !important;
+}
+
+.page_navigator > .container > .navigator > .svg {
+    transform: rotate(180deg) !important;
+}
+
+.product-single > .container > .row > .col2-2 {
+    margin-right: 0 !important;
+    margin-left: -2rem !important;
+}
+
+.single-product-row > .product-summary > .product-summery-main > .product-format-quantity-add-cart > .product-quantity-add-cart > .add-cart {
+    margin-left: 0 !important;
+    margin-right: 2.4rem !important;
+}
+
+.single-product-row > .product-summary > .product-summery-main > .product-reviews-and-author > .product-reviews {
+    margin-right: 0 !important;
+    margin-left: 2rem !important;
+}
+
+.single-product-row > .product-summary > .product-summery-main > .product-reviews-and-author > .product-reviews > .number-of-review {
+    margin-left: 0 !important;
+    margin-right: 1.6rem !important;
+}
+
+.single-product-media-row > .single-product-media-cols > .list-btns-col{
+    border-right: none;
+    border-left: 1px solid var(--border-color-1);
+}
+
+.single-product-media-row > .single-product-media-cols > .list-btns-col > .btns-list {
+
+    padding: 6.4rem 0 0 1.5rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col {
+    padding: 6.4rem 6.4rem 0 1.5rem;
+}
+
+.single-product-row > .product-summary > .product-summery-footer > a{
+    margin: 1rem 0 0 2.4rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+
+}
+
+.single-product-row > .product-summary > .product-summery-footer > a > .svg {
+    margin-right: 0;
+    margin-left: 0.8rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-detail-table > table {
+    text-align: right;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .reviews-rating > .row1-2 > .avg-rating-and-stars  > .num-reviews-and-stars {
+    margin-left: 0;
+    margin-right: 1.6rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .reviews-rating > .row1-2 > .avg-rating-and-stars  > .num-reviews-and-stars > .review-stars > .review {
+    margin-right: 0rem;
+    margin-left: 1rem;
+}
+
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .reviews-rating > .row2-2 > ul > li > a > span:first-child {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .reviews-rating > .row2-2 > ul > li > a > span:nth-child(2) {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .comment-reviews > .customers-comments-row > .comment-list > .comment > .comment-text > .customer-name-and-star-reviews > h6 {
+    margin-right: 0;
+    margin-left: 1.6rem;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .comment-reviews > .write-your-comment-row > .write-comment > .write-comment-form > .your-review > h4 {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .comment-reviews > .write-your-comment-row > .write-comment > .write-comment-form > .your-comment > textarea {
+    font-size: 1.6rem;
+    color:  var(--text-color);
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: right;
+    border: 1px solid var(--border-color-1);
+    border-radius: 1rem;
+    padding: 1.6rem 2.4rem;
+    resize: vertical;
+    transition: all 0.5s ease-in-out;
+}
+
+.single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .comment-reviews > .write-your-comment-row > .write-comment > .write-comment-form > .your-comment > textarea::placeholder {
+    width: 100%;
+    transform: translate(49%, -50%);
+    text-align: right ;
+}
+
+.col2-2 > .aside-row1-2 > .other-products-list > .other-product-list-item > .other-product-item > .other-product-text {
+    margin-left: 0;
+    margin-right: 1.6rem;
+    padding-left: 0;
+    padding-right: 0.4rem;
+}
+
+.col2-2 > .aside-row2-2 > .other-site-features-list > .other-site-feature-li > .other-site-feater-item > .other-site-feature-icon {
+    margin-right: 0;
+    margin-left: 1.6rem;
+}
+
+.related-products > .container > .row2-2 > .related-product-slider-external-frame {
+    direction: ltr ;
+}
+
+.related-products-slider-internal-frame > .related-products-slider-card {
+    direction: rtl !important;
+}
+
+.slider-left-right-btn {
+    width: min(110%, 99vw);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    /* z-index: -1; */
+}
+
+
+@media screen and (max-width: 1000px) {
+
+    .single-product-media-row > .single-product-media-cols > .media-col {
+        border-left: none;
+        border-right: 1px solid var(--border-color-1);
+        padding-left: 0;
+        padding-right: 1.5rem;
+        
+    }
+    .single-product-media-row > .single-product-media-cols > .media-col > .product-reviews > .comment-reviews > .write-your-comment-row > .write-comment > .write-comment-form > .your-comment > textarea::placeholder {
+        width: 100%;
+        text-align: left;
+        transform: translate(50%, -30px);
+    }
+}
+
+@media screen and (max-width: 899px) {
+    .related-products-slider-internal-frame > .related-products-slider-card {
+        min-width: calc(100% / 2);
+        max-width: calc(100% / 2);
+    }
+}
+
+
+/* @mixin horizontal-margin($left: initial, $right: initial) {
+    &[dir="ltr"] {
+      margin-left: $left;
+      margin-right: $right
+    }
+  
+    &[dir="rtl"] {
+      margin-right: $right;
+      margin-right: $left;
+    }
+  } */

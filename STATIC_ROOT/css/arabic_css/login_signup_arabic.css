@@ -1,0 +1,29 @@
+.login-signup-cards > .signup-card {
+    margin-right: 0rem;
+    margin-left: 2rem;
+}
+
+.login-signup-cards > .login-card {
+    margin-right: 2rem;
+    margin-left: 0rem;
+}
+
+.radio-row > p {
+    margin-right: 0;
+    margin-left: 1.5rem;
+}
+
+.policy-and-submit-button > .btn_black_submit {
+    margin-right: 1rem !important;
+    margin-left:0 !important;
+}
+
+.policy-and-submit-button  *:not(button){
+    margin-left: 0 !important;
+    margin-right: 0.5rem !important;
+}
+
+.input-external-frame > .help_text_ul {
+    margin: 1rem 2rem 0 0 !important;
+    align-items: flex-start !important;
+}

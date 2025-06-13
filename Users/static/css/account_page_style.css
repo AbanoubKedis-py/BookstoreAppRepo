@@ -1,0 +1,229 @@
+
+section {
+    width: inherit;
+    margin: 3rem 0; 
+}
+
+section.account {
+    margin-top: 10rem;
+}
+
+
+
+.container {
+    width: min(90%, 1430px);
+    margin: 0 auto;
+
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    margin: 3rem 0;
+}
+
+.svg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.account > .container > .photo-welcome-text {
+    border-bottom: 1px solid gray;
+    align-items: center;
+    position: relative;
+}
+
+
+.account > .container > .photo-welcome-text > .profile-img {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    height: fit-content;
+    margin: 2rem;
+    
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .image {
+    display: flex;
+    border-radius: 100%;
+    border: 0.5rem solid #f75454;
+    
+    -webkit-box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+    -moz-box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+    box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .image:has(img) {
+    padding: 0;
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .image:has(img) > img{
+    width: min(25vw, 20rem);
+    height: min(25vw, 20rem);
+    border-radius: 100%;
+    margin: 1.5rem;
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .image:not(:has(img)) {
+    font-size: min(25vw, 20rem);
+    padding: 1.5rem;
+    color: #f75454;
+}
+
+.account > .container > .photo-welcome-text > .profile-img > label,div.delete_image_profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f75454;
+    font-size: min(5vw, 2.5rem);
+    border: 0.2rem solid #f75454;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border-radius: 100%;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.5rem;
+
+    position: absolute;
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .delete_image_profile {
+    bottom: 0%;
+    right: min(-1vw, -2.5rem);
+}
+
+.account > .container > .photo-welcome-text > .profile-img > label {
+    bottom: 0%;
+    left: min(-1vw, -2.5rem);
+}
+
+
+
+.account > .container > .photo-welcome-text > .profile-img > label:hover,div.delete_image_profile:hover {
+    background-color: #f75454;
+    color: white;
+    -webkit-box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+    -moz-box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+    box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
+}
+
+.account > .container > .photo-welcome-text > .profile-img > .test {
+    display: none;
+}
+
+.account > .container > .photo-welcome-text > .welcome-text {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem;
+    font-weight: bold;
+    font-size: min(5vw, 3rem);
+    padding: 1rem 0;
+
+}
+
+.account > .container > .photo-welcome-text > .welcome-text > span{
+    font-size: min(5vw, 2.5rem);
+    margin-bottom: 1rem;
+}
+
+
+.account > .container > .account-pages-card{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px,1fr));
+    gap: 2rem;
+    padding-bottom: 5rem;
+    border-bottom: 1px solid gray;
+}
+
+.account > .container > .account-pages-card > .card {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border: 1px solid gray;
+    border-radius: 1rem;
+    align-self: stretch;
+    padding: 1.5rem 2rem;
+    text-decoration: none;
+    color: black;
+
+    transition: all 0.3s ease-in-out;
+}
+
+.account > .container > .account-pages-card > .card:hover {
+    -webkit-box-shadow: 14px 11px 25px -6px rgba(212,212,212,1);
+    -moz-box-shadow: 14px 11px 25px -6px rgba(212,212,212,1);
+    box-shadow: 14px 11px 25px -6px rgba(212,212,212,1);
+}
+
+.account > .container > .account-pages-card > .card > .left-side-card {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    margin-right: 2rem;
+}
+
+.account > .container > .account-pages-card > .card > .left-side-card > .img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.account > .container > .account-pages-card > .card > .left-side-card > .img > img{
+    width: 100px;
+}
+
+.account > .container > .account-pages-card > .card1-7 > .left-side-card > .img > img{
+    width: 120px;
+}
+
+.account > .container > .account-pages-card > .card > .right-size-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem 1rem;
+}
+
+.account > .container > .account-pages-card > .card > .right-size-card > h3 {
+    font-size: 2rem;
+}
+
+.account > .container > .account-pages-card > .card > .right-size-card > p {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+}
+
+
+@media screen and (max-width: 800px) {
+    .account > .container > .account-pages-card {
+        grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    }
+
+    .row {
+        padding: 0;
+    }
+}
+
+/* RTL style for arabic */
+html[dir="rtl"] .account > .container > .account-pages-card > .card > .left-side-card {
+    margin-right: 0 !important;
+    margin-left: 2rem;
+}

@@ -1,0 +1,70 @@
+
+h1 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.module > h2 {
+    font-weight: bold;
+    border-radius: 2px;
+    font-size: 16px;
+}
+
+.object_fields_module > h2 {
+    background-color: #04a250;
+}
+
+.object_relations_fields_module > h2 {
+    background-color: #006d95;
+}
+
+/* Book images */
+.object_inline_images_module > h2 {
+    background-color: #d2700e;
+    font-weight: normal !important;
+}
+
+.object_inline_images_module > .form-row > div > .flex-container > .readonly {
+    flex-grow: 4;
+}
+
+.object_inline_images_module > .form-row > div > .flex-container > .readonly h2 {
+    background-color: #d2700e;
+    font-size: 14px;
+    font-weight: normal !important;
+}
+
+.object_inline_images_module > .form-row > div > .flex-container > label {
+    align-items: center;
+}
+
+
+
+/* book media */
+.object_inline_media_module > h2 {
+    background-color: #dc09ef;
+    font-weight: normal !important;
+}
+
+.object_inline_media_module > .form-row > div > .flex-container > .readonly {
+    flex-grow: 4;
+}
+
+.object_inline_media_module > .form-row > div > .flex-container > .readonly h2 {
+    background-color: #dc09ef;
+    font-size: 14px;
+    font-weight: normal !important;
+}
+
+.object_inline_media_module > .form-row > div > .flex-container > label {
+    align-items: center;
+}
+
+
+
+.image-to-zoom {
+    width: 300px !important;
+    height: 449px !important;
+}
+
+

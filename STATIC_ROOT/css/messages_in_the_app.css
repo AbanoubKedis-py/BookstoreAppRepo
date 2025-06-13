@@ -1,0 +1,145 @@
+.massages-to-user {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    font-size: 1.6rem;
+    margin: 2.5rem 0;
+    margin-bottom: 4rem;
+    transition: all 0.5s ease-in-out;
+}
+
+.massages-to-user > .message_body {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-radius: 1rem;
+    margin: 1rem 0;
+}
+
+.massages-to-user > .message_body > .message-it{
+    flex-basis: 98%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-weight: 500;
+}
+
+
+.massages-to-user > .message_body > .close-message-btn {
+    flex-basis: 2%;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    transition: all 0.5s ease-in-out;
+    padding: 0.5rem;
+    border-radius: 100%;
+}
+
+
+
+.massages-to-user > .message_error {
+    background-color: rgba(189, 72, 72, 0.253);
+    border: 1px solid red;    
+}
+
+.massages-to-user > .message_error > .message-it {
+    color: red;
+}
+
+.massages-to-user > .message_error > .close-message-btn {
+    color: red;
+}
+
+.massages-to-user > .message_success {
+    background-color: rgba(20, 143, 34, 0.253);
+    border: 1px solid green;
+}
+
+.massages-to-user > .message_success > .message-it {
+    color: green;
+    
+}
+
+.massages-to-user > .message_success > .close-message-btn {
+    color: green;
+}
+
+
+.massages-to-user > .message_warning {
+    background-color: rgba(215, 193, 30, 0.253);
+    border: 1px solid rgb(110, 110, 1);    
+}
+
+.massages-to-user > .message_warning > .message-it {
+    color: rgb(110, 110, 1);
+}
+
+.massages-to-user > .message_warning > .close-message-btn {
+    color: rgb(110, 110, 1);
+}
+
+.wipe_message_animation {
+    -webkit-animation: scale-out-tl 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+	animation: scale-out-tl 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .massages-to-user > .message_error > .close-message-btn:hover {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .massages-to-user > .message_success > .close-message-btn:hover {
+        background-color: var(--green);
+        color: var(--white);
+    }
+
+    .massages-to-user > .message_warning > .close-message-btn:hover {
+        background-color: rgb(110, 110, 1);
+        color: var(--white);
+    }
+}
+
+
+
+@-webkit-keyframes scale-out-tl {
+    0% {
+      -webkit-transform: scale(1);
+              transform: scale(1);
+      -webkit-transform-origin: 0 0;
+              transform-origin: 0 0;
+      opacity: 1;
+    }
+    100% {
+      -webkit-transform: scale(0);
+              transform: scale(0);
+      -webkit-transform-origin: 0 0;
+              transform-origin: 0 0;
+      opacity: 1;
+    }
+  }
+  @keyframes scale-out-tl {
+    0% {
+      -webkit-transform: scale(1);
+              transform: scale(1);
+      -webkit-transform-origin: 0 0;
+              transform-origin: 0 0;
+      opacity: 1;
+    }
+    100% {
+      -webkit-transform: scale(0);
+              transform: scale(0);
+      -webkit-transform-origin: 0 0;
+              transform-origin: 0 0;
+      opacity: 1;
+      margin: 0;
+      height: 0;
+      padding: 0;
+    }
+  }

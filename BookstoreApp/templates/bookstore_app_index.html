@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    {% block head %}
+    
+    {% endblock head %}
+
+    {% block title %}
+    <title>Document</title>
+    {% endblock title %}
+    
+</head>
+<body>
+    <header>
+        {% block header %}
+    
+        {% endblock header %}
+    </header>
+    
+    
+
+    {% block body %}
+    <div class="container">
+        <h1>Bookstore part</h1><hr>
+        <ul>
+            <li><a href="{% url "payments" %}">Payments</a></li>
+            <li><a href="{% url "users" %}">Users</a></li>
+            <li><a href="{% url "app-setting" %}">App Settings</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+    </div>
+    {% endblock body %}
+
+    <footer>
+        {% block footer %}
+        
+        {% endblock footer %}
+    </footer> 
+</body>
+</html>

@@ -1,0 +1,148 @@
+{% extends extend_template %}
+{% load static %}
+{% load i18n %}
+
+{% comment %} Head part {% endcomment %}
+{% block add_new_style %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}" />
+<link rel="stylesheet" href="{% static '/css/arabic_css/login_signup_arabic.css' %}" />
+{% else %}
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}" />
+{% endif %}
+{% endblock  %}
+{% block web_title %}
+      <title>Book Store App| Login</title>
+{% endblock %}
+
+
+{% comment %} Nav bar links left side {% endcomment %}
+{% block nav_link_1_home %}
+                  <div class="link-icon">
+                    <a href="{% url "BookstoreApp:home_page" %}">{{top_navbar_main_links_home}}</a>
+                  </div>
+{% endblock  %}
+
+
+{% comment %} Boody {% endcomment %}
+{% block body %}
+{% include "app_templates/page_navigator.html" with navigation_pages=page_navigator %}
+
+<section class="login">
+    <div class="container">
+        <div class="page_navigator display-none">
+          <div class="navigator_links">
+            <a href="{% url "BookstoreApp:home_page" %}" class="home-link">
+              <div class="svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"><path fill="currentColor" d="M261.56 101.28a8 8 0 0 0-11.06 0L66.4 277.15a8 8 0 0 0-2.47 5.79L63.9 448a32 32 0 0 0 32 32H192a16 16 0 0 0 16-16V328a8 8 0 0 1 8-8h80a8 8 0 0 1 8 8v136a16 16 0 0 0 16 16h96.06a32 32 0 0 0 32-32V282.94a8 8 0 0 0-2.47-5.79Z"/><path fill="currentColor" d="m490.91 244.15l-74.8-71.56V64a16 16 0 0 0-16-16h-48a16 16 0 0 0-16 16v32l-57.92-55.38C272.77 35.14 264.71 32 256 32c-8.68 0-16.72 3.14-22.14 8.63l-212.7 203.5c-6.22 6-7 15.87-1.34 22.37A16 16 0 0 0 43 267.56L250.5 69.28a8 8 0 0 1 11.06 0l207.52 198.28a16 16 0 0 0 22.59-.44c6.14-6.36 5.63-16.86-.76-22.97"/></svg>
+              </div>
+            </a>
+            {% comment %} arrow (>) {% endcomment %}
+            <div class="svg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currenColor" d="M9.29 15.88L13.17 12L9.29 8.12a.996.996 0 1 1 1.41-1.41l4.59 4.59c.39.39.39 1.02 0 1.41L10.7 17.3a.996.996 0 0 1-1.41 0c-.38-.39-.39-1.03 0-1.42"/></svg>
+            </div>
+            {% comment %} to add the page account {% endcomment %}
+            <a href="">Account</a>
+            <div class="svg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currenColor" d="M9.29 15.88L13.17 12L9.29 8.12a.996.996 0 1 1 1.41-1.41l4.59 4.59c.39.39.39 1.02 0 1.41L10.7 17.3a.996.996 0 0 1-1.41 0c-.38-.39-.39-1.03 0-1.42"/></svg>
+            </div>
+            <a href="{% url "Users:login" %}">Login</a>
+          </div>
+        </div>
+        {% if messages %}
+          <div class="massages-to-user">
+            {% for message in messages  %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <div {% if message.extra_tags %} class="message_error message_body {{message.extra_tags}}" {% else %} class="message_error message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div {% if message.extra_tags %} class="message_success message_body {{message.extra_tags}}" {% else %} class="message_success message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div {% if message.extra_tags %} class="message_warning message_body {{message.extra_tags}}" {% else %} class="message_warning message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="login-signup-cards">
+          <div class="signup-card card">
+            <div class="card-title"><p>{{login_first_card_title}}</p></div>
+            <div class="card-body">
+              <p class="title">{{login_first_card_body_title}}</p>
+              <p class="text">{{login_first_card_body_title.translated_description}} <br><a href="">{{login_first_card_body_view_more}}</a></p>
+            </div>
+            <a href="{% url "Users:signup" %}" class="btn_black_submit">{{login_first_card_button_text}}</a>
+          </div>
+          <div class="login-card card">
+            <div class="card-title"><p>{{login_second_card_title}}</p></div>
+            <div class="card-body">
+              <form method="POST">
+                {% csrf_token %}
+                {% if form.errors  %}
+                  {% if form.non_field_errors %}
+                  <div class="error">{{form.non_field_errors|linebreaksbr}}</div>
+                  {% endif %}
+                  {% for field in form  %}
+                  <div class="input-external-frame">
+                    <div class="input-frame">
+                      {{field}}
+                      {{field.label_tag}}
+                    </div>
+                  </div>
+                  {% endfor %}
+                {% else %}
+                  {% for field in form  %}
+                  <div class="input-external-frame">
+                    <div class="input-frame">
+                      {{field}}
+                      {{field.label_tag}}
+                    </div>
+                  </div>
+                  {% endfor %}
+                {% endif %}
+                
+                <a href="{% url "Users:forget-password" %}" class="forget_password">{{login_second_card_body_forget_password_link}}</a>
+                <button type="submit" class="btn_black_submit">{{login_second_card_body_button_login}}</button>
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+</section>
+{% endblock  %}
+
+
+{% block js_files %}
+<script src="{% static '/js/message-in-app.js' %}"></script>
+{% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<h1>{{LANGUAGE_CODE}}</h1>
+<script src="{% static '/js/arabic_js/arabic_main.js' %}"></script>
+{% else %}
+<script src="{% static '/js/main.js' %}"></script>
+<h1>{{LANGUAGE_CODE}}</h1>
+{% endif %}
+{% endblock  %}

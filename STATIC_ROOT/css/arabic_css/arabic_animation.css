@@ -1,0 +1,228 @@
+@keyframes dorp-down-menu-animation{
+    from {
+        display: none;
+        opacity: 0;
+        top: calc(var(--drop-down-menu-top) + var(--top-3rem));
+    }
+
+    to {
+        display: flex;
+        opacity: 1;
+        top: var(--drop-down-menu-top);
+    }
+}
+
+@keyframes dorp-down-menu-animation-reverse{
+    from {
+        display: flex;
+        opacity: 1;
+        top: var(--drop-down-menu-top);
+    }
+
+    99% {
+        opacity: 0;
+        top: calc(var(--drop-down-menu-top) + var(--top-3rem));
+    }
+
+    to {
+        display: none;
+    }
+}
+
+
+@keyframes nested-dorp-down-menu-animation{
+    from {
+        display: none;
+        opacity: 0;
+        top: var(--top-3rem);
+    }
+
+    to {
+        display: flex;
+        opacity: 1;
+        top: 0;
+    }
+}
+
+@keyframes nested-dorp-down-menu-animation-reverse{
+    from {
+        display: flex;
+        opacity: 1;
+        top: 0;
+    }
+
+    99% {
+        opacity: 0;
+        top: var(--top-3rem);
+    }
+
+    to {
+        display: none;
+    }
+}
+
+@keyframes animation-side-bar-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes animation-side-bar-fade-reverse {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes animation-side-bar-left-to-fill {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0%);
+    }
+}
+
+@keyframes animation-side-bar-left-to-fill-reverse {
+    from {
+        transform: translateX(0%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes animation-side-bar-right-to-fill {
+    from {
+        right: -100%;
+    }
+
+    to {
+        right: 0;
+    }
+}
+
+@keyframes animation-side-bar-right-to-fill-reverse {
+    from {
+        right: 0;
+    }
+
+    99% {
+        right: -100%;
+    }
+
+    to {
+        display: none;
+    }
+}
+
+@keyframes animation-from-bottom-2-top-with-fade {
+    from {
+        opacity: 0;
+        transform: translateY(50%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+}
+
+@keyframes animation-side-bar-right-to-fill-transform{
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0%);
+    }
+}
+
+
+
+@keyframes animation-slider-to-right {
+    from {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+    99% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        display: none;
+    }
+}
+
+@keyframes animation-slider-to-left {
+    from {
+        opacity: 1;
+        transform: translateX(0%);
+    }
+    99% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        display: none;
+    }
+}
+
+@keyframes animation-slider-to-right-to-fille {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+@keyframes animation-slider-to-left-to-fill {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+@keyframes animation-slider-to-normal {
+    to {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    } to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-reverse {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+
+
+

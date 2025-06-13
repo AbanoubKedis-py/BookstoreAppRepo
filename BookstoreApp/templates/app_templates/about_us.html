@@ -1,0 +1,71 @@
+{% extends extend_template %}
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+{% load django_htmx %}
+
+{% comment %} Head part {% endcomment %}
+{% block add_new_style %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<link rel="stylesheet" href="{% static '/css/arabic_css/about_us_arabic.css' %}" />
+{% else %}
+<link rel="stylesheet" href="{% static '/css/about_us.css' %}" />
+{% endif %}
+
+{% endblock  %}
+{% block web_title %}
+      <title>Book Store App| {% translate "About Us" %}</title>
+{% endblock %}
+
+{% comment %} Nav bar links left side {% endcomment %}
+{% block nav_link_1_home %}
+                  <div class="link-icon">
+                    <a href="{% url "BookstoreApp:home_page" %}">{{top_navbar_main_links_home}}</a>
+                  </div>
+{% endblock  %}
+
+{% block body %}
+<section class="about-us">
+    <div class="page-title">
+        <h3>{{page_title}}</h3>
+    </div>
+    <div class="page-full-image">
+        <img src="{{about_us_main_image.wsi_image.url}}" alt="{{about_us_main_image.wsi_description}}">
+    </div>
+    <div class="container">
+        <div class="row row1-3">
+            <div class="col col1-1">
+                <h2 class="big-title">{{about_us_main_title_and_quat}}</h2>
+                <p class="text">
+                    <i>
+                        {{about_us_main_title_and_quat.translated_description}}
+                    </i>
+                </p>
+            </div>
+        </div>
+        <div class="row row2-3">
+            <div class="col col1-1">
+                <h6 class="small-title">{{about_us_sub_title_question}}</h6>
+                <p class="text">
+                    {{about_us_sub_title_question.translated_description}}
+                </p>
+            </div>
+        </div>
+        <div class="row row3-3">
+            <div class="col col1-2">
+                <h6 class="small-title">{{about_us_our_vision_1}}</h6>
+                <p class="text">{{about_us_our_vision_1.translated_description}}</p>
+            </div>
+            <div class="col col2-2">
+                <h6 class="small-title">{{about_us_our_vision_1}}</h6>
+                <p class="text">{{about_us_our_vision_1.translated_description}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
+

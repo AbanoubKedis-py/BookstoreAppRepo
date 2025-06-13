@@ -1,0 +1,14 @@
+.row:has( > .col-sm-7 > .readonly > .file-to-display) {
+    display: var(--display-parent);
+}
+
+.file-to-display {
+    width: 100%;
+    display: var(--display-parent);
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.file-to-display > .show-file {
+    padding: 10px 15px;
+}

@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %} Head part {% endcomment %}
+{% block add_new_style %}
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}" />
+{% endblock  %}
+{% block web_title %}
+      <title>Book Store App| Login</title>
+{% endblock %}
+
+
+{% comment %} Nav bar links left side {% endcomment %}
+{% block nav_link_1_home %}
+                  <div class="link-icon">
+                    <a href="{% url "BookstoreApp:home_page" %}">Home</a>
+                    <span class="svg">
+                      <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+{% endblock  %}
+{% block nav_link_2_categories %}
+                  <div class="link-icon">
+                    <a>Categories</a>
+                  </div>
+{% endblock %}
+{% block nav_link_3_shop %}
+                  <div class="link-icon">
+                    <a>Shop</a>
+                    <span class="svg">
+                      <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+{% endblock %}
+{% block nav_link_4_pages %}
+                  <div class="link-icon">
+                    <a>Pages</a>
+                    <span class="svg">
+                      <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+{% endblock  %}
+{% block nav_link_5_blog %}
+                  <div class="link-icon">
+                    <a>Blog</a>
+                    <span class="svg">
+                      <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+{% endblock  %}
+{% block nav_link_6_other %}
+                  <div class="link-icon">
+                    <a>Others</a>
+                    <span class="svg">
+                      <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+{% endblock %}
+
+{% comment %} Nav bar right side link icons {% endcomment %}
+{% block nav_link_icon_account %}
+
+              <div class="icons account active-navbar-link">
+                
+                <a href="{% url "Users:login" %}" class="icon">
+                  <div class="svg">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 512 512"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="32"
+                        d="M344 144c-3.92 52.87-44 96-88 96s-84.15-43.12-88-96c-4-55 35-96 88-96s92 42 88 96"
+                      />
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-miterlimit="10"
+                        stroke-width="32"
+                        d="M256 304c-87 0-175.3 48-191.64 138.6C62.39 453.52 68.57 464 80 464h352c11.44 0 17.62-10.48 15.65-21.4C431.3 352 343 304 256 304Z"
+                      />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+{% endblock  %}
+{% block nav_link_icon_cart %}
+              <div class="icons chart" onclick="open_coles_cart_menu(true);">
+                <div class="icon">
+                  <small class="product-num-in-chart">0</small>
+                  <div class="svg">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607L1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479l9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4a2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4a2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2a1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2a1 1 0 0 1 0-2"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+{% endblock  %}
+{% block nav_link_icon_whit_list %}
+              <div class="icons white-list">
+                <a href="" class="link">
+                  <div class="svg">
+                    <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        fill="transparent"
+                        d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+{% endblock  %}        
+{% block nav_link_icon_product_comparison %}
+              <div class="icons product-comparison">
+                <a href="" class="link">
+                  <div class="svg">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 10H3l4-4m0 8h14l-4 4"
+                      />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+{% endblock  %}          
+{% block nav_link_icon_location %}
+              <div class="icons location">
+                <a href="" class="link">
+                  <div class="svg">
+                    <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      fill="currentColor"
+                      width="1em"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      viewBox="0 0 32 32"
+                      version="1.1"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M16.114-0.011c-6.559 0-12.114 5.587-12.114 12.204 0 6.93 6.439 14.017 10.77 18.998 0.017 0.020 0.717 0.797 1.579 0.797h0.076c0.863 0 1.558-0.777 1.575-0.797 4.064-4.672 10-12.377 10-18.998 0-6.618-4.333-12.204-11.886-12.204zM16.515 29.849c-0.035 0.035-0.086 0.074-0.131 0.107-0.046-0.032-0.096-0.072-0.133-0.107l-0.523-0.602c-4.106-4.71-9.729-11.161-9.729-17.055 0-5.532 4.632-10.205 10.114-10.205 6.829 0 9.886 5.125 9.886 10.205 0 4.474-3.192 10.416-9.485 17.657zM16.035 6.044c-3.313 0-6 2.686-6 6s2.687 6 6 6 6-2.687 6-6-2.686-6-6-6zM16.035 16.044c-2.206 0-4.046-1.838-4.046-4.044s1.794-4 4-4c2.207 0 4 1.794 4 4 0.001 2.206-1.747 4.044-3.954 4.044z"
+                      ></path>
+                    </svg>
+                  </div>
+                </a>
+              </div>
+{% endblock  %}
+
+
+{% comment %} Boody {% endcomment %}
+{% block body %}
+<section class="login">
+    <div class="container">
+        <div class="page_navigator">
+          <div class="navigator_links">
+            <a href="{% url "BookstoreApp:home_page" %}" class="home-link">
+              <div class="svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"><path fill="currentColor" d="M261.56 101.28a8 8 0 0 0-11.06 0L66.4 277.15a8 8 0 0 0-2.47 5.79L63.9 448a32 32 0 0 0 32 32H192a16 16 0 0 0 16-16V328a8 8 0 0 1 8-8h80a8 8 0 0 1 8 8v136a16 16 0 0 0 16 16h96.06a32 32 0 0 0 32-32V282.94a8 8 0 0 0-2.47-5.79Z"/><path fill="currentColor" d="m490.91 244.15l-74.8-71.56V64a16 16 0 0 0-16-16h-48a16 16 0 0 0-16 16v32l-57.92-55.38C272.77 35.14 264.71 32 256 32c-8.68 0-16.72 3.14-22.14 8.63l-212.7 203.5c-6.22 6-7 15.87-1.34 22.37A16 16 0 0 0 43 267.56L250.5 69.28a8 8 0 0 1 11.06 0l207.52 198.28a16 16 0 0 0 22.59-.44c6.14-6.36 5.63-16.86-.76-22.97"/></svg>
+              </div>
+            </a>
+            {% comment %} arrow (>) {% endcomment %}
+            <div class="svg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currenColor" d="M9.29 15.88L13.17 12L9.29 8.12a.996.996 0 1 1 1.41-1.41l4.59 4.59c.39.39.39 1.02 0 1.41L10.7 17.3a.996.996 0 0 1-1.41 0c-.38-.39-.39-1.03 0-1.42"/></svg>
+            </div>
+            {% comment %} to add the page account {% endcomment %}
+            <a href="">Account</a>
+            <div class="svg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currenColor" d="M9.29 15.88L13.17 12L9.29 8.12a.996.996 0 1 1 1.41-1.41l4.59 4.59c.39.39.39 1.02 0 1.41L10.7 17.3a.996.996 0 0 1-1.41 0c-.38-.39-.39-1.03 0-1.42"/></svg>
+            </div>
+            <a href="{% url "Users:login" %}">Login</a>
+          </div>
+        </div>
+        {% if messages %}
+          <div class="massages-to-user">
+            {% for message in messages  %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <div {% if message.extra_tags %} class="message_error message_body {{message.extra_tags}}" {% else %} class="message_error message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div {% if message.extra_tags %} class="message_success message_body {{message.extra_tags}}" {% else %} class="message_success message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+              {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div {% if message.extra_tags %} class="message_warning message_body {{message.extra_tags}}" {% else %} class="message_warning message_body" {% endif %}>
+                  <div class="message-it">
+                    {{message|linebreaks}}
+                  </div>
+                  <div class="close-message-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12s-5.4 12-12 12"/><path fill="currentColor" d="M21.4 23L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="login-signup-cards">
+          <div class="signup-card card">
+            <div class="card-title"><p>New Reader</p></div>
+            <div class="card-body">
+              <p class="title">Registar</p>
+              <p class="text">{{text_in_the_web.ttw_text}} <br><a href="">View more</a></p>
+            </div>
+            <a href="{% url "Users:signup" %}" class="btn_black_submit">Register now</a>
+          </div>
+          <div class="login-card card">
+            <div class="card-title"><p>Already Reader</p></div>
+            <div class="card-body">
+              <form method="POST">
+                {% csrf_token %}
+                {% if error %}
+                <div class="error">{{error}}</div>
+                {% endif %}
+                <div class="input-external-frame">
+                  <div class="input-frame">
+                    <input type="text" id="usernname-email" name="username" placeholder="ddd" value="{{username_email}}"/>
+                    <label for="usernname-email">
+                      Username or E-mail
+                    </label>
+                  </div>
+                </div>
+                <div class="input-external-frame">
+                  <div class="input-frame">
+                    <input type="password" id="password" name="password" placeholder="ddd" />
+                    <label for="password">
+                      Password
+                    </label>
+                  </div>
+                </div>
+                <a href="{% url "Users:forget_password" %}" class="forget_password">Forgot Password</a>
+                <button type="submit" class="btn_black_submit">Login</button>
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+</section>
+{% endblock  %}
+
+
+{% block js_files %}
+<script src="{% static '/js/message-in-app.js' %}"></script>
+{% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}
+{% if LANGUAGE_CODE == "ar" %}
+<h1>{{LANGUAGE_CODE}}</h1>
+<script src="{% static '/js/arabic_js/arabic_main.js' %}"></script>
+{% else %}
+<script src="{% static '/js/main.js' %}"></script>
+<h1>{{LANGUAGE_CODE}}</h1>
+{% endif %}
+{% endblock  %}

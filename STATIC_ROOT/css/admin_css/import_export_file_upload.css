@@ -1,0 +1,35 @@
+
+
+
+.file-upload {
+    width: 100%;
+    border: 1px solid #ced4da;
+    /* padding: 10px; */
+    border-radius: 0.25rem;
+    transition: all 0.3s ease-in-out;
+    margin-bottom: 5px;
+
+}
+
+.file-upload::-webkit-file-upload-button {
+    background-color: var(--danger);
+    color: var(--white);
+    padding: 20px 15px;
+    border: none;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+    margin-right: 10px;
+    border-right: 1px solid #ced4da;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    font-weight: bold;
+}
+.file-upload::-webkit-file-upload-button:hover {
+    background-color: red;
+}
+
+.border-dashed-green {
+    border: 2px dashed green;
+    background-color: rgba(0, 137, 0, 0.359);
+    color: white;
+}

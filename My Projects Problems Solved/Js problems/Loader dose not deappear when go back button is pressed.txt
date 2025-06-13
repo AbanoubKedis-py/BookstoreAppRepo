@@ -1,0 +1,12 @@
+the window loader dose not disappear when the go back button is pressed
+
+the solution to that problem is to that code in a script tag in the main hmtl file
+
+<script>
+      window.onunload = function() {
+        document.querySelector(".loader-container").classList.add("display-none");
+        document.querySelector(".loader-container").classList.remove("animation-fade");
+        document.querySelector(".loader-container").classList.add("animation-fade-reverse");
+        console.log("\nWindow unloaded \n");
+      };
+</script>

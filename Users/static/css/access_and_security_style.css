@@ -1,0 +1,116 @@
+.access-and-security-container {
+    width: min(90%, 900px);
+    background-color: white;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.hr-w2 {
+    border: none;
+    border: 1px solid var(--secondary-gray-1080);
+}
+
+.access-and-security-container > .card {
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--secondary-gray-1080);
+    border-top: 3px solid var(--primary);
+}
+
+.access-and-security-container > .card > .card-title {
+    padding: 3.4rem;
+    color: var(--secondary-black-100);
+    border-bottom: 1px solid var(--secondary-gray-1080);
+    margin-bottom: 2rem;
+}
+
+.access-and-security-container > .card > .card-title > h1 {
+    font-size: 3.2rem;
+    font-weight: bold;
+    
+}
+.access-and-security-container > .card > .card-title > p {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.access-and-security-container > .card > .card-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--secondary);
+}
+.access-and-security-container > .card > .card-body > .body-form {
+    padding: 3.4rem;
+    margin-top: -2rem;
+}
+
+.access-and-security-container > .card > .card-body > .card-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 3.4rem;
+    border-bottom: 1px solid var(--secondary-gray-1080);
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col3 {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col3 > p {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col3 > .field-name {
+    font-weight: bold;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+.access-and-security-container > .card > .card-body > .card-row > .card-col3 > .field-description {
+    font-size: 1.2rem;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col1 {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col1 > .btn-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col1 > .btn-list > .field-btn {
+    width: fit-content;
+    padding: 1rem 2.5rem;
+    margin: 0.5rem 0;
+    font-size: 1.4rem;
+    border: 1px solid var(--secondary);
+    background-color: white;
+    border-radius: 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.access-and-security-container > .card > .card-body > .card-row > .card-col1 > .btn-list > .field-btn:hover {
+    color: white;
+    background-color: var(--secondary);
+}

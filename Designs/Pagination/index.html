@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pagination Styles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Basic styling for demonstration */
+        .pagination-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem; /* Space between pagination examples */
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: #f7fafc; /* Light gray background */
+        }
+        .pagination-example {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem; /* Rounded corners for the container of each example */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 600px; /* Max width for better readability */
+        }
+        .pagination-title {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            margin-bottom: 1rem;
+            color: #1a202c; /* text-gray-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="pagination-container">
+
+        <div class="pagination-example">
+            <h2 class="pagination-title">1. Classic Minimalist</h2>
+            <nav aria-label="Pagination">
+                <ul class="flex items-center justify-center space-x-2 text-sm">
+                    <li>
+                        <span class="px-3 py-2 leading-tight text-gray-400 bg-white border border-gray-300 rounded-md cursor-not-allowed">Previous</span>
+                    </li>
+                    <li>
+                        <a href="#" aria-current="page" class="px-3 py-2 leading-tight text-white bg-blue-600 border border-blue-600 rounded-md hover:bg-blue-700">1</a>
+                    </li>
+                    <li>
+                        <a href="#" class="px-3 py-2 leading-tight text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-100 hover:text-gray-700">2</a>
+                    </li>
+                    <li>
+                        <a href="#" class="px-3 py-2 leading-tight text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-100 hover:text-gray-700">3</a>
+                    </li>
+                    <li>
+                        <span class="px-3 py-2 leading-tight text-gray-600 bg-white border border-gray-300 rounded-md">...</span>
+                    </li>
+                    <li>
+                        <a href="#" class="px-3 py-2 leading-tight text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-100 hover:text-gray-700">10</a>
+                    </li>
+                    <li>
+                        <a href="#" class="px-3 py-2 leading-tight text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-100 hover:text-gray-700">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="pagination-example">
+            <h2 class="pagination-title">2. Modern Rounded with Icons</h2>
+            <nav aria-label="Pagination">
+                <ul class="inline-flex items-center -space-x-px text-base">
+                    <li>
+                        <a href="#" class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                            <span class="sr-only">Previous</span>
+                            <svg class="w-3 h-3 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">1</a>
+                    </li>
+                    <li>
+                        <a href="#" aria-current="page" class="z-10 flex items-center justify-center px-4 h-10 leading-tight text-blue-600 border border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white">2</a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">3</a>
+                    </li>
+                     <li>
+                        <span class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">...</span>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">12</a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                            <span class="sr-only">Next</span>
+                            <svg class="w-3 h-3 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="pagination-example">
+            <h2 class="pagination-title">3. Compact with Input (Visual Only)</h2>
+            <nav aria-label="Pagination">
+                <ul class="flex items-center justify-center space-x-1 text-sm">
+                    <li>
+                        <button type="button" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-400 bg-gray-200 cursor-not-allowed" disabled>
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        </button>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">1</a>
+                    </li>
+                    <li>
+                        <span class="flex items-center justify-center w-8 h-8 text-gray-500">...</span>
+                    </li>
+                    <li>
+                        <a href="#" aria-current="page" class="flex items-center justify-center w-8 h-8 rounded-full text-white bg-indigo-600 border border-indigo-600">5</a>
+                    </li>
+                     <li>
+                        <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">6</a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">7</a>
+                    </li>
+                    <li>
+                        <span class="flex items-center justify-center w-8 h-8 text-gray-500">...</span>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">20</a>
+                    </li>
+                    <li>
+                        <button type="button" class="flex items-center justify-center w-8 h-8 rounded-full text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">
+                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+                        </button>
+                    </li>
+                    <li class="ml-2">
+                        <label for="jump-to-page" class="sr-only">Jump to page</label>
+                        <input type="number" id="jump-to-page" min="1" max="20" class="w-16 h-8 px-2 text-sm border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="Page">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+         <div class="pagination-example">
+            <h2 class="pagination-title">4. Centered Pills</h2>
+            <nav aria-label="Pagination">
+                <ul class="flex justify-center items-center space-x-1">
+                    <li>
+                        <a href="#" class="px-4 py-2 text-gray-500 rounded-full hover:bg-gray-200 hover:text-gray-700 transition-colors duration-150">
+                            &laquo; <span class="hidden sm:inline">Prev</span>
+                        </a>
+                    </li>
+                    <li><a href="#" class="px-4 py-2 text-gray-700 bg-gray-200 rounded-full font-medium transition-colors duration-150">1</a></li>
+                    <li><a href="#" class="px-4 py-2 text-gray-500 rounded-full hover:bg-gray-200 hover:text-gray-700 transition-colors duration-150">2</a></li>
+                    <li><a href="#" class="px-4 py-2 text-gray-500 rounded-full hover:bg-gray-200 hover:text-gray-700 transition-colors duration-150">3</a></li>
+                    <li><span class="px-4 py-2 text-gray-500">...</span></li>
+                    <li><a href="#" class="px-4 py-2 text-gray-500 rounded-full hover:bg-gray-200 hover:text-gray-700 transition-colors duration-150">15</a></li>
+                    <li>
+                        <a href="#" class="px-4 py-2 text-gray-500 rounded-full hover:bg-gray-200 hover:text-gray-700 transition-colors duration-150">
+                            <span class="hidden sm:inline">Next</span> &raquo;
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+
+</body>
+</html>

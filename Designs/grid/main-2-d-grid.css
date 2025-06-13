@@ -1,0 +1,43 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  padding: 2rem;
+  font-size: 36px;
+  font-family: sans-serif;
+}
+
+.container {
+  background-color: #eee;
+  width: 450px;
+
+  display: grid;
+  grid-template-rows: 100px 100px;
+  grid-template-columns: 100px 100px 100px;
+
+  grid-row-gap: 30px;
+  grid-column-gap: 10px;
+
+  grid-gap: 30px
+}
+
+.item-1 {
+  background-color: red;
+}
+.item-2 {
+  background-color: orange;
+}
+.item-3 {
+  background-color: yellow;
+}
+.item-4 {
+  background-color: green;
+}
+.item-5 {
+  background-color: blue;
+}
+.item-6 {
+  background-color: violet;
+}

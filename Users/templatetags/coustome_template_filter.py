@@ -1,0 +1,20 @@
+# here we add new filter to the django template tags
+from django import template
+register = template.Library()
+
+@register.filter(name='split')
+def split_string(value, key):
+    return value.split(f"{key}")
+
+@register.filter(name='hash')
+def hash(h, key):
+    return h[key]
+
+@register.filter(name="range_to_list")
+def range_to_list(value, max_iteration_num):
+    return [x for x in range(value, max_iteration_num+1)]
+
+@register.filter(name="subtract")
+def range_to_list(value, subtract_by):
+    return value - subtract_by
+    

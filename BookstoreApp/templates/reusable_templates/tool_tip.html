@@ -1,0 +1,27 @@
+{% load static %}
+{% load i18n %}
+{% block add_new_style %}
+{% load coustome_template_filter %}
+
+<link rel="stylesheet" href="{% static '/css/reusable-designs/tool-tip.css' %}">
+{% endblock  %}
+{% if dir == "l" %}
+    <div class="tool-tip tool-tip-pos-left">
+        <div class="tooltip-message">
+            {{tool_tip_message}}
+        </div>
+    </div>
+{% elif dir == "r" %}
+    <div class="tool-tip tool-tip-pos-right">
+        <div class="tooltip-message">
+            {{tool_tip_message}}
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam corrupti harum ut illum vero, numquam rem libero delectus sunt quibusdam earum nobis sit recusandae saepe modi nesciunt beatae ratione ducimus.
+        </div>
+    </div>
+{% else %}
+    <div class="tool-tip tool-tip-pos-left">
+        <div class="tooltip-message">
+            {{tool_tip_message}}
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,91 @@
+.custom-select {
+    width: 100%;
+    position: relative;
+    display: inline-block;
+    font-size: 1.4rem;
+    color: black;
+    margin-top: 25px;
+  }
+  
+  .custom-select select {
+    display: block;
+    width: 100%;
+    font-size: 1.4rem;
+    min-height: 35px;
+    background: white;
+    border-radius: 5px;
+    border: 2px solid #cccccc;
+    outline: none;
+    padding: 0 20px 0 10px;
+    margin-top: 5px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    -ms-appearance: none;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .custom-select select:hover {
+    border-color: #ff8e8e;
+    color: #f75454;
+  }
+
+  .custom-select select:focus {
+    border-color: #ff8e8e;
+    color: #f75454;
+  }
+  
+  .custom-select::after {
+    content: '';
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent;
+    border-top-color: #222;
+    display: inline-block;
+    border-radius: 2px;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+  
+  .custom-select .selector-options {
+    list-style: none;
+    padding: 5px 0;
+    max-height: 30vh;
+    overflow: auto;
+    margin: 0;
+    border: 2px solid #ff8e8e;
+    background: white;
+    color: black;
+    border-radius: 4px;
+    z-index: 1;
+    width: 96%;
+    position: absolute;
+    left: 2%;
+    top: 110%;
+    animation-name: fade;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+  }
+  
+  .custom-select .selector-options li {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .custom-select .selector-options li:hover {
+    background-color: #ff8e8e;
+    color: white;
+    padding-left: 2rem;
+  }
+
+  @keyframes fade {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+  }

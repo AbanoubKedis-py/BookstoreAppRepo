@@ -1,0 +1,58 @@
+
+
+.email_verification_otp{
+    margin-top: 20.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+
+.email_verification_otp > .container {
+    width: min(90%, 600px);
+    margin: 0 auto;
+}
+
+.email_verification_otp > .container > .body-form {
+    padding: 2rem 2rem;
+    border-radius: 2rem;
+    box-shadow: 15px 9px 26px 0px rgba(212,212,212,1);
+    border: 2px solid black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+}
+
+.email_verification_otp > .container > .body-form > .form_title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 4rem;
+}
+
+.email_verification_otp > .container > .body-form > form > button{
+    width: 100%;
+}
+
+.email_verification_otp > .container > .body-form > form > .links-for-resend-use-other {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin: 1.5rem 0;
+}
+
+#timer_body {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 1.4rem;
+}
+
+a {
+    cursor: pointer;
+}
