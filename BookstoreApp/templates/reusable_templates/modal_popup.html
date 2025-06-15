@@ -1,0 +1,30 @@
+{% load static %}
+{% load i18n %}
+{% load coustome_template_filter %}
+
+{% block add_extra %}
+  <link rel="stylesheet" href="{% static "/css/reusable-designs/modal_popup.css" %}">
+{% endblock  %}
+{% block modal %}
+<div class="section full-height">
+        <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+        <label for="modal-btn">Open Modal <i class="uil uil-expand-arrows"></i></label>
+        <div class="modal">
+            <div class="modal-wrap">
+                <div class="modal-title">
+                  <h1>{% block modal_title %}{% endblock %}</h1>
+                </div>
+                <div class="modal-body">
+                  {% block modal_body %}{% endblock  %}
+                </div>
+                <div class="modal-footer">
+                  {% block modal_footer %}{% endblock  %}
+                </div>
+            </div>
+        </div>
+
+        <a href="https://front.codes/" class="logo" target="_blank">
+            <img src="https://assets.codepen.io/1462889/fcy.png" alt="">
+        </a>
+  </div>
+{% endblock  %}

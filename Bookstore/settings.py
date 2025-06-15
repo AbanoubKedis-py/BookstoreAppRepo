@@ -90,7 +90,10 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "django_celery_results",
     # "background_task", # you should change it to celery beat that use raddis in deployment
-    
+
+    # To add additional ui front end styles
+    # # to reload the web page for any modification in develop mode
+    'django_browser_reload',
     
     # The project app
     "BookstoreApp",
@@ -102,6 +105,7 @@ INSTALLED_APPS = [
     
     
 ]
+
 
 BACKGROUND_TASK_RUN_ASYNC = True
 MAX_RUN_TIME = False
@@ -122,6 +126,9 @@ MIDDLEWARE = [
     "django_htmx.middleware.HtmxMiddleware",
     
     "geoip2_extras.middleware.GeoIP2Middleware",
+    
+    # for tailwind reload that reload the page to display any modification on the page, in the developer mode
+    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
 
 ROOT_URLCONF = "Bookstore.urls"

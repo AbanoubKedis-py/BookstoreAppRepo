@@ -1,0 +1,13 @@
+Requirement already satisfied: Django in d:\work\bookstore app\bookstoreappenv\lib\site-packages (5.0.7)
+Collecting Django
+  Using cached django-5.2.3-py3-none-any.whl.metadata (4.1 kB)
+Requirement already satisfied: asgiref>=3.8.1 in d:\work\bookstore app\bookstoreappenv\lib\site-packages (from Django) (3.8.1)
+Requirement already satisfied: sqlparse>=0.3.1 in d:\work\bookstore app\bookstoreappenv\lib\site-packages (from Django) (0.5.1)
+Requirement already satisfied: tzdata in d:\work\bookstore app\bookstoreappenv\lib\site-packages (from Django) (2024.1)
+Using cached django-5.2.3-py3-none-any.whl (8.3 MB)
+Installing collected packages: Django
+  Attempting uninstall: Django
+    Found existing installation: Django 5.0.7
+    Uninstalling Django-5.0.7:
+      Successfully uninstalled Django-5.0.7
+Successfully installed Django-5.2.3

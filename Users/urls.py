@@ -53,6 +53,7 @@ htmx_urlpattern = [
     path("check_phone_number/", check_phone_number_existence, name="check-phone-number"), 
     path("update_profile_image/<str:username>", add_or_update_user_profile_image, name="update-profile-image"),
     path("delete_profile_image/<str:username>", delete_user_profile_image, name="delete-profile-image"),
+    # path("<str:username>/create-new-address", login_required(CreateUserAddress.as_view()), name="create-new-address"),
 ]
 urlpatterns += htmx_urlpattern
 

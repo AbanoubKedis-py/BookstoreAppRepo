@@ -256,7 +256,26 @@ class UserAddressesList(ListView, BookstoreHome):
         context_data.update({"page_navigator":[["BookstoreApp:home_page", _("Home"),],["Users:profile",_("Your account"), self.kwargs["username"]],["Users:user-addresses", _("My addresses"), self.kwargs["username"]],]})
         # return the modified context
         return context_data
+
+# class CreateUserAddress(CreateView, BookstoreHome):
+#     model = UserAddress
+#     template_name = "create_address_partial.html"
     
+#     def get(self, request, *args, **kwargs):
+#         print("method is being called")
+#         # if the request come from htmx
+#         if request.headers.get('HX-Request'):
+#             return render(self.request, "create_address_partial.html")
+#         return super().get(request, *args, **kwargs)
+    
+#     def get_template_names(self):
+#         return ["create_user_address.html",]
+    
+#     def dispatch(self, request, *args, **kwargs):
+#         url_if_exits = self.apply_language_country_system(request)
+#         if url_if_exits is not None:
+#             return redirect(url_if_exits)
+#         return super().dispatch(request, *args, **kwargs)    
 
 class UserSignup(FormView, BookstoreHome, SuccessMessageMixin):
     form_class = NewUserCreationForm

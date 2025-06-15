@@ -33,6 +33,7 @@ urlpatterns +=  i18n_patterns(
     path("payments/", include("Payments.urls")),
     path("users/", include("Users.urls")),
     path("app-settings/", include("BooksStoreProjectSetting.urls")),
+    path("__reload__/", include("django_browser_reload.urls")),
 )
 
 
