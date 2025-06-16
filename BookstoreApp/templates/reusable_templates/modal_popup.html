@@ -3,28 +3,36 @@
 {% load coustome_template_filter %}
 
 {% block add_extra %}
-  <link rel="stylesheet" href="{% static "/css/reusable-designs/modal_popup.css" %}">
+<link rel="stylesheet" href="{% static "/css/reusable-designs/modal_popup.css" %}">
 {% endblock  %}
+
 {% block modal %}
-<div class="section full-height">
+<div >
         <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
-        <label for="modal-btn">Open Modal <i class="uil uil-expand-arrows"></i></label>
         <div class="modal">
-            <div class="modal-wrap">
+            <span class="close-modal-btn-1 span-style">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"><path fill="currentColor" d="m325.297 256l134.148-134.148c19.136-19.136 19.136-50.161 0-69.297c-19.137-19.136-50.16-19.136-69.297 0L256 186.703L121.852 52.555c-19.136-19.136-50.161-19.136-69.297 0s-19.136 50.161 0 69.297L186.703 256L52.555 390.148c-19.136 19.136-19.136 50.161 0 69.297c9.568 9.567 22.108 14.352 34.648 14.352s25.081-4.784 34.648-14.352L256 325.297l134.148 134.148c9.568 9.567 22.108 14.352 34.648 14.352s25.08-4.784 34.648-14.352c19.136-19.136 19.136-50.161 0-69.297z"/></svg>
+            </span>
+            <div class="modal-content">
+                
                 <div class="modal-title">
-                  <h1>{% block modal_title %}{% endblock %}</h1>
+                    <h1>{% block modal_title %}{% endblock %}</h1>
                 </div>
                 <div class="modal-body">
-                  {% block modal_body %}{% endblock  %}
+                   {% block modal_body %}{% endblock  %}
                 </div>
                 <div class="modal-footer">
-                  {% block modal_footer %}{% endblock  %}
+                    <div class="footer-body">
+                        {% block modal_footer %}{% endblock %}
+                    </div>
+                    <button class="close-modal-btn-2">Close</button>
                 </div>
             </div>
         </div>
+    </div>
+{% endblock  %}
 
-        <a href="https://front.codes/" class="logo" target="_blank">
-            <img src="https://assets.codepen.io/1462889/fcy.png" alt="">
-        </a>
-  </div>
+
+{% block add_extra_js %}
+<script src="{% static "/js/reusable-designs/modal_popup.js" %}"></script>
 {% endblock  %}

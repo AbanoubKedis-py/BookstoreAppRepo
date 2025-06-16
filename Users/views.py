@@ -257,25 +257,47 @@ class UserAddressesList(ListView, BookstoreHome):
         # return the modified context
         return context_data
 
-# class CreateUserAddress(CreateView, BookstoreHome):
-#     model = UserAddress
-#     template_name = "create_address_partial.html"
+class UserAddAddress(CreateView, BookstoreHome):
+    model = UserAddress
+    template_name = "user_add_address.html"
+    fields = ["full_name",]
+    object = None
     
-#     def get(self, request, *args, **kwargs):
-#         print("method is being called")
-#         # if the request come from htmx
-#         if request.headers.get('HX-Request'):
-#             return render(self.request, "create_address_partial.html")
-#         return super().get(request, *args, **kwargs)
+    def get(self, request, *args, **kwargs):
+        print("method is being called")
+        # if the request come from htmx
+        if request.headers.get('HX-Request'):
+            return render(request, "user_add_address.html", context=self.get_context_data())
+        return super().get(request, *args, **kwargs)
     
-#     def get_template_names(self):
-#         return ["create_user_address.html",]
+    def get_template_names(self):
+        return ["user_add_address.html",]
     
-#     def dispatch(self, request, *args, **kwargs):
-#         url_if_exits = self.apply_language_country_system(request)
-#         if url_if_exits is not None:
-#             return redirect(url_if_exits)
-#         return super().dispatch(request, *args, **kwargs)    
+    def dispatch(self, request, *args, **kwargs):
+        url_if_exits = self.apply_language_country_system(request)
+        if url_if_exits is not None:
+            return redirect(url_if_exits)
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_object(self):
+        user_obj = None
+        # check if the user object exists in the cache or not
+        # if not in the cache
+        if cache.get(f"{self.kwargs['username']}") is None:
+            # search about the user using username form the self.kwargs
+            user_obj = get_user_model().objects.get(username=self.kwargs['username'])
+            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
+            cache.set(f"{user_obj.username}", user_obj, timeout=None)
+        # if in the cache
+        else:
+            # take the object form the cache
+            user_obj = cache.get(f"{self.kwargs['username']}")
+        return user_obj
+    
+    def get_context_data(self, **kwargs):
+        context_data = super(UserAddAddress, self).get_context_data(**kwargs)
+        context_data["test"] = "fuck you"
+        return context_data
 
 class UserSignup(FormView, BookstoreHome, SuccessMessageMixin):
     form_class = NewUserCreationForm

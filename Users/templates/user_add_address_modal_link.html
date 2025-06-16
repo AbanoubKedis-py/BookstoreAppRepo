@@ -1,0 +1,14 @@
+{% extends "reusable_templates/modal_popup.html" %}
+{% load static %}
+{% load i18n %}
+{% block modal_title %}Add new address{% endblock  %}
+{% block modal_body %}
+<div id="add-address-inputs">
+</div>
+{% endblock  %}
+{% block modal_footer %}
+<p>hallo footer</p>
+{% endblock  %}
+{% block add_extra_js %}
+<script src="{% static "/js/reusable-designs/modal_popup.js" %}"></script>
+{% endblock  %}

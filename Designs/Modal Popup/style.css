@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900');
-*,
+
 *::before,
 *::after {
   box-sizing: border-box;
@@ -24,20 +23,7 @@ body{
 }
 
 
-.section{
-  position: relative;
-  width: 100%;
-  display: block;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  -ms-flex-pack: center;
-  justify-content: center;
-}
-.full-height{
-  min-height: 100vh;
-}
+
 
 [type="checkbox"]:checked,
 [type="checkbox"]:not(:checked){
@@ -73,8 +59,8 @@ body{
     align-self: center;
   border: none;
   cursor: pointer;
-  background-color: #102770;
-  color: #ffeba7;
+  background-color: whitesmoke;
+  color: black;
   box-shadow: 0 12px 35px 0 rgba(16,39,112,.25);
 }
 .modal-btn:not(:checked) + label:hover{
@@ -98,8 +84,8 @@ body{
   text-align: center;
   line-height: 30px;
   font-size: 18px;
-  background-color: #ffeba7;
-  color: #102770;
+  background-color: whitesmoke;
+  color: black;
   font-family: 'unicons';
   content: '\eac6'; 
   box-shadow: 0 12px 25px 0 rgba(16,39,112,.25);
@@ -107,12 +93,12 @@ body{
   opacity: 0;
   pointer-events: none;
   transform: translateY(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
 }
-.modal-btn:checked + label:hover > span,
-.modal-btn:not(:checked) + label:hover > span{
-  background-color: #102770;
-  color: #ffeba7;
-}
+
 .modal-btn:checked + label > span{
   transition: opacity 300ms 300ms ease, transform 300ms 300ms ease, background-color 250ms linear, color 250ms linear;
   opacity: 1;
@@ -148,7 +134,7 @@ body{
 .modal-content {
   position: relative;
   display: block;
-  width: min(1200px, 90%);
+  width: min(1000px, 90%);
   margin: 0 auto;
   border-radius: 4px;
   overflow: hidden;

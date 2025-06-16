@@ -2,11 +2,13 @@
 {% load static %}
 {% load i18n %}
 {% load coustome_template_filter %}
+ {% load django_htmx %}
 {% comment %} Head part {% endcomment %}
 {% block add_new_style %}
 <link rel="stylesheet" href="{% static '/css/addresses_style.css' %}" />
 <link rel="stylesheet" href="{% static '/css/messages_from_backend.css' %}" />
 <link rel="stylesheet" href="{% static '/css/pagination_style.css' %}" />
+<link rel="stylesheet" href="{% static "/css/reusable-designs/modal_popup.css" %}">
 {% endblock  %}
 {% block web_title %}
       <title>Book Store App| {% translate "My addresses" %}</title>
@@ -31,7 +33,7 @@
                 </div>
                 <div class="grid">
                     <div class="grid-cards add-address">
-                        <a href="default-modal" class="add-address-link link-not-go-anywhere" data-modal-target="default-modal" data-modal-toggle="default-modal">
+                        <a hx-get="{% url "Users:create-new-address" username=request.user.username %}" hx-trigger="click" hx-target="#add-address-inputs" hx-swap="innerHTML" class="add-address-link link-not-go-anywhere modal-open-btn">
                             <div class="svg">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                                     <path fill="currentColor"
@@ -79,16 +81,18 @@
                 {% if is_paginated %}
                 {% include "app_templates/pagination.html"%}
                 {% endif %}
-                <div>
-                    {% include "create_address_partial.html" with popup_modal="hallo" %}
-                </div>
+                
             </div>
+        </div>
+        <div>
+            {% include "user_add_address_modal_link.html" %}
         </div>
     </section>
 
 {% endblock %}
 
 {% block js_files %}
+<script src="{% static '/js/htmx.min.js' %}"></script>
 <script src="{% static '/js/message-in-app.js' %}"></script>
 {% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
 {% get_current_language as LANGUAGE_CODE %}
@@ -100,3 +104,4 @@
 <h1>{{LANGUAGE_CODE}}</h1>
 {% endif %}
 {% endblock  %}
+
