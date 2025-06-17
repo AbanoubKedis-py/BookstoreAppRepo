@@ -264,7 +264,6 @@ class UserAddAddress(CreateView, BookstoreHome):
     object = None
     
     def get(self, request, *args, **kwargs):
-        print("method is being called")
         # if the request come from htmx
         if request.headers.get('HX-Request'):
             return render(request, "user_add_address.html", context=self.get_context_data())
@@ -298,6 +297,40 @@ class UserAddAddress(CreateView, BookstoreHome):
         context_data = super(UserAddAddress, self).get_context_data(**kwargs)
         context_data["test"] = "fuck you"
         return context_data
+
+
+class MakeAddressAsDefault(UpdateView, BookstoreHome):
+    template_name = "make_address_default.html"
+    model = UserAddress
+    fields = ["is_default",]
+    object = None
+
+    def dispatch(self, request, *args, **kwargs):
+        # add language system
+        url_if_exists = self.apply_language_country_system(request)
+        if url_if_exists is not None:
+            return redirect(url_if_exists)
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_context_data(self, **kwargs):
+        # here get the context dic of the class
+        context_data = super(MakeAddressAsDefault, self).get_context_data(**kwargs)
+        # # add language system context data
+        context_data = self.get_language_system_context_data(context_data)
+        # get the page default text
+        context_data = self.get_page_default_text(context_data, "modal_make_user_address_as_default")
+        # return the modified context
+        context_data["address_id"] = self.kwargs["address_id"]
+        return context_data
+    
+
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("HX-Request"):
+            return render(request, "make_address_default.html", context=self.get_context_data())
+        return super().get(request, *args, **kwargs)
+    
+    def get_template_names(self):
+        return ["make_address_default.html",]
 
 class UserSignup(FormView, BookstoreHome, SuccessMessageMixin):
     form_class = NewUserCreationForm
@@ -711,6 +744,7 @@ class ChangeEmail(BookstoreHome, UpdateView):
         user_obj.save()
         user_data_cache["user_object"] = user_obj
         cache.set(f"{self.request.user.user_id}", user_data_cache, None)
+        send_otp_to_email_or_phone_when_user_ask(user_obj, 2)
         return super().form_valid(form)
     
     def get_context_data(self, **kwargs):
@@ -958,6 +992,7 @@ def forget_password_resend_otp(request, username):
             return redirect("Users:forget-password-otp-verification", username)
         
 def verify_user_email_with_otp(request, username):
+    print("verify_user_email_with_otp")
     # apply language country system on this function view
     language = BookstoreHome()
     language.called_from_function_view = True
@@ -971,6 +1006,7 @@ def verify_user_email_with_otp(request, username):
     context_data = language.extend_template_variable(context_data, get_language()[0:2])
     # get the otp hole data from cache
     otp_hole_data = cache.get(f"otp_{username}")
+    print(otp_hole_data)
     if otp_hole_data != None:
         otp_data = otp_hole_data["otp_data"]
         user = otp_hole_data["user"]

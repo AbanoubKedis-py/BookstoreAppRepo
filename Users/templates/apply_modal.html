@@ -1,9 +1,12 @@
 {% extends "reusable_templates/modal_popup.html" %}
 {% load static %}
 {% load i18n %}
-{% block modal_title %}Add new address{% endblock  %}
+{% block modal_title %}{{modal_title}}{% endblock  %}
+{% block modal_chek_btn_id %}{{modal_id_controllers}}{% endblock  %}
+{% block modal_close_btn_1_id %}{{modal_id_controllers}}{% endblock  %}
+{% block modal_close_btn_2_id %}{{modal_id_controllers}}{% endblock  %}
 {% block modal_body %}
-<div id="add-address-inputs">
+<div id="{{container_id}}">
 </div>
 {% endblock  %}
 {% block modal_footer %}

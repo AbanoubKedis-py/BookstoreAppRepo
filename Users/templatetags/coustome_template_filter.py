@@ -17,4 +17,12 @@ def range_to_list(value, max_iteration_num):
 @register.filter(name="subtract")
 def range_to_list(value, subtract_by):
     return value - subtract_by
+
+@register.filter(name="is_false")
+def is_false(arg):
+    if arg == False: return True
+
+@register.filter(name="string_concatenate")
+def string_concatenate(arg, value_to_concat):
+    return arg + str(value_to_concat)
     

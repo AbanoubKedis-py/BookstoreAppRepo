@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 from django.contrib.auth.decorators import login_required
 # add some views
 from .field_value_autocomplete import CountryAutocomplete, GovernorateDependentCountry, CityDependentGovernorate
-from .views import check_username_existence, check_email_existence, privacy_policy,check_phone_number_existence, verify_user_email_with_otp, resend_otp_email_verification, verify_with_another_email,add_or_update_user_profile_image, delete_user_profile_image, forget_password_otp, forget_password_resend_otp, verify_phone_number_using_otp, verify_phone_number_using_otp_resend,UserProfile, Login, Logout, UserSignup, AccessAndSecurityMiddlePage, AccessAndSecurity, ForgetPasswordEmailPhone, ChangeForgottenPassword, UserChangePassword, ChangeAccountHolderName, ChangeUsername, ChangeEmail, ChangePhoneNumber, UserAddressesList, UserAddAddress
+from .views import check_username_existence, check_email_existence, privacy_policy,check_phone_number_existence, verify_user_email_with_otp, resend_otp_email_verification, verify_with_another_email,add_or_update_user_profile_image, delete_user_profile_image, forget_password_otp, forget_password_resend_otp, verify_phone_number_using_otp, verify_phone_number_using_otp_resend,UserProfile, Login, Logout, UserSignup, AccessAndSecurityMiddlePage, AccessAndSecurity, ForgetPasswordEmailPhone, ChangeForgottenPassword, UserChangePassword, ChangeAccountHolderName, ChangeUsername, ChangeEmail, ChangePhoneNumber, UserAddressesList, UserAddAddress, MakeAddressAsDefault
 
 app_name = "Users"
 
@@ -54,6 +54,7 @@ htmx_urlpattern = [
     path("update_profile_image/<str:username>", add_or_update_user_profile_image, name="update-profile-image"),
     path("delete_profile_image/<str:username>", delete_user_profile_image, name="delete-profile-image"),
     path("profile/<str:username>/create-new-address", login_required(UserAddAddress.as_view()), name="create-new-address"),
+    path("profile/<str:username>/<str:address_id>/make_address_default", login_required(MakeAddressAsDefault.as_view()), name="make-address-default"),
 ]
 urlpatterns += htmx_urlpattern
 

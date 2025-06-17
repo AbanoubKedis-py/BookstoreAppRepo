@@ -8,9 +8,9 @@
 
 {% block modal %}
 <div >
-        <input class="modal-btn" type="checkbox" id="modal-btn" name="modal-btn" />
+        <input class="modal-btn" type="checkbox" id="modal-check-{% block modal_chek_btn_id %}{% endblock  %}" name="modal-btn" />
         <div class="modal">
-            <span class="close-modal-btn-1 span-style">
+            <span class="close-modal-btn-1 span-style" id="close-modal-btn-1-{% block modal_close_btn_1_id %}{% endblock  %}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"><path fill="currentColor" d="m325.297 256l134.148-134.148c19.136-19.136 19.136-50.161 0-69.297c-19.137-19.136-50.16-19.136-69.297 0L256 186.703L121.852 52.555c-19.136-19.136-50.161-19.136-69.297 0s-19.136 50.161 0 69.297L186.703 256L52.555 390.148c-19.136 19.136-19.136 50.161 0 69.297c9.568 9.567 22.108 14.352 34.648 14.352s25.081-4.784 34.648-14.352L256 325.297l134.148 134.148c9.568 9.567 22.108 14.352 34.648 14.352s25.08-4.784 34.648-14.352c19.136-19.136 19.136-50.161 0-69.297z"/></svg>
             </span>
             <div class="modal-content">
@@ -25,7 +25,7 @@
                     <div class="footer-body">
                         {% block modal_footer %}{% endblock %}
                     </div>
-                    <button class="close-modal-btn-2">Close</button>
+                    <button class="close-modal-btn-2" id="close-modal-btn-2-{% block modal_close_btn_2_id %}{% endblock  %}">Close</button>
                 </div>
             </div>
         </div>

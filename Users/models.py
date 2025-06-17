@@ -31,7 +31,6 @@ from BooksStoreProjectSetting.models import SupportedLanguages
 # important functions
 # will be executed to make the OTP status in OTPVerifications, cancelled if the user not use it in the determined time
 def schedule_task_to_update_the_otp_status(otp_db_pk, otp_cache_key, period_in_minutes):
-    print("executing")
     clocked, _ = ClockedSchedule.objects.get_or_create(
         clocked_time = timezone.now() + timedelta(minutes=period_in_minutes)
     )
@@ -80,6 +79,7 @@ def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for
         send_mail(email_subject,message, email_sender, email_receiver, fail_silently=False)
         # create a OTPVerifications instance fro the email sent with otp
         otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_email", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="email")
+        print(otp_verifications_instance)
         otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
         # save to the cache
         cache.set(f"otp_{user.username}", otp_updated_cache, timeout=None)
@@ -110,7 +110,6 @@ def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for
                 from_ = f"whatsapp:{settings.TWILIO_PHONE_NUMBER}",
                 to=f"whatsapp:{str(user.phone_number)}"
             )
-            print(message_sent, f"user phone: {user.phone_number}")
             # create a OTPVerifications instance fro the email sent with otp
             otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_phone", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="sms")
             otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
@@ -127,7 +126,6 @@ def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for
     if for_forget_password:
         # get the formal message from cache
         formal_message = get_formal_messages_from_cache("forget_password_verification")
-        print(formal_message)
         email_subject = formal_message.translated_text()
         message = str(formal_message.translated_description())
         # replace some text with data

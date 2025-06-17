@@ -32,8 +32,8 @@
                     <h1>{{user_addresses_list_page_title}}</h1>
                 </div>
                 <div class="grid">
-                    <div class="grid-cards add-address">
-                        <a hx-get="{% url "Users:create-new-address" username=request.user.username %}" hx-trigger="click" hx-target="#add-address-inputs" hx-swap="innerHTML" class="add-address-link link-not-go-anywhere modal-open-btn">
+                    <div class="grid-cards add-address" >
+                        <a onclick="open_modal('add-address');" hx-get="{% url "Users:create-new-address" username=request.user.username %}" hx-trigger="click" hx-target="#add-address-inputs" hx-swap="innerHTML" class="add-address-link link-not-go-anywhere modal-open-btn">
                             <div class="svg">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                                     <path fill="currentColor"
@@ -68,14 +68,25 @@
                                     <div class="phone-number">{{address.address_obj.phone_number}}</div>
                                 </div>
                                 <div class="address-actions">
-                                    <a href="">{{user_addresses_list_actions_modify}}</a>
-                                    <a href="#" class="link-not-go-anywhere">{{user_addresses_list_actions_make_default}}</a>
-                                    <a href="" class="link-not-go-anywhere">{{user_addresses_list_actions_remove}}</a>
+                                    <a href="" class="modify-address">{{user_addresses_list_actions_modify}}</a>
+                                    {% if address.address_obj.is_default|is_false %}
+                                    <a onclick="open_modal('{{address.address_obj.address_id}}');" hx-get="{% url "Users:make-address-default" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#default-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_make_default}}</a>
+                                    {% endif %}
+                                    
+                                    <a href="" class="link-not-go-anywhere remove-address">{{user_addresses_list_actions_remove}}</a>
                                 </div>
                             </div>
                         </div>
-
+                        {% comment %} Make address as default {% endcomment %}
+                        <div>
+                            {% include "apply_modal.html" with modal_title="Make this address default" container_id="default-"|string_concatenate:address.address_obj.address_id modal_id_controllers=address.address_obj.address_id  %}
+                        </div>
                     </div>
+                    
+                    {% comment %} Remove address {% endcomment %}
+                    {% comment %} <div>
+                        {% include "apply_modal.html" with modal_title="Remove this address" container_id="remove-address-inputs" %}
+                    </div> {% endcomment %}
                     {% endfor %}
                 </div>
                 {% if is_paginated %}
@@ -84,9 +95,11 @@
                 
             </div>
         </div>
+        {% comment %} Add new address side {% endcomment %}
         <div>
-            {% include "user_add_address_modal_link.html" %}
+            {% include "apply_modal.html" with modal_title="Add new Address" container_id="add-address-inputs" modal_id_controllers="add-address" %}
         </div>
+        
     </section>
 
 {% endblock %}

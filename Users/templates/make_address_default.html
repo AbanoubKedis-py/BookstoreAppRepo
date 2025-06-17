@@ -1,0 +1,22 @@
+{% load static %}
+{% load i18n %}
+
+<style>
+    .modal-body > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+</style>
+<h1>This is make as default address: {{address_id}}</h1>
+<h1>{{modal_make_user_address_as_default_description}}</h1>
+<p>{{modal_make_user_address_as_default_description.description}}</p>
+<h3>{{modal_make_user_address_as_default_sure.description}}</h3>
+<form action="{% url "Users:" %}" method="POST">
+    {% csrf_token %}
+</form>
+<p>{{form.as_p}}</p>
+
