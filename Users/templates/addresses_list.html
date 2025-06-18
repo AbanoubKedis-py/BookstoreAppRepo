@@ -79,7 +79,13 @@
                         </div>
                         {% comment %} Make address as default {% endcomment %}
                         <div>
-                            {% include "apply_modal.html" with modal_title="Make this address default" container_id="default-"|string_concatenate:address.address_obj.address_id modal_id_controllers=address.address_obj.address_id  %}
+                            {% with footer_btns_data2=user_addresses_list_modal_yes_btn|string_concatenate:".btn-round-success#submit-trigger-" %}
+                                {% with footer_btns_data=footer_btns_data2|string_concatenate:address.address_obj.address_id %}
+                                    {% include "apply_modal.html" with modal_title=user_addresses_list_modal_make_default container_id="default-"|string_concatenate:address.address_obj.address_id modal_id_controllers=address.address_obj.address_id footer_btns=footer_btns_data|return_list_from_string:"+" %}
+                                {% endwith %}
+                            {% endwith %}
+                            
+                            
                         </div>
                     </div>
                     

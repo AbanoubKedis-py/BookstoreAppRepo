@@ -189,15 +189,15 @@ def get_user_addresses(user_id):
     # check if the user already added addresses
     if user_addresses.exists():
         # create the addresses list in which, each item will be a dict that contain the address obj and the related data objs like country, city, etc..
-        addresses_list_dict = []
+        addresses_list_dict = {}
         # Loop inside the objects
         for user_address in user_addresses:
-            addresses_list_dict.append({
+            addresses_list_dict[f"{user_address.address_id}"] = {
                 "address_obj": user_address,
                 "address_country": user_address.country,
                 "address_city": user_address.city,
                 "address_governorate": user_address.governorate,
-            })
+            }
         # will return a list of addresses that belong to that user
         return addresses_list_dict
     else:

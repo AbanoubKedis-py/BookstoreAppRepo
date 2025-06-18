@@ -1,6 +1,7 @@
 {% extends "reusable_templates/modal_popup.html" %}
 {% load static %}
 {% load i18n %}
+{% load coustome_template_filter %}
 {% block modal_title %}{{modal_title}}{% endblock  %}
 {% block modal_chek_btn_id %}{{modal_id_controllers}}{% endblock  %}
 {% block modal_close_btn_1_id %}{{modal_id_controllers}}{% endblock  %}
@@ -10,7 +11,20 @@
 </div>
 {% endblock  %}
 {% block modal_footer %}
-<p>hallo footer</p>
+{% if footer_btns %}
+    {% for btn in footer_btns %}
+        {% comment %} extract the classes
+        Note:
+        if you want to add more than one class add spaces before the (#) of the id
+        {% endcomment %}
+        {% with class=btn|return_list_from_string:"." %}
+        {% comment %} extract the id {% endcomment %}
+            {% with id=class.1|return_list_from_string:"#" %}
+            <button class="{{id.0}}" id="{{id.1}}" onclick="submitFunc('{{modal_id_controllers}}');">{{class.0}}</button>
+            {% endwith %}
+        {% endwith %}
+    {% endfor %}
+{% endif %}
 {% endblock  %}
 {% block add_extra_js %}
 <script src="{% static "/js/reusable-designs/modal_popup.js" %}"></script>

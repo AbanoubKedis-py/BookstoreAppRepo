@@ -23,11 +23,11 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from django.core.cache import cache
 from django.db.models import F
-from django.urls import reverse
+from django.urls import reverse, reverse_lazy
 from .models import ExtendedUser, UserAddress
 from django.http import HttpRequest, HttpResponse, Http404
 from django.contrib import messages
-from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm
+from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, MakeAddressAsDefaultForm
 from .models import ExtendedUser, upload_user_profile_image, validate_image_extensions, OTPVerifications, send_otp_to_email_or_phone_when_user_ask
 from BooksStoreProjectSetting.models import WebSiteImages, DefaultTextInWebpage
 from BooksStoreProjectSetting.language_country_system import CountryLanguage
@@ -229,9 +229,11 @@ class UserAddressesList(ListView, BookstoreHome):
         Returns:
             list: of db object get from cache
         """
-        user_addresses = cache.get(self.request.user.user_id)["user_addresses"]
-        self.object_list = user_addresses
-        return user_addresses
+        user_addresses_dict = cache.get(self.request.user.user_id)["user_addresses"]
+        user_address_list = [user_addresses_dict[f"{key}"] for key in user_addresses_dict.keys()]
+        
+        self.object_list = user_address_list
+        return user_address_list
     
     
     def get(self, request, *args, **kwargs):
@@ -299,17 +301,23 @@ class UserAddAddress(CreateView, BookstoreHome):
         return context_data
 
 
-class MakeAddressAsDefault(UpdateView, BookstoreHome):
+class MakeAddressAsDefault(BookstoreHome, UpdateView):
     template_name = "make_address_default.html"
     model = UserAddress
     fields = ["is_default",]
     object = None
+    success_url = "/users/"
 
     def dispatch(self, request, *args, **kwargs):
         # add language system
         url_if_exists = self.apply_language_country_system(request)
         if url_if_exists is not None:
             return redirect(url_if_exists)
+        
+        if request.method == "POST":
+                self.update_address_when_request_post()
+                return redirect("Users:user-addresses", self.request.user.username)
+            
         return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
@@ -326,11 +334,51 @@ class MakeAddressAsDefault(UpdateView, BookstoreHome):
 
     def get(self, request, *args, **kwargs):
         if request.headers.get("HX-Request"):
+            self.get_object()
             return render(request, "make_address_default.html", context=self.get_context_data())
         return super().get(request, *args, **kwargs)
     
+
+    def update_address_when_request_post(self):
+        # Update the address wanted to be default
+        address_obj = self.get_object()
+        address_obj.is_default = True
+        address_obj.save()
+        # get all user data from cache
+        address_data_dict = cache.get(self.request.user.user_id)
+        # loop in all address to make any reset any previous default address
+        for key in address_data_dict["user_addresses"].keys():
+            if key != str(address_obj.address_id):
+                address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
+                address_object.is_default = False
+                address_object.save()
+        # update the cache
+        address_data_dict["user_addresses"][f"{address_obj.address_id}"]["address_obj"]
+        cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+    
     def get_template_names(self):
         return ["make_address_default.html",]
+
+    def get_object(self):
+        address_obj = None
+        # check if the address object exists in the cache or not
+        # if not in the cache
+        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
+            # get the address data to update them in cache
+            address_data_dict = cache.get(self.request.user.user_id)
+            # search about the address using address_id form the self.kwargs
+            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
+            # update the address data dict 
+            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
+            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
+            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+        # if in the cache
+        else:
+            # take the object form the cache
+            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
+
+        return address_obj
+    
 
 class UserSignup(FormView, BookstoreHome, SuccessMessageMixin):
     form_class = NewUserCreationForm

@@ -70,6 +70,23 @@ a {
     text-decoration: none;
 }
 
+.btn-round-success {
+    font-size: 1.6rem;
+    border-radius: 0.5rem;
+    padding: 1rem 2rem;
+    color: var(--white);
+    background-color: var(--success);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-round-success:hover {
+    background-color: green;
+}
+
+
+
+
+
 .display-none {
     display: none !important;
 }

@@ -129,6 +129,17 @@
   align-items: center;
 }
 
+.modal-content .modal-footer .footer-body {
+  width: 80%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.modal-content .modal-footer .footer-body *{
+  margin: 0rem 1rem;
+}
+
 
 .modal-content img {
   display: block;

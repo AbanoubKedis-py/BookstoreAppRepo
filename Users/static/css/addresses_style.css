@@ -70,6 +70,7 @@
     font-size: 2.5rem;
     color: var(--jp-carousel-border-color);
     transition: all 0.3s ease-in-out;
+    text-align: center;
 }
 
 .grid>.add-address:hover {

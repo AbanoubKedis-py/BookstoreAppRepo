@@ -24,5 +24,10 @@ def is_false(arg):
 
 @register.filter(name="string_concatenate")
 def string_concatenate(arg, value_to_concat):
-    return arg + str(value_to_concat)
+    return str(arg) + str(value_to_concat)
+
+@register.filter(name="return_list_from_string")
+def return_list_from_string(arg, separator):
+    return arg.split(separator)
+    
     
