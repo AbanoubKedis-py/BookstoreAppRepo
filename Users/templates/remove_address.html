@@ -1,0 +1,54 @@
+{% load static %}
+{% load i18n %}
+
+<style>
+    .modal-content {
+        width: min(600px, 80%) !important;
+    }
+    .modal-body > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.modal-body > div > .data_backend > *{
+    margin: 1.5rem 0rem;
+}
+
+.modal-body > div > .data_backend > h1 {
+    font-size: 2.6rem;
+}
+
+.modal-body > div > .data_backend > p {
+    font-size: 1.8rem;
+    text-align: justify;
+}
+
+.modal-body > div > .data_backend > h3 {
+    font-size: 2rem;
+    margin-top: 3rem;
+}
+
+
+</style>
+<div class="data_backend">
+    <h1>{{modal_make_user_address_as_default_description}}</h1>
+    <p>{{modal_make_user_address_as_default_description.translated_description|linebreaks}}</p>
+    <h3>{{modal_make_user_address_as_default_sure.translated_description|linebreaks}}</h3>
+    <form action="{% url "Users:remove-address" username=request.user.username address_id=address_id %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" id="submit-trigger-remove-address-{{address_id}}" style="display:none;">Yest</button>
+    </form>
+</div>
+
+
+<script>
+function submitFunc(id) {
+        document.getElementById(id).click();
+}
+</script>
+
+

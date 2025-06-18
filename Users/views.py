@@ -13,7 +13,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.views import LogoutView, LoginView, PasswordChangeView
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.hashers import check_password
-from django.views.generic import FormView, CreateView, UpdateView, ListView
+from django.views.generic import FormView, CreateView, UpdateView, ListView, DeleteView
 from django.conf import settings
 from datetime import datetime, timedelta
 import pyotp
@@ -212,6 +212,7 @@ class UserAddressesList(ListView, BookstoreHome):
     context_object_name = "addresses_obj"
     object_list = []
     paginate_by = 5
+    ordering = ["is_default",]
     
     def dispatch(self, request, *args, **kwargs):
         # add language system
@@ -230,8 +231,13 @@ class UserAddressesList(ListView, BookstoreHome):
             list: of db object get from cache
         """
         user_addresses_dict = cache.get(self.request.user.user_id)["user_addresses"]
-        user_address_list = [user_addresses_dict[f"{key}"] for key in user_addresses_dict.keys()]
-        
+        # get the user addresses data from the cache dict and sort them by the is_default attribute
+        user_address_list = []
+        for key in user_addresses_dict.keys():
+            if user_addresses_dict[str(key)]["address_obj"].is_default:
+                user_address_list.insert(0, user_addresses_dict[str(key)])
+            else:
+                user_address_list.append(user_addresses_dict[str(key)])
         self.object_list = user_address_list
         return user_address_list
     
@@ -316,6 +322,7 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
         
         if request.method == "POST":
                 self.update_address_when_request_post()
+                messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
                 return redirect("Users:user-addresses", self.request.user.username)
             
         return super().dispatch(request, *args, **kwargs)
@@ -358,6 +365,84 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
     
     def get_template_names(self):
         return ["make_address_default.html",]
+
+    def get_object(self):
+        address_obj = None
+        # check if the address object exists in the cache or not
+        # if not in the cache
+        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
+            # get the address data to update them in cache
+            address_data_dict = cache.get(self.request.user.user_id)
+            # search about the address using address_id form the self.kwargs
+            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
+            # update the address data dict 
+            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
+            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
+            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+        # if in the cache
+        else:
+            # take the object form the cache
+            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
+
+        return address_obj
+
+class RemoveAddress(BookstoreHome, DeleteView):
+    template_name = "remove_address.html"
+    model = UserAddress
+    fields = ["is_default",]
+    object = None
+    success_url = "/users/"
+
+    def dispatch(self, request, *args, **kwargs):
+        # add language system
+        url_if_exists = self.apply_language_country_system(request)
+        if url_if_exists is not None:
+            return redirect(url_if_exists)
+        
+        if request.method == "POST":
+                self.update_address_when_request_post()
+                return redirect("Users:user-addresses", self.request.user.username)
+            
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_context_data(self, **kwargs):
+        # here get the context dic of the class
+        context_data = super(MakeAddressAsDefault, self).get_context_data(**kwargs)
+        # # add language system context data
+        context_data = self.get_language_system_context_data(context_data)
+        # get the page default text
+        context_data = self.get_page_default_text(context_data, "modal_remove_user_address")
+        # return the modified context
+        context_data["address_id"] = self.kwargs["address_id"]
+        return context_data
+    
+
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("HX-Request"):
+            self.get_object()
+            return render(request, "remove_address.html", context=self.get_context_data())
+        return super().get(request, *args, **kwargs)
+    
+
+    def update_address_when_request_post(self):
+        # Update the address wanted to be default
+        address_obj = self.get_object()
+        address_obj.is_default = True
+        address_obj.save()
+        # get all user data from cache
+        address_data_dict = cache.get(self.request.user.user_id)
+        # loop in all address to make any reset any previous default address
+        for key in address_data_dict["user_addresses"].keys():
+            if key != str(address_obj.address_id):
+                address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
+                address_object.is_default = False
+                address_object.save()
+        # update the cache
+        address_data_dict["user_addresses"][f"{address_obj.address_id}"]["address_obj"]
+        cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+    
+    def get_template_names(self):
+        return ["remove_address.html",]
 
     def get_object(self):
         address_obj = None

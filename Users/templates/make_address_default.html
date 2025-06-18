@@ -40,15 +40,14 @@
     <h3>{{modal_make_user_address_as_default_sure.translated_description|linebreaks}}</h3>
     <form action="{% url "Users:make-address-default" username=request.user.username address_id=address_id %}" method="POST">
         {% csrf_token %}
-        <button type="submit" id="submit-target-{{address_id}}" style="display:none;">Yest</button>
+        <button type="submit" id="submit-trigger-make-default-{{address_id}}" style="display:none;">Yest</button>
     </form>
 </div>
 
 
 <script>
 function submitFunc(id) {
-        console.log("submitFunc called")
-        document.getElementById("submit-target-" + id).click();
+        document.getElementById(id).click();
 }
 </script>
 
