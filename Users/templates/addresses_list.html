@@ -106,22 +106,28 @@
                                 <div class="address-actions">
                                     <a href="" class="modify-address">{{user_addresses_list_actions_modify}}</a>
                                     {% if address.address_obj.is_default|is_false %}
-                                    <a onclick="open_modal('make-default-{{address.address_obj.address_id}}');" hx-get="{% url "Users:make-address-default" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#make-default-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_make_default}}</a>
+                                    <a onclick="open_modal('make-default-{{address.address_obj.address_id}}');" hx-get="{% url "Users:make-address-default" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#container-make-default-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_make_default}}</a>
                                     {% endif %}
                                     
-                                    <a href="" class="link-not-go-anywhere remove-address">{{user_addresses_list_actions_remove}}</a>
+                                    <a class="link-not-go-anywhere remove-address" onclick="open_modal('remove-address-{{address.address_obj.address_id}}');" hx-get="{% url "Users:remove-address" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#container-remove-address-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_remove}}</a>
                                 </div>
                             </div>
                         </div>
                         {% comment %} Make address as default {% endcomment %}
                         <div>
-                            {% with footer_btns_data2=user_addresses_list_modal_yes_btn|string_concatenate:".btn-round-success#submit-trigger-make-default-" %}
+                            {% with footer_btns_data2=modal_footer_btns_text_yes|string_concatenate:".btn-round-success#submit-trigger-make-default-" %}
                                 {% with footer_btns_data=footer_btns_data2|string_concatenate:address.address_obj.address_id %}
                                     {% include "apply_modal.html" with modal_title=user_addresses_list_modal_make_default modal_id_controllers="make-default-"|string_concatenate:address.address_obj.address_id footer_btns=footer_btns_data|return_list_from_string:"+" %}
                                 {% endwith %}
                             {% endwith %}
-                            
-                            
+                        </div>
+                        {% comment %} remove address {% endcomment %}
+                        <div>
+                            {% with footer_btns_data2=modal_footer_btns_text_yes|string_concatenate:".btn-round-danger#submit-trigger-remove-address-" %}
+                                {% with footer_btns_data=footer_btns_data2|string_concatenate:address.address_obj.address_id %}
+                                    {% include "apply_modal.html" with modal_title=user_addresses_list_actions_remove modal_id_controllers="remove-address-"|string_concatenate:address.address_obj.address_id footer_btns=footer_btns_data|return_list_from_string:"+" %}
+                                {% endwith %}
+                            {% endwith %}
                         </div>
                     </div>
                     

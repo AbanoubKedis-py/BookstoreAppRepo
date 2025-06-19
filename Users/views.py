@@ -258,6 +258,7 @@ class UserAddressesList(ListView, BookstoreHome):
         context_data = self.get_language_system_context_data(context_data)
         # get the page default text
         context_data = self.get_page_default_text(context_data, "user_addresses_list")
+        context_data = self.get_page_default_text(context_data, "modal_footer_btns_text")
         # template base direction (rtl or ltr)
         context_data = self.extend_template_variable(context_data, get_language())
         # page navigator
@@ -389,9 +390,9 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
 class RemoveAddress(BookstoreHome, DeleteView):
     template_name = "remove_address.html"
     model = UserAddress
-    fields = ["is_default",]
     object = None
     success_url = "/users/"
+    context_object_name = "db_object"
 
     def dispatch(self, request, *args, **kwargs):
         # add language system
@@ -400,20 +401,22 @@ class RemoveAddress(BookstoreHome, DeleteView):
             return redirect(url_if_exists)
         
         if request.method == "POST":
-                self.update_address_when_request_post()
+                messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
+                self.remove_address()
                 return redirect("Users:user-addresses", self.request.user.username)
             
         return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
         # here get the context dic of the class
-        context_data = super(MakeAddressAsDefault, self).get_context_data(**kwargs)
+        context_data = super(RemoveAddress, self).get_context_data(**kwargs)
         # # add language system context data
         context_data = self.get_language_system_context_data(context_data)
         # get the page default text
         context_data = self.get_page_default_text(context_data, "modal_remove_user_address")
+        context_data["db_obj"] = self.get_object()
         # return the modified context
-        context_data["address_id"] = self.kwargs["address_id"]
+        print(context_data)
         return context_data
     
 
@@ -424,21 +427,14 @@ class RemoveAddress(BookstoreHome, DeleteView):
         return super().get(request, *args, **kwargs)
     
 
-    def update_address_when_request_post(self):
-        # Update the address wanted to be default
+    def remove_address(self):
+        # delete the address from db
         address_obj = self.get_object()
-        address_obj.is_default = True
-        address_obj.save()
+        address_obj.delete()
         # get all user data from cache
         address_data_dict = cache.get(self.request.user.user_id)
-        # loop in all address to make any reset any previous default address
-        for key in address_data_dict["user_addresses"].keys():
-            if key != str(address_obj.address_id):
-                address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
-                address_object.is_default = False
-                address_object.save()
         # update the cache
-        address_data_dict["user_addresses"][f"{address_obj.address_id}"]["address_obj"]
+        address_data_dict["user_addresses"].pop(self.kwargs["address_id"])
         cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
     
     def get_template_names(self):

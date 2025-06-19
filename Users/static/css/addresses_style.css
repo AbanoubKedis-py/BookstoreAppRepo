@@ -170,7 +170,7 @@
     color: var(--tangerine) !important;
 }
 
-.grid-card-body>.flex-column>.address-actions>.make-address-default:nth-child(2) {
+.grid-card-body>.flex-column>.address-actions>.make-address-default {
     color: var(--carolina);
     cursor: pointer !important;
 }
@@ -185,6 +185,7 @@
 
 .grid-card-body>.flex-column>.address-actions>.remove-address:hover {
     color: red !important;
+    cursor: pointer;
 }
 
 /* Responsiveness */

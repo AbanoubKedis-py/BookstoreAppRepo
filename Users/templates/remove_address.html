@@ -35,12 +35,16 @@
 
 </style>
 <div class="data_backend">
-    <h1>{{modal_make_user_address_as_default_description}}</h1>
-    <p>{{modal_make_user_address_as_default_description.translated_description|linebreaks}}</p>
-    <h3>{{modal_make_user_address_as_default_sure.translated_description|linebreaks}}</h3>
-    <form action="{% url "Users:remove-address" username=request.user.username address_id=address_id %}" method="POST">
+    <h1>{{modal_remove_address_description}}</h1>
+    <p>{{modal_remove_address_description.translated_description|linebreaks}}</p>
+    {% if db_obj.is_default %}
+    <p><strong>{{modal_remove_address_attention_default}}</strong></p>
+    {% endif %}
+    <h3>{{modal_remove_address_sure}}</h3>
+    <form action="{% url "Users:remove-address" username=request.user.username address_id=db_obj.address_id %}" method="POST">
         {% csrf_token %}
-        <button type="submit" id="submit-trigger-remove-address-{{address_id}}" style="display:none;">Yest</button>
+        {{form}}
+        <button type="submit" id="submit-trigger-remove-address-{{db_obj.address_id}}" style="display:none;"></button>
     </form>
 </div>
 

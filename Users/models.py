@@ -259,7 +259,7 @@ class ExtendedUser(AbstractUser):
     gender = models.CharField(max_length=1, null=False, blank=False, verbose_name=_("Gender"), help_text=_("Select your gender"), choices=GENDERS)
     social_state = models.CharField(max_length=1, null=False, blank=False, verbose_name="Social state", help_text="Select your social state single or married", choices=SOCIAL_STATE)
     profile_img = models.ImageField(validators=[validate_image_extensions], upload_to=upload_user_profile_image, blank=True, verbose_name="Profile Image", help_text="If you want, you can add a profile image")
-    number_of_addressed = models.PositiveBigIntegerField(editable=False, null=False, default=0)
+    number_of_addressed = models.PositiveBigIntegerField(editable=True, null=False, default=0)
     is_client_vip = models.BooleanField(default=False, null=False, blank=False, verbose_name="Is prime", help_text="Click if the client is prime")
     is_have_read_policy = models.BooleanField(verbose_name="User reed policy", default=False, blank=False, null=False)
     is_have_active_email = models.BooleanField(editable=False, default=False, null=False)
@@ -454,6 +454,7 @@ def create_otp_and_send_email_when_user_created(sender, instance, created, **kwa
 def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
     # Decrease the number of address the user have, when delete an address
     get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
+    print("get_recent_number_of_addressed: ", get_recent_number_of_addressed)
     get_recent_number_of_addressed -= 1
     ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
     del get_recent_number_of_addressed
