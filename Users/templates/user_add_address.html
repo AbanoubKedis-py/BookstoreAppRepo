@@ -1,5 +1,53 @@
 {% load static %}
 {% load i18n %}
 
-<h1>Hallo</h1>
-{{form.as_p}}
+{% comment %} <style>
+    .modal-content {
+        width: min(600px, 80%) !important;
+    }
+    .modal-body > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.modal-body > div > .data_backend > *{
+    margin: 1.5rem 0rem;
+}
+
+.modal-body > div > .data_backend > h1 {
+    font-size: 2.6rem;
+}
+
+.modal-body > div > .data_backend > p {
+    font-size: 1.8rem;
+    text-align: justify;
+}
+
+.modal-body > div > .data_backend > h3 {
+    font-size: 2rem;
+    margin-top: 3rem;
+}
+
+
+</style> {% endcomment %}
+<div class="data_backend">
+    <h1>Add New Address</h1>
+    <form actions="{% url "Users:add-new-address" username=request.user.username %}" method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit" id="submit-trigger-add-address" style="display:none;"></button>
+    </form>
+</div>
+
+
+<script>
+function submitFunc(id) {
+        document.getElementById(id).click();
+}
+</script>
+
+

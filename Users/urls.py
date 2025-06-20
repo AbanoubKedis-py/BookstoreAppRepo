@@ -53,7 +53,7 @@ htmx_urlpattern = [
     path("check_phone_number/", check_phone_number_existence, name="check-phone-number"), 
     path("update_profile_image/<str:username>", add_or_update_user_profile_image, name="update-profile-image"),
     path("delete_profile_image/<str:username>", delete_user_profile_image, name="delete-profile-image"),
-    path("profile/<str:username>/create-new-address", login_required(UserAddAddress.as_view()), name="create-new-address"),
+    path("profile/<str:username>/add-new-address", login_required(UserAddAddress.as_view()), name="add-new-address"),
     path("profile/<str:username>/<str:address_id>/make_address_default", login_required(MakeAddressAsDefault.as_view()), name="make-address-default"),
     path("profile/<str:username>/<str:address_id>/remove_address", login_required(RemoveAddress.as_view()), name="remove-address"),
 ]

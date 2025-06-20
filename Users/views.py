@@ -27,7 +27,7 @@ from django.urls import reverse, reverse_lazy
 from .models import ExtendedUser, UserAddress
 from django.http import HttpRequest, HttpResponse, Http404
 from django.contrib import messages
-from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, MakeAddressAsDefaultForm
+from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, UserAddAddressForm
 from .models import ExtendedUser, upload_user_profile_image, validate_image_extensions, OTPVerifications, send_otp_to_email_or_phone_when_user_ask
 from BooksStoreProjectSetting.models import WebSiteImages, DefaultTextInWebpage
 from BooksStoreProjectSetting.language_country_system import CountryLanguage
@@ -60,7 +60,6 @@ class Login(LoginView, BookstoreHome):
     
     def dispatch(self, request, *args, **kwargs):
         # check if there is a post request coming from the login page
-        # print("self.user_cache: ", self.authentication_form.user_cache)
         if request.user.is_authenticated:
             return redirect("Users:profile", self.request.user.username)
         if request.method == "POST":
@@ -267,9 +266,8 @@ class UserAddressesList(ListView, BookstoreHome):
         return context_data
 
 class UserAddAddress(CreateView, BookstoreHome):
-    model = UserAddress
+    form_class = UserAddAddressForm
     template_name = "user_add_address.html"
-    fields = ["full_name",]
     object = None
     
     def get(self, request, *args, **kwargs):
@@ -288,24 +286,33 @@ class UserAddAddress(CreateView, BookstoreHome):
         return super().dispatch(request, *args, **kwargs)
     
     def get_object(self):
-        user_obj = None
-        # check if the user object exists in the cache or not
+        address_obj = None
+        # check if the address object exists in the cache or not
         # if not in the cache
-        if cache.get(f"{self.kwargs['username']}") is None:
-            # search about the user using username form the self.kwargs
-            user_obj = get_user_model().objects.get(username=self.kwargs['username'])
+        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
+            # get the address data to update them in cache
+            address_data_dict = cache.get(self.request.user.user_id)
+            # search about the address using address_id form the self.kwargs
+            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
+            # update the address data dict 
+            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
             # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
-            cache.set(f"{user_obj.username}", user_obj, timeout=None)
+            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
         # if in the cache
         else:
             # take the object form the cache
-            user_obj = cache.get(f"{self.kwargs['username']}")
-        return user_obj
+            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
+
+        return address_obj
+
     
     def get_context_data(self, **kwargs):
         context_data = super(UserAddAddress, self).get_context_data(**kwargs)
         context_data["test"] = "fuck you"
         return context_data
+    
+    def get_success_url(self):
+        return reverse("Users:user-addresses", kwargs={"username": self.kwargs["username"]})
 
 
 class MakeAddressAsDefault(BookstoreHome, UpdateView):
@@ -322,6 +329,12 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
             return redirect(url_if_exists)
         
         if request.method == "POST":
+                try:
+                    self.update_address_when_request_post()
+                    messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
+                except Exception as e:
+                    messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().full_name, "e":e})
+                    
                 self.update_address_when_request_post()
                 messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
                 return redirect("Users:user-addresses", self.request.user.username)
@@ -401,8 +414,12 @@ class RemoveAddress(BookstoreHome, DeleteView):
             return redirect(url_if_exists)
         
         if request.method == "POST":
-                messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
-                self.remove_address()
+                try:
+                    messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
+                    self.remove_address()
+                except Exception as e:
+                    messages.error(request, _("The this address cannot be deleted (%(address)s) due to the following error %(e)s") % {"address": self.get_object().full_name, "e":e})
+                
                 return redirect("Users:user-addresses", self.request.user.username)
             
         return super().dispatch(request, *args, **kwargs)
@@ -416,7 +433,6 @@ class RemoveAddress(BookstoreHome, DeleteView):
         context_data = self.get_page_default_text(context_data, "modal_remove_user_address")
         context_data["db_obj"] = self.get_object()
         # return the modified context
-        print(context_data)
         return context_data
     
 
@@ -1121,7 +1137,6 @@ def forget_password_resend_otp(request, username):
             return redirect("Users:forget-password-otp-verification", username)
         
 def verify_user_email_with_otp(request, username):
-    print("verify_user_email_with_otp")
     # apply language country system on this function view
     language = BookstoreHome()
     language.called_from_function_view = True
@@ -1135,7 +1150,6 @@ def verify_user_email_with_otp(request, username):
     context_data = language.extend_template_variable(context_data, get_language()[0:2])
     # get the otp hole data from cache
     otp_hole_data = cache.get(f"otp_{username}")
-    print(otp_hole_data)
     if otp_hole_data != None:
         otp_data = otp_hole_data["otp_data"]
         user = otp_hole_data["user"]

@@ -17,6 +17,8 @@ function open_modal(id) {
 
     });
 
+    // functionality
+
 }
 
 

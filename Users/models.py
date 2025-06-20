@@ -224,7 +224,30 @@ def validate_image_extensions(value) :
     valid_extensions = ['.jpg', '.png', '.jpeg']
     if not ext.lower() in valid_extensions :
         raise ValidationError('Unsupported file extension.')
-    
+
+
+def get_model_instance_as_dict(instance):
+     """
+     Returns a dictionary containing all field names and their values
+     for a given Django model instance.
+     """
+     data = {}
+     for field in instance._meta.get_fields():
+         # We only want concrete fields (columns in the database)
+         # and not reverse relationships or ManyToMany fields directly here,
+         # unless explicitly handled.
+         if isinstance(field, models.Field):
+             field_name = field.name
+             field_value = getattr(instance, field_name)
+             # Handle some common field types for better representation if needed
+             if isinstance(field, models.DateTimeField) and field_value:
+                 field_value = field_value.isoformat() # Convert datetime to string
+             elif isinstance(field, models.ForeignKey) and field_value:
+                 field_value = f"{field_value.pk}-{field_value.__str__()}" # Get primary key for foreign key relations
+             # Add more specific type handling if necessary
+             print(f"{field_name} = {field_value}")
+             data[str(field_name)] = str(field_value)
+     return data
 
 # DB Model Manage class
 class ExtendedUserManger(models.Manager):
@@ -259,7 +282,7 @@ class ExtendedUser(AbstractUser):
     gender = models.CharField(max_length=1, null=False, blank=False, verbose_name=_("Gender"), help_text=_("Select your gender"), choices=GENDERS)
     social_state = models.CharField(max_length=1, null=False, blank=False, verbose_name="Social state", help_text="Select your social state single or married", choices=SOCIAL_STATE)
     profile_img = models.ImageField(validators=[validate_image_extensions], upload_to=upload_user_profile_image, blank=True, verbose_name="Profile Image", help_text="If you want, you can add a profile image")
-    number_of_addressed = models.PositiveBigIntegerField(editable=True, null=False, default=0)
+    number_of_addressed = models.PositiveBigIntegerField(editable=False, null=False, default=0)
     is_client_vip = models.BooleanField(default=False, null=False, blank=False, verbose_name="Is prime", help_text="Click if the client is prime")
     is_have_read_policy = models.BooleanField(verbose_name="User reed policy", default=False, blank=False, null=False)
     is_have_active_email = models.BooleanField(editable=False, default=False, null=False)
@@ -329,6 +352,9 @@ class UserAddress(models.Model):
         
     def __str__(self):
         return f"{self.user.username}| {self.full_name}, {self.street_name}, {self.governorate}, {self.country}"
+    
+
+    
         
         
     
@@ -462,14 +488,16 @@ def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
 @receiver(pre_delete, sender=UserAddress)
 def store_all_user_address_when_user_delete(sender, instance, **kwargs):
     if UserDeletedData.objects.filter(user_id = instance.user.user_id).exists():
+        print("exists new user address delete data")
         get_exists_delete_user_address = UserDeletedData.objects.get(user_id = instance.user.user_id).user_deleted_addresses
         get_exists_delete_user_address[f"{instance.user.user_id}"].append(
-            {"address_id":str(instance.address_id),"username": instance.user.username,"full_name": instance.full_name, "phone_number": instance.phone_number, "building_number": instance.building_number, "floor_number": instance.floor_number, "apartment_number": instance.apartment_number, "street_name": instance.street_name, "postal_code": instance.postal_code, "neighborhood": instance.neighborhood, "city": instance.city.city_name, "country": instance.country.country_name, "governorate": instance.governorate.governorate_name})
+            get_model_instance_as_dict(instance))
         UserDeletedData.objects.filter(user_id = instance.user.user_id).update(user_deleted_addresses = get_exists_delete_user_address)
     else:
         # Store all address data as JSON on the record when user deleted
+        print("created new user address delete data")
         user_deleted_addresses = {str(instance.user.user_id): [
-            {"address_id":str(instance.address_id),"username": instance.user.username,"full_name": instance.full_name, "phone_number": instance.phone_number, "building_number": instance.building_number, "floor_number": instance.floor_number, "apartment_number": instance.apartment_number, "street_name": instance.street_name, "postal_code": instance.postal_code, "neighborhood": instance.neighborhood, "city": instance.city.city_name, "country": instance.country.country_name, "governorate": instance.governorate.governorate_name}]}
+            get_model_instance_as_dict(instance)]}
         UserDeletedData.objects.create(user_deleted_addresses=user_deleted_addresses, user_id=instance.user.user_id)
         del user_deleted_addresses
         

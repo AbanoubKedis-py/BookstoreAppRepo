@@ -328,11 +328,12 @@ class ChangePhoneNumberForm(forms.ModelForm):
         model = ExtendedUser
         fields = ("phone_number",)
  
-    
-class MakeAddressAsDefaultForm(forms.ModelForm):
-    is_default = forms.BooleanField(label="test")
+
+
+class UserAddAddressForm(forms.ModelForm):
+
     class Meta:
         model = UserAddress
-        fields = ("is_default",)
+        fields = ("__all__")
 
             
