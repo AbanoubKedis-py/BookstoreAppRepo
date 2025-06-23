@@ -1,5 +1,6 @@
 {% load static %}
 {% load i18n %}
+{% load django_htmx %}
 
 {% comment %} <style>
     .modal-content {
@@ -34,12 +35,19 @@
 
 
 </style> {% endcomment %}
-<div class="data_backend">
+<div class="data_backend" id="add-address-form">
     <h1>Add New Address</h1>
-    <form actions="{% url "Users:add-new-address" username=request.user.username %}" method="POST">
+    <form hx-swap="innerHTML" hx-target="#add-address-form" hx-post="{% url "Users:add-new-address" username=request.user.username %}">
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit" id="submit-trigger-add-address" style="display:none;"></button>
+        {% if form.is_valid %}
+            {{form.as_p}}
+        {% else %}
+            <span id="form_not_valid">False</span>
+            {{form.as_p}}
+        {% endif %}
+        
+        
+        <button type="submit" id="submit-trigger-add-address" class="display-none"></button>
     </form>
 </div>
 
@@ -48,6 +56,11 @@
 function submitFunc(id) {
         document.getElementById(id).click();
 }
+
+document.getElementById("submit-trigger-add-address").addEventListener("click", function(){
+        controlHTMXSWAP("add-address-form", val);
+  });
+
 </script>
 
 

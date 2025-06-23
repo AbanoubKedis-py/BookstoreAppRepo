@@ -222,3 +222,5 @@ function slider_btns_on_click(index = 0) {
     }
   }
 }
+
+

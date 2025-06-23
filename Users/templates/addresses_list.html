@@ -140,7 +140,7 @@
         </div>
         {% comment %} Add new address side {% endcomment %}
         <div>
-            {% with footer_btns_data2=modal_footer_btns_text_yes|string_concatenate:".btn-round-success#submit-trigger-add-address" %}
+            {% with footer_btns_data2=modal_footer_btns_text_yes|string_concatenate:".btn-round-success link-not-go-anywhere#submit-trigger-add-address" %}
               {% with footer_btns_data=footer_btns_data2 %}
                 {% include "apply_modal.html" with modal_title="Add address" modal_id_controllers="add-address" footer_btns=footer_btns_data|return_list_from_string:"+" %}
               {% endwith %}
@@ -152,6 +152,26 @@
 {% endblock %}
 
 {% block js_files %}
+<script>
+   function controlHTMXSWAP(id_target) {
+    console.log("controlHTMXSWAP is called");
+    document.addEventListener("htmx:beforeSwap", function (e) {
+// if we got back an empty response from a project form, that means we successfully saved
+// for now, reload the whole page to show messages + the updated project list
+console.log("!e.detail.xhr.response: " + (e.detail.target.id.localeCompare(id_target) == 0 && !e.detail.xhr.response));
+if (e.detail.target.id.localeCompare(id_target) == 0 && !e.detail.xhr.response) {
+    document.getElementById("modal-check-add-address").checked = false;
+    console.log("object added successfully");
+    location.reload();
+} else {
+    console.log("button-submit");
+    setTimeout(function(){
+    document.querySelector(".loader-container").classList.add("display-none");  
+}, 200);   
+}
+});
+  }
+</script>
 <script src="{% static '/js/htmx.min.js' %}"></script>
 <script src="{% static '/js/message-in-app.js' %}"></script>
 {% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}

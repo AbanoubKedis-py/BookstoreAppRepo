@@ -216,9 +216,11 @@ class UserAddressesList(ListView, BookstoreHome):
     def dispatch(self, request, *args, **kwargs):
         # add language system
         url_if_exists = self.apply_language_country_system(request)
+            
         if url_if_exists is not None:
             return redirect(url_if_exists)
         return super().dispatch(request, *args, **kwargs)
+    
     
     def get_queryset(self):
         """
@@ -285,31 +287,11 @@ class UserAddAddress(CreateView, BookstoreHome):
             return redirect(url_if_exits)
         return super().dispatch(request, *args, **kwargs)
     
-    def get_object(self):
-        address_obj = None
-        # check if the address object exists in the cache or not
-        # if not in the cache
-        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
-            # get the address data to update them in cache
-            address_data_dict = cache.get(self.request.user.user_id)
-            # search about the address using address_id form the self.kwargs
-            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
-            # update the address data dict 
-            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
-            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
-            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
-        # if in the cache
-        else:
-            # take the object form the cache
-            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
-
-        return address_obj
-
-    
     def get_context_data(self, **kwargs):
         context_data = super(UserAddAddress, self).get_context_data(**kwargs)
         context_data["test"] = "fuck you"
         return context_data
+    
     
     def get_success_url(self):
         return reverse("Users:user-addresses", kwargs={"username": self.kwargs["username"]})

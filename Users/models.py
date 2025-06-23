@@ -332,7 +332,7 @@ class UserAddress(models.Model):
     address_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
     user = models.ForeignKey(ExtendedUser, on_delete=models.CASCADE, blank=False, null=True, verbose_name="Select User", help_text="Select the user", related_name="address_user")
     full_name = models.CharField(max_length=30, blank=False, null=False, verbose_name="Full name", help_text="Enter your full name for the owner of the address")
-    phone_number = models.CharField(max_length=30, blank=True, null=True, verbose_name="Backup phone", help_text="Enter your backup phone number")
+    phone_number = PhoneNumberField(blank=True, null=True, verbose_name=_("Backup phone"), help_text=_("Enter your backup phone number"))
     building_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Building number", help_text="Enter your building number")
     floor_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Floor number", help_text="Enter your floor number")
     apartment_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Apartment number", help_text="Enter your apartment number")
