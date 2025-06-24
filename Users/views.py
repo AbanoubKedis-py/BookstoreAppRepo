@@ -212,6 +212,8 @@ class UserAddressesList(ListView, BookstoreHome):
     object_list = []
     paginate_by = 5
     ordering = ["is_default",]
+    allow_empty = True
+
     
     def dispatch(self, request, *args, **kwargs):
         # add language system
@@ -219,7 +221,16 @@ class UserAddressesList(ListView, BookstoreHome):
             
         if url_if_exists is not None:
             return redirect(url_if_exists)
+        
+        # in case of pagination and all the element of a page num is deleted
+        try:
+            if int(request.GET['page']) > self.get_paginator(self.get_queryset(), self.paginate_by).num_pages:
+                return redirect(reverse("Users:user-addresses", kwargs={"username":kwargs["username"]}) + f"?page={self.get_paginator(self.get_queryset(), self.paginate_by).num_pages}")
+        except:
+            pass
         return super().dispatch(request, *args, **kwargs)
+        
+        
     
     
     def get_queryset(self):
@@ -271,6 +282,7 @@ class UserAddAddress(CreateView, BookstoreHome):
     form_class = UserAddAddressForm
     template_name = "user_add_address.html"
     object = None
+    success_url = ""
     
     def get(self, request, *args, **kwargs):
         # if the request come from htmx
@@ -285,6 +297,11 @@ class UserAddAddress(CreateView, BookstoreHome):
         url_if_exits = self.apply_language_country_system(request)
         if url_if_exits is not None:
             return redirect(url_if_exits)
+        # This part commit the save function of the form and return success message
+        if request.method == "POST" and self.get_form().is_valid() is True:
+            self.get_form().save(commit=True)
+            messages.success(request, _("You have successfully added a new address"))
+            return HttpResponse("")
         return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
@@ -293,9 +310,6 @@ class UserAddAddress(CreateView, BookstoreHome):
         return context_data
     
     
-    def get_success_url(self):
-        return reverse("Users:user-addresses", kwargs={"username": self.kwargs["username"]})
-
 
 class MakeAddressAsDefault(BookstoreHome, UpdateView):
     template_name = "make_address_default.html"
@@ -314,11 +328,9 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
                 try:
                     self.update_address_when_request_post()
                     messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
-                except Exception as e:
+                except:
                     messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().full_name, "e":e})
                     
-                self.update_address_when_request_post()
-                messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
                 return redirect("Users:user-addresses", self.request.user.username)
             
         return super().dispatch(request, *args, **kwargs)
@@ -350,6 +362,7 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
         # get all user data from cache
         address_data_dict = cache.get(self.request.user.user_id)
         # loop in all address to make any reset any previous default address
+        # this part should be optimized because it make the code performance low
         for key in address_data_dict["user_addresses"].keys():
             if key != str(address_obj.address_id):
                 address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
@@ -396,14 +409,14 @@ class RemoveAddress(BookstoreHome, DeleteView):
             return redirect(url_if_exists)
         
         if request.method == "POST":
-                try:
-                    messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
-                    self.remove_address()
-                except Exception as e:
-                    messages.error(request, _("The this address cannot be deleted (%(address)s) due to the following error %(e)s") % {"address": self.get_object().full_name, "e":e})
-                
-                return redirect("Users:user-addresses", self.request.user.username)
+            try:
+                messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
+                self.remove_address()
+                return redirect(request.headers["Referer"])
+            except Exception as e:
+                messages.error(request, _("The this address cannot be deleted (%(address)s) due to the following error %(e)s") % {"address": self.get_object().full_name, "e":e})
             
+        
         return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):

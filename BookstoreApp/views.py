@@ -252,6 +252,9 @@ class BookstoreHome(TemplateView):
             context_data["extend_template"] = "base.html"
             return context_data
         
+
+
+        
     
     
     

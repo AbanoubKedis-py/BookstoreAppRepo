@@ -1,4 +1,4 @@
-console.log("js connected");
+
 function open_modal(id) {
     console.log("modal id: " + id);
     let get_open_modal_checkbox = document.getElementById("modal-check-" + id);

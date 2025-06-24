@@ -79,7 +79,6 @@ def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for
         send_mail(email_subject,message, email_sender, email_receiver, fail_silently=False)
         # create a OTPVerifications instance fro the email sent with otp
         otp_verifications_instance = OTPVerifications.objects.create(otp_secret_key_id=otp_dict["secret_key"], otp=otp_dict["otp"], otp_valid_until=otp_dict["valid_til"], otp_expire_interval=otp_dict["interval"], otp_type="otp_email", otp_user=user, otp_message_sent=message, otp_message_sent_at=timezone.now(), otp_message_sent_via="email")
-        print(otp_verifications_instance)
         otp_updated_cache["otp_verifications_instance"] = otp_verifications_instance
         # save to the cache
         cache.set(f"otp_{user.username}", otp_updated_cache, timeout=None)
@@ -151,7 +150,7 @@ def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for
             schedule_task_to_update_the_otp_status(otp_verifications_instance.otp_secret_key_id, f"otp_{user.username}_for_forget_password", 10)
             
         else:
-            print("otp sent to phone is: ", otp_dict["otp"])
+            pass
 
 
 # global_db_temporary_variables
@@ -245,7 +244,6 @@ def get_model_instance_as_dict(instance):
              elif isinstance(field, models.ForeignKey) and field_value:
                  field_value = f"{field_value.pk}-{field_value.__str__()}" # Get primary key for foreign key relations
              # Add more specific type handling if necessary
-             print(f"{field_name} = {field_value}")
              data[str(field_name)] = str(field_value)
      return data
 
@@ -458,7 +456,6 @@ def create_otp_and_send_email_when_user_created(sender, instance, created, **kwa
             # # we will store this dic otp_emil_user_data_dic in db model called LastStavedJSON, that take only one record of type json
             
             # # send the email to the user
-            # # print(otp_data['otp'])
             # email_subject = "Email verification"
             # message = f"""
             # Hi {instance.first_name} {instance.last_name}, here is your OTP ({otp_data['otp']})\n
@@ -480,7 +477,6 @@ def create_otp_and_send_email_when_user_created(sender, instance, created, **kwa
 def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
     # Decrease the number of address the user have, when delete an address
     get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
-    print("get_recent_number_of_addressed: ", get_recent_number_of_addressed)
     get_recent_number_of_addressed -= 1
     ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
     del get_recent_number_of_addressed
@@ -488,14 +484,12 @@ def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
 @receiver(pre_delete, sender=UserAddress)
 def store_all_user_address_when_user_delete(sender, instance, **kwargs):
     if UserDeletedData.objects.filter(user_id = instance.user.user_id).exists():
-        print("exists new user address delete data")
         get_exists_delete_user_address = UserDeletedData.objects.get(user_id = instance.user.user_id).user_deleted_addresses
         get_exists_delete_user_address[f"{instance.user.user_id}"].append(
             get_model_instance_as_dict(instance))
         UserDeletedData.objects.filter(user_id = instance.user.user_id).update(user_deleted_addresses = get_exists_delete_user_address)
     else:
         # Store all address data as JSON on the record when user deleted
-        print("created new user address delete data")
         user_deleted_addresses = {str(instance.user.user_id): [
             get_model_instance_as_dict(instance)]}
         UserDeletedData.objects.create(user_deleted_addresses=user_deleted_addresses, user_id=instance.user.user_id)

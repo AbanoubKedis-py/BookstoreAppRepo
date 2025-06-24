@@ -153,26 +153,22 @@
 
 {% block js_files %}
 <script>
-   function controlHTMXSWAP(id_target) {
-    console.log("controlHTMXSWAP is called");
+  function controlHTMXSWAP(id_target, modal_id) {
     document.addEventListener("htmx:beforeSwap", function (e) {
-// if we got back an empty response from a project form, that means we successfully saved
-// for now, reload the whole page to show messages + the updated project list
-console.log("!e.detail.xhr.response: " + (e.detail.target.id.localeCompare(id_target) == 0 && !e.detail.xhr.response));
-if (e.detail.target.id.localeCompare(id_target) == 0 && !e.detail.xhr.response) {
-    document.getElementById("modal-check-add-address").checked = false;
-    console.log("object added successfully");
-    location.reload();
-} else {
-    console.log("button-submit");
-    setTimeout(function(){
-    document.querySelector(".loader-container").classList.add("display-none");  
-}, 200);   
+        if (e.detail.target.id.localeCompare(id_target) == 0 && !e.detail.xhr.response) {
+            document.getElementById("modal-check-" + modal_id).checked = false;
+            location.reload();
+        } else {
+            setTimeout(function () {
+                document.querySelector(".loader-container").classList.add("display-none");
+            }, 200);
+        }
+    });
 }
-});
-  }
 </script>
+{% comment %} for the django_htmx {% endcomment %}
 <script src="{% static '/js/htmx.min.js' %}"></script>
+{% comment %} for django messages {% endcomment %}
 <script src="{% static '/js/message-in-app.js' %}"></script>
 {% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
 {% get_current_language as LANGUAGE_CODE %}

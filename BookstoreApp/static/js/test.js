@@ -126,7 +126,7 @@ slider.addEventListener("mouseleave", function (e) {
 slider.addEventListener("touchstart", e => {
   pressed = true;
   // touch list (a list of the finger that touched the screen)
-  [...e.changedTouches].forEach(touch =>{
+  [...e.changedTouches].forEach(touch => {
     mouse_position_x = touch.page - startX;
     mouse_clicked_here = touch.pageX;
   });
@@ -176,7 +176,7 @@ slider.addEventListener("touchmove", e => {
     [...e.changedTouches].forEach(touch => {
       startX = touch.pageX - mouse_position_x;
     });
-    
+
     inner_slider[position_slider].style.transform =
       "translateX(" + startX + "px)";
   } else {

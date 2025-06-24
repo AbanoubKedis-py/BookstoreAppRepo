@@ -37,30 +37,28 @@
 </style> {% endcomment %}
 <div class="data_backend" id="add-address-form">
     <h1>Add New Address</h1>
-    <form hx-swap="innerHTML" hx-target="#add-address-form" hx-post="{% url "Users:add-new-address" username=request.user.username %}">
+    <form hx-swap="innerHTML" hx-target="#add-address-form" hx-post="{% url "Users:add-new-address" username=request.user.username %}" action="{% url "Users:add-new-address" username=request.user.username %}">
         {% csrf_token %}
-        {% if form.is_valid %}
-            {{form.as_p}}
-        {% else %}
-            <span id="form_not_valid">False</span>
-            {{form.as_p}}
-        {% endif %}
-        
-        
-        <button type="submit" id="submit-trigger-add-address" class="display-none"></button>
+        {{form.as_p}}
+        <button type="submit" id="submit-trigger-add-address" class="display-none" onclick="submitClickBtn('add-address-form', 'add-address')"></button>
     </form>
 </div>
 
-
-<script>
+{% block add_js %}
+<script >
 function submitFunc(id) {
         document.getElementById(id).click();
 }
 
-document.getElementById("submit-trigger-add-address").addEventListener("click", function(){
-        controlHTMXSWAP("add-address-form", val);
-  });
+function submitClickBtn(target_id,modal_id) {
+    console.log("submitClickBtn called");
+    console.log("target_id: " + target_id);
+    console.log("modal_id: " + modal_id);
+    controlHTMXSWAP(target_id, modal_id);
+}
 
 </script>
+{% endblock %}
+
 
 
