@@ -173,35 +173,6 @@ def create_user_data_dictionary_cache(is_authenticated, user_ip_or_id):
             "selected_language": None
         }
         
-def get_user_addresses(user_id):
-    """
-    This function will search in the DB for all user addresses using the user_id which is the primary key
-
-    Args:
-        user_id (uuid4): the id of the user
-
-    Returns:
-        list: will return a list of address object that belong to the user if exists, otherwise will return empty string
-    """
-    # get all addresses for that user
-    user_addresses = UserAddress.objects.select_related("user").filter(user__user_id=user_id)
-    # check if the user already added addresses
-    if user_addresses.exists():
-        # create the addresses list in which, each item will be a dict that contain the address obj and the related data objs like country, city, etc..
-        addresses_list_dict = {}
-        # Loop inside the objects
-        for user_address in user_addresses:
-            addresses_list_dict[f"{user_address.address_id}"] = {
-                "address_obj": user_address,
-                "address_country": user_address.country,
-                "address_city": user_address.city,
-                "address_governorate": user_address.governorate,
-            }
-        # will return a list of addresses that belong to that user
-        return addresses_list_dict
-    else:
-        # will return empty list, which means that there is no addresses found for that user
-        return []
 
 # function to help the db models
 # Validate the img extension is .jpg, .png and .jpeg
@@ -310,6 +281,64 @@ class ExtendedUser(AbstractUser):
             return False
         else:
             return True
+        
+    @staticmethod
+    def get_user_addresses_from_db_to_cache(class_obj,user_id, address_model=None, return_default=False):
+        """
+        This function will search in the DB for all user addresses using the user_id which is the primary key
+
+        Args:
+            user_id (uuid4): the id of the user
+
+        Returns:
+            list: will return a list of address object that belong to the user if exists, otherwise will return empty string
+        """
+        if not return_default:
+            # get all not default address addresses for that user
+            user_addresses = class_obj.objects.select_related("user").filter(user__user_id=user_id)
+            # check if the user already added addresses
+            if user_addresses.exists():
+                # create the addresses list in which, each item will be a dict that contain the address obj and the related data objs like country, city, etc..
+                addresses_list_dict = {}
+                # Loop inside the objects
+                for user_address in user_addresses:
+                    # get only the not default addresses
+                    if not user_address.is_default:
+                        addresses_list_dict[f"{user_address.address_id}"] = ExtendedUser.make_all_relations_object_in_address_in_dict(user_address)
+                # will return a list of addresses that belong to that user
+                return addresses_list_dict
+            else:
+                # will return empty list, which means that there is no addresses found for that user
+                return []
+        #default address            
+        else:
+            # get the default address for that user
+            user_default_address = class_obj.objects.select_related("user").filter(user__user_id=user_id).filter(is_default=True)
+            if user_default_address.exists():
+                return ExtendedUser.make_all_relations_object_in_address_in_dict(user_default_address)
+            else:
+                return {}
+
+    @staticmethod
+    def make_all_relations_object_in_address_in_dict(address_obj, dict_key_form="address_"):
+        # get all the related objects of the address and put them in a dict
+        address_dict = {f"{dict_key_form}obj": address_obj}
+        # get the country object
+        for field in address_obj._meta.get_fields():
+            # We only want concrete fields (columns in the database)
+            # and not reverse relationships or ManyToMany fields directly here,
+            # unless explicitly handled.
+            if isinstance(field, models.Field):
+                field_name = field.name
+                field_value = getattr(address_obj, field_name)
+                # get all the address foreign objects
+                if isinstance(field, models.ForeignKey) and field_value:
+                     address_dict.update({f"{dict_key_form+field_name}": field_value})
+        return address_dict
+
+            
+        
+
 
         
 class UserDeletedData(models.Model):
@@ -426,7 +455,7 @@ def update_user_address_list_in_user_data_cache(sender, instance, **kwargs):
     # get the user data dict from the cache
     get_user_data_cache = cache.get(user_id)
     # update the user addresses list in the user data dict
-    get_user_data_cache["user_addresses"] = get_user_addresses(user_id)
+    get_user_data_cache["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(UserAddress, user_id)
     # update the cache
     cache.set(f"{user_id}", get_user_data_cache, None)
         

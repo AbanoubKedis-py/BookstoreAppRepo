@@ -218,7 +218,7 @@ class UserAddressesList(ListView, BookstoreHome):
     def dispatch(self, request, *args, **kwargs):
         # add language system
         url_if_exists = self.apply_language_country_system(request)
-            
+        
         if url_if_exists is not None:
             return redirect(url_if_exists)
         
@@ -242,14 +242,14 @@ class UserAddressesList(ListView, BookstoreHome):
         Returns:
             list: of db object get from cache
         """
-        user_addresses_dict = cache.get(self.request.user.user_id)["user_addresses"]
+        user_addresses_dict = cache.get(self.request.user.user_id)
         # get the user addresses data from the cache dict and sort them by the is_default attribute
         user_address_list = []
-        for key in user_addresses_dict.keys():
-            if user_addresses_dict[str(key)]["address_obj"].is_default:
-                user_address_list.insert(0, user_addresses_dict[str(key)])
-            else:
-                user_address_list.append(user_addresses_dict[str(key)])
+        # check if the user has a default address
+        print("""user_addresses_dict["user_default_address"]: """, user_addresses_dict["user_default_address"])
+        if user_addresses_dict["user_default_address"] is not None: user_address_list.append(user_addresses_dict["user_default_address"])
+        for key in user_addresses_dict["user_addresses"].keys():
+            user_address_list.append(user_addresses_dict["user_addresses"][str(key)])
         self.object_list = user_address_list
         return user_address_list
     
@@ -294,6 +294,7 @@ class UserAddAddress(CreateView, BookstoreHome):
         return ["user_add_address.html",]
     
     def dispatch(self, request, *args, **kwargs):
+        
         url_if_exits = self.apply_language_country_system(request)
         if url_if_exits is not None:
             return redirect(url_if_exits)
@@ -328,7 +329,7 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
                 try:
                     self.update_address_when_request_post()
                     messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
-                except:
+                except Exception as e:
                     messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().full_name, "e":e})
                     
                 return redirect("Users:user-addresses", self.request.user.username)
@@ -361,39 +362,71 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
         address_obj.save()
         # get all user data from cache
         address_data_dict = cache.get(self.request.user.user_id)
-        # loop in all address to make any reset any previous default address
-        # this part should be optimized because it make the code performance low
-        for key in address_data_dict["user_addresses"].keys():
-            if key != str(address_obj.address_id):
-                address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
-                address_object.is_default = False
-                address_object.save()
-        # update the cache
-        address_data_dict["user_addresses"][f"{address_obj.address_id}"]["address_obj"]
+        # # loop in all address to make any reset any previous default address
+        # # this part should be optimized because it make the code performance low
+        # for key in address_data_dict["user_addresses"].keys():
+        #     if key != str(address_obj.address_id):
+        #         address_object = address_data_dict["user_addresses"][f"{key}"]["address_obj"]
+        #         address_object.is_default = False
+        #         address_object.save()
+        # # update the cache
+        # update the data base for the old default address
+        if address_data_dict["user_default_address"] is not None:
+            # update the old default address in db making the is_default_attr_false
+            obj = address_data_dict["user_default_address"]["address_obj"]
+            obj.is_default = False
+            obj.save()
+            try:
+                # remove the new default address form the addresses dict
+                address_data_dict["user_addresses"].pop(str(address_obj.address_id))
+            except:
+                pass
+            # also add the old address to the addresses dict in the cache
+            address_data_dict["user_addresses"][f"{obj.address_id}"] = ExtendedUser.make_all_relations_object_in_address_in_dict(obj)
+        else:
+            # put the new default address in the cache
+            address_data_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+            # delete the default address from not default addresses dict if exists
+            try:
+                address_data_dict["user_addresses"].pop(str(address_obj.address_id))
+            except:
+                pass
+        # update cache
         cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
     
     def get_template_names(self):
         return ["make_address_default.html",]
 
     def get_object(self):
-        address_obj = None
+        user_data = cache.get(self.request.user.user_id)
         # check if the address object exists in the cache or not
         # if not in the cache
-        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
-            # get the address data to update them in cache
-            address_data_dict = cache.get(self.request.user.user_id)
-            # search about the address using address_id form the self.kwargs
-            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
-            # update the address data dict 
-            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
-            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
-            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+        print("""cache.get(self.request.user.user_id): """, cache.get(self.request.user.user_id))
+        try:
+            # try to get the object from cache
+            # try to get if exists in user default address
+            if user_data["user_default_address"] is not None and str(user_data["user_default_address"]["address_obj"].address_id) == self.kwargs["address_id"]:
+                print("exists default in cache matches the wanted address")
+                return user_data["user_default_address"]["address_obj"]
+            # get from user addresses dict
+            else:
+                print("not exists default in cache")
+                return user_data["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
         # if in the cache
-        else:
-            # take the object form the cache
-            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
+        except:
+            print("get from db")
+            # search about the address using address_id form the self.kwargs
+            address_obj = UserAddress.objects.get(address_id=self.kwargs['address_id'])
+            # update the address data dict
+            # check if the address is default address
+            if address_obj.is_default:
+                user_data["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+            else:
+                user_data["user_addresses"][f"{address_obj.address_id}"]["address_obj"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
 
-        return address_obj
+            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
+            cache.set(f"{self.request.user.user_id}", user_data, timeout=None)
+            return address_obj
 
 class RemoveAddress(BookstoreHome, DeleteView):
     template_name = "remove_address.html"
@@ -452,24 +485,36 @@ class RemoveAddress(BookstoreHome, DeleteView):
         return ["remove_address.html",]
 
     def get_object(self):
-        address_obj = None
+        user_data = cache.get(self.request.user.user_id)
         # check if the address object exists in the cache or not
         # if not in the cache
-        if cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"] is None:
-            # get the address data to update them in cache
-            address_data_dict = cache.get(self.request.user.user_id)
-            # search about the address using address_id form the self.kwargs
-            address_obj = UserAddress.objects.get(username=self.kwargs['address_id'])
-            # update the address data dict 
-            address_data_dict["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"] = address_obj
-            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
-            cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
+        print("""cache.get(self.request.user.user_id): """, cache.get(self.request.user.user_id))
+        try:
+            # try to get the object from cache
+            # try to get if exists in user default address
+            if user_data["user_default_address"] is not None and str(user_data["user_default_address"]["address_obj"].address_id) == self.kwargs["address_id"]:
+                print("exists default in cache matches the wanted address")
+                return user_data["user_default_address"]["address_obj"]
+            # get from user addresses dict
+            else:
+                print("not exists default in cache")
+                return user_data["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
         # if in the cache
-        else:
-            # take the object form the cache
-            address_obj = cache.get(self.request.user.user_id)["user_addresses"][f"{self.kwargs['address_id']}"]["address_obj"]
+        except:
+            print("get from db")
+            # search about the address using address_id form the self.kwargs
+            address_obj = UserAddress.objects.get(address_id=self.kwargs['address_id'])
+            # update the address data dict
+            # check if the address is default address
+            if address_obj.is_default:
+                user_data["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+            else:
+                user_data["user_addresses"][f"{address_obj.address_id}"]["address_obj"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
 
-        return address_obj
+            # pass the result to the cache, so if the user request it agin, we will take it from the cache until the user is log out
+            cache.set(f"{self.request.user.user_id}", user_data, timeout=None)
+            return address_obj
+
     
 
 class UserSignup(FormView, BookstoreHome, SuccessMessageMixin):

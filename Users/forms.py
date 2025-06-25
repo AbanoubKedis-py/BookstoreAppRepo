@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.base_user import AbstractBaseUser
-from .models import UserAddress, ExtendedUser, create_user_data_dictionary_cache, get_user_addresses
+from .models import UserAddress, ExtendedUser, create_user_data_dictionary_cache
 from dal import autocomplete
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import get_user_model
@@ -210,7 +210,11 @@ class UserAuthenticationForm(AuthenticationForm):
             user_data_cache_dict["selected_country"] = get_user_db_object.user_country
             user_data_cache_dict["supported_languages_for_country"] = get_supported_languages_for_country(user_data_cache_dict["selected_country"])
             # get the user addresses list
-            user_data_cache_dict["user_addresses"] = get_user_addresses(user.user_id)
+            user_data_cache_dict["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(UserAddress, user.user_id)
+            default_address_obj = UserAddress.objects.select_related("user").filter(user__user_id=user.user_id, is_default=True).first()
+            if default_address_obj is not None:
+                user_data_cache_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(default_address_obj)
+            else: user_data_cache_dict["user_default_address"] = None
             user_data_cache_dict["selected_language"] = get_user_db_object.user_preferred_language
             cache.set(f"{user.user_id}", user_data_cache_dict, None)
             cache.set(f"{user.username}", user, timeout=None)
