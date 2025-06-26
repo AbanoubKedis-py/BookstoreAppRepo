@@ -13,6 +13,12 @@ def create_otp_with_interval(interval=1):
 
 # this function create a new otp and send it by email, form email verification only
 
+def get_object_or_none(object_id, class_obj):
+    try:
+        return class_obj.objects.get(pk=object_id)
+    except:
+        return None
+
 
 
 

@@ -16,10 +16,10 @@ from django.utils.html import format_html
 from django.utils.timezone import timedelta
 from BooksStoreProjectSetting.models import Country, Governorate, Cites, LastStavedJSON, SupportedLanguages
 from django.dispatch import receiver
-from django.db.models.signals import post_save, pre_delete
+from django.db.models.signals import post_save, pre_delete, pre_save
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
-from .utils import create_otp_with_interval
+from .utils import create_otp_with_interval, get_object_or_none
 # background tasks using celery beat
 from django_celery_beat.models import ClockedSchedule, PeriodicTask
 import json
@@ -336,8 +336,164 @@ class ExtendedUser(AbstractUser):
                      address_dict.update({f"{dict_key_form+field_name}": field_value})
         return address_dict
 
-            
+    @staticmethod
+    def change_default_address(new_address_obj, user_id):
+        """
+        This method will change the default address second to the following criteria:
+        1: will search for the old default address in the cache
+        2: If there is no old default address will put the new address one inside it
+        3: Remove the new default address from the none default address list
+        4: Put the new address to the address default part in the user data dic in cache
+        Note: This method will work on the data comes from the db
+        """
+        # Update the address wanted to be default
+        new_address_obj.is_default = True
+        # this is block the signal post save, to resolve the conflict if been called from inside the post save signal
+        post_save.disconnect(update_user_address_list_in_user_data_cache, sender=UserAddress)
+        new_address_obj.save()
+        post_save.connect(update_user_address_list_in_user_data_cache, sender=UserAddress)
+        # get all user data from cache
+        address_data_dict = cache.get(str(user_id))
+        if address_data_dict["user_default_address"] is not None:
+            # update the old default address in db making the is_default_attr_false
+            obj = address_data_dict["user_default_address"]["address_obj"]
+            obj.is_default = False
+            obj.save()
+            try:
+                # remove the new default address form the non default addresses dict if exists
+                address_data_dict["user_addresses"].pop(str(new_address_obj.address_id))
+            except:
+                pass
+            # add the new default address to the user_default_address
+            address_data_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(new_address_obj)
+            # also add the old address to the addresses dict in the cache
+            address_data_dict["user_addresses"][f"{obj.address_id}"] = ExtendedUser.make_all_relations_object_in_address_in_dict(obj)
+        else:
+            # put the new default address in the cache
+            address_data_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(new_address_obj)
+            # delete the default address from not default addresses dict if exists
+            try:
+                address_data_dict["user_addresses"].pop(str(new_address_obj.address_id))
+            except:
+                pass
+        # update cache
+        cache.delete(str(user_id))
+        cache.set(str(user_id), address_data_dict, timeout=None)
+    
+    @staticmethod
+    def get_address_from_cache_or_db(user_id=None, address_id=None, class_obj=None):
+        """
+        This method will return the object id second to the following criteria:
+        1° Search for the object in the cache
+            In this operation will search in the user default address or user non default address dict
+        2° Search for the object in the DB
+        Note:
+        if you want to search for the object directly in db make the user_id none
+        otherwise but values a the both
+        """
+        # Check if the the class_obj and (user_id or address_id) parameters are not none
+        if class_obj is not None and (user_id is not None or address_id is not None):
+            # check if there is an obligation to search for the object in db
+            if user_id is None and address_id is not None:
+                # If the object dose not exits in db return none
+                return get_object_or_none(address_id, class_obj)
+            #  check if the user_id and address_id parameters are not empty
+            elif user_id and address_id is not None:
+                # search in the cache
+                user_data = cache.get(str(user_id))
+                # search in the user_addresses dict first
+                try:
+                    return user_data["user_addresses"][str(address_id)]["address_obj"]
+                # search in the user_default_address
+                except:
+                    user_default_address = user_data["user_default_address"]
+                    if user_default_address is not None and user_data["user_default_address"]["address_obj"].address_id == address_id:
+                        return user_data["user_default_address"]["address_obj"]
+                    # search in the db
+                    else:
+                        return get_object_or_none(address_id, class_obj)
+        else:
+            return None
+
+    @staticmethod
+    def add_new_address_to_user_data_cache(address_obj, user_id):
+        """
+        This method is used to add a new address obj to a specific user second to the following criteria:
+        1. check if the the address is default
+        2. add the address to the users_addresses 
+        """
+        if address_obj.is_default:
+            ExtendedUser.change_default_address(address_obj, user_id)
+        else:
+            user_data = cache.get(str(user_id))
+            user_data["user_addresses"][str(address_obj.address_id)] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+        cache.delete(str(user_id))
+        cache.set(str(user_id), user_data, None)
+
+    @staticmethod    
+    def update_address_in_cache(address_obj, user_id):
+        """
+        This method will update the address data in cache second to the following criteria:
+        1: check if that address is default put updated to be not default 
+        2: update the address data in the user addresses non default list
+        """
+        # get user data dict from cache
+        user_data = cache.get(str(user_id))
+        # check if there is a default address saved in cache
+        if user_data["user_default_address"] is not None:
+            # check if the address updated exists was default but changed to be not
+            if user_data["user_default_address"]["address_obj"].address_id == address_obj.address_id and not address_obj.is_default:
+                # but null
+                user_data["user_default_address"] = None
+                # add that address to the non default user addresses dict
+                ExtendedUser.add_new_address_to_user_data_cache(address_obj, user_id)
+            # check if the updated address is changed to be default
+            elif user_data["user_default_address"]["address_obj"].address_id != address_obj.address_id and address_obj.is_default:
+                # change the default address
+                ExtendedUser.change_default_address(address_obj, user_id)
+                return True
+            # the address is default and still
+            elif user_data["user_default_address"]["address_obj"].address_id == address_obj.address_id and address_obj.is_default:
+                user_data["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+            # address not default and not exists in the 
+            else:
+                user_data["user_addresses"][str(address_obj.address_id)] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+                
+        # there was no default address save in the cache
+        else:
+            # add the updated default address to the default address data that was empty
+            if address_obj.is_default:
+                user_data["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+            # add it normally to the non default address dict
+            else:
+                user_data["user_addresses"][str(address_obj.address_id)] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+        # update the cache
+        cache.delete(str(user_id))
+        cache.set(str(user_id), user_data, None)
+
+    @staticmethod
+    def delete_address_in_cache(address_obj, user_id):
+        """
+        This method delete the address_obj from the cache second to the following criteria:
+        1: check if the address is default
+        2: delete the object from the cache
+        """
+        # get the user data dict
+        user_data  = cache.get(str(user_id))
+        # check if the address is default
+        if address_obj.is_default:
+            print("*deleted default address*")
+            user_data["user_default_address"] = None
+        else:
+            print("*deleted not default address*")
+            user_data["user_addresses"].pop(str(address_obj.address_id))
         
+        # update the cache
+        cache.delete(str(user_id))
+        cache.set(str(user_id), user_data, None)
+
+
+
 
 
         
@@ -379,6 +535,10 @@ class UserAddress(models.Model):
         
     def __str__(self):
         return f"{self.user.username}| {self.full_name}, {self.street_name}, {self.governorate}, {self.country}"
+    
+    # give the option to stop the dispatch signals
+    def save(self, dispatch_signal=True, **kwargs):
+        self.save_base(raw=not dispatch_signal, **kwargs)
     
 
     
@@ -443,6 +603,9 @@ def update_num_of_addresses_on_create_new_address_for_user(sender, instance, **k
     if kwargs.get("created"):
         get_recent_number_of_addressed += 1
         ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
+        # add the new address obj to cache
+        ExtendedUser.add_new_address_to_user_data_cache(instance, instance.user.user_id)
+
         del get_recent_number_of_addressed
 
 @receiver(post_save, sender=UserAddress)      
@@ -450,14 +613,9 @@ def update_user_address_list_in_user_data_cache(sender, instance, **kwargs):
     """
     In this db signal the user list addresses inside the user data cache dict will be update on create and updated
     """
-    # ge the user id from foreign key "user"
-    user_id = instance.user.user_id
-    # get the user data dict from the cache
-    get_user_data_cache = cache.get(user_id)
-    # update the user addresses list in the user data dict
-    get_user_data_cache["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(UserAddress, user_id)
-    # update the cache
-    cache.set(f"{user_id}", get_user_data_cache, None)
+    # update the user addresses list in the user data dict in cache
+    ExtendedUser.update_address_in_cache(instance, instance.user.user_id)
+
         
         
 # Create otp and send it by email when a new user is created
@@ -512,17 +670,20 @@ def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
     
 @receiver(pre_delete, sender=UserAddress)
 def store_all_user_address_when_user_delete(sender, instance, **kwargs):
-    if UserDeletedData.objects.filter(user_id = instance.user.user_id).exists():
-        get_exists_delete_user_address = UserDeletedData.objects.get(user_id = instance.user.user_id).user_deleted_addresses
-        get_exists_delete_user_address[f"{instance.user.user_id}"].append(
+    user_id = instance.user.user_id
+    if UserDeletedData.objects.filter(user_id = user_id).exists():
+        get_exists_delete_user_address = UserDeletedData.objects.get(user_id = user_id).user_deleted_addresses
+        get_exists_delete_user_address[f"{user_id}"].append(
             get_model_instance_as_dict(instance))
-        UserDeletedData.objects.filter(user_id = instance.user.user_id).update(user_deleted_addresses = get_exists_delete_user_address)
+        UserDeletedData.objects.filter(user_id = user_id).update(user_deleted_addresses = get_exists_delete_user_address)
     else:
         # Store all address data as JSON on the record when user deleted
-        user_deleted_addresses = {str(instance.user.user_id): [
+        user_deleted_addresses = {str(user_id): [
             get_model_instance_as_dict(instance)]}
-        UserDeletedData.objects.create(user_deleted_addresses=user_deleted_addresses, user_id=instance.user.user_id)
+        UserDeletedData.objects.create(user_deleted_addresses=user_deleted_addresses, user_id=user_id)
         del user_deleted_addresses
+    # update the cache by removing the object
+    ExtendedUser.delete_address_in_cache(instance, user_id)
         
         
 # update the cache when user is updated
