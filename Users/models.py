@@ -434,7 +434,7 @@ class ExtendedUser(AbstractUser):
     def update_address_in_cache(address_obj, user_id):
         """
         This method will update the address data in cache second to the following criteria:
-        1: check if that address is default put updated to be not default 
+        1: check if that address is default but updated to be not default 
         2: update the address data in the user addresses non default list
         """
         # get user data dict from cache
