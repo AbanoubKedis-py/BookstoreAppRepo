@@ -23,12 +23,17 @@ from django.conf.urls.i18n import i18n_patterns
 from django.utils.translation import gettext_lazy as _
 from django.views.static import serve
 
+# Imports from the BooksStoreProjectSetting
+# Admin Area fro addresses
+from BooksStoreProjectSetting.admin import bookstore_project_setting_addresses_admin_area
+
 urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n"), name="set_language"),
 ]
 
 urlpatterns +=  i18n_patterns(
     path("admin/", admin.site.urls, name="admin"),
+    path("admin-addresses/", bookstore_project_setting_addresses_admin_area.urls, name="admin_addresses"),
     path("", include("BookstoreApp.urls")),
     path("payments/", include("Payments.urls")),
     path("users/", include("Users.urls")),

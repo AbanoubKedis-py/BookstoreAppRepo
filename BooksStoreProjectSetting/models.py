@@ -1,9 +1,10 @@
 import re, subprocess
 from iso639 import Lang
+from django.forms.models import model_to_dict
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.cache import cache
-from django.core.validators import FileExtensionValidator
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 from django.db.models import QuerySet
 import uuid
 from django.dispatch import receiver
@@ -19,6 +20,8 @@ from django.utils.html import format_html
 from .language_json_method import create_get_update_delete_language_from_json_file
 # from django.utils.translation import templatize
 from django.conf import settings
+from .middleware import get_current_user
+
 
 def upload_website_image_to(instance, filename):
     
@@ -34,10 +37,48 @@ def validate_image_extensions(value) :
 
 # Create your models here.
 
+# This type of models can be used to add to any db model the repeated fields
+class ExtraFieldsForRecordCRUD(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"), help_text=_("The date and time when this record was created"))
+    updated_at = models.DateTimeField(null=True, blank=True, verbose_name=_("Updated at"), help_text=_("The date and time when this record was last updated"))
+    updated_map = models.JSONField(default=dict, verbose_name=_("Updated fields"), help_text=_("A map of the fields that were updated"))
+    deleted_at = models.DateTimeField(null=True, blank=True, verbose_name=_("Deleted at"), help_text=_("The date and time when this record was deleted"))
+    
+    class Meta:
+        abstract = True
+
 class CountryManager(models.Manager):
     def upload_flag_image_to(self, instance, filename):
         return f"""bookstore_project_setting_media/images/country_flags/{instance.country_name}-{filename}"""
 
+class AdminAreaType(models.Model):
+    #aat = admin_area_type
+    aat_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
+    aat_name = models.CharField(max_length=128, blank=False, null=False, verbose_name=_("Admin Area Type Name"), help_text=_("Enter the admin area type name"))
+    aat_description = models.TextField(blank=True, null=True, verbose_name=_("Admin Area Type Description"), help_text=_("Enter the admin area type description"))
+    aat_level = models.PositiveIntegerField(blank=False, null=False, verbose_name=_("Admin Area Type Level"), help_text=_("Enter the admin area type level"), validators=[MaxValueValidator(4), MinValueValidator(1)])
+    i18n = TranslationField(fields=["aat_name", "aat_description"], blank=False, null=False)
+    
+    def translated_name(self):
+        try:
+            return self.i18n[f"aat_name_{get_language()}"]
+        except:
+            return self.aat_name
+        
+    def translated_description(self):
+        try:
+            return self.i18n[f"aat_description_{get_language()}"]
+        except:
+            return self.aat_name
+        
+    def __str__(self):
+        try:
+            return self.i18n[f"aat_name_{get_language()}"]
+        except:
+            return self.aat_name
+        
+    
+    
 
 class Country(models.Model):
     
@@ -82,7 +123,15 @@ class Country(models.Model):
         
         super(Country, self).save(*args, **kwargs)
         
-        
+# class AdminArea(ExtraFieldsForRecordCRUD, models.Model):
+#     ADMIN_AREA_TYPES = (
+#         ("city", _("City")),
+#         ("district", _("District")),
+#         ("region", _("Region")),
+#         ("country", _("Country")),
+#     )
+#     admin_area_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
+          
         
 class SupportedLanguages(models.Model):
     language_code = models.SlugField(primary_key=True ,max_length=100, editable=False) # this is the primary key for this table, which is the name  of the language, but slug (hallo world->slug-> hallo-world)
@@ -551,6 +600,9 @@ def update_cache_on_update_or_add_website_images(sender, instance, **kwargs):
     if get_images_to_update is not None:
         get_images_to_update[instance.wsi_image_name] = instance
         cache.set(f"{instance.wpn.wpn_name}_img", get_images_to_update, timeout=None)
+        
+
+                
         
 
         

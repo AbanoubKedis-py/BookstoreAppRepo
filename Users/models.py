@@ -550,7 +550,75 @@ class UserAddress(models.Model):
     #     ExtendedUser.objects.filter(self.user.)
     #     super(UserAddress, self).save(*args, **kwargs)
     
-        
+class Address(models.Model):
+    """
+    CREATE TABLE addresses (
+    id BIGSERIAL PRIMARY KEY,
+
+    -- Who / what is this address for
+    recipient_name VARCHAR(255),                  -- Person or business name
+    organization   VARCHAR(255),                  -- Optional company/org name
+
+    -- Core address lines
+    address_line1  VARCHAR(255) NOT NULL,          -- Street number + name, PO Box, etc.
+    address_line2  VARCHAR(255),                   -- Apartment, suite, floor
+    address_line3  VARCHAR(255),                   -- Extra line (common in some countries)
+
+    -- Locality & region
+    locality       VARCHAR(255) NOT NULL,          -- City, town, district
+    sub_locality    VARCHAR(255),                   -- Neighborhood, ward, sub-city
+    admin_area     VARCHAR(255),                   -- State, province, prefecture, region
+    sub_admin_area VARCHAR(255),                   -- County, municipality, etc.
+
+    -- Postal & sorting info
+    postal_code    VARCHAR(50),                    -- Zip/postal code
+    sorting_code   VARCHAR(50),                    -- For certain countries (e.g., Ireland)
+
+    -- Country
+    country_code   CHAR(2) NOT NULL,                -- ISO 3166-1 alpha-2 (e.g., 'US', 'JP')
+
+    -- Coordinates (optional)
+    latitude       DECIMAL(9,6),
+    longitude      DECIMAL(9,6),
+
+    -- Meta
+    full_address   TEXT,                           -- Original address as entered by user
+    address_format_version SMALLINT DEFAULT 1,     -- For formatting rules changes
+    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+    """
+    address_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
+    recipient_name = models.CharField(max_length=255, verbose_name=_("Recipient name"), help_text=_("Enter the recipient name"), blank=False, null=False)
+    organization = models.CharField(max_length=255, verbose_name=_("Organization"), help_text=_("""
+                                                                                                Enter the organization name
+                                                                                                It's optional
+                                                                                                """), blank=True, null=True)
+    address_line1 = models.CharField(max_length=255, verbose_name=_("Address line 1"), help_text=_("Enter the first line of the address"), blank=False, null=False)
+    address_line2 = models.CharField(max_length=255, verbose_name=_("Address line 2"), help_text=_("""
+                                                                                                   Enter the second line of the address
+                                                                                                   It's optional
+                                                                                                   """), blank=True, null=True)
+    address_line3 = models.CharField(max_length=255, verbose_name=_("Address line 3"), help_text=_("""
+                                                                                                   Enter the third line of the address
+                                                                                                   It's optional
+                                                                                                   """), blank=True, null=True)
+    locality = models.CharField(max_length=255, verbose_name=_("Locality"), help_text=_("Enter the locality (city, town, etc.)"), blank=False, null=False)
+    sub_locality = models.CharField(max_length=255, verbose_name=_("Sub-locality"), help_text=_("Enter the sub-locality (neighborhood, ward, etc.)"), blank=True, null=True)
+    admin_area = models.CharField(max_length=255, verbose_name=_("Administrative area"), help_text=_("Enter the administrative area (state, province, etc.)"), blank=False, null=False)
+    sub_admin_area = models.CharField(max_length=255, verbose_name=_("Sub-administrative area"), help_text=_("Enter the sub-administrative area (county, municipality, etc.)"), blank=True, null=True)
+    postal_code = models.CharField(max_length=50, verbose_name=_("Postal code"), help_text=_("Enter the postal code"), blank=False, null=False)
+    sorting_code = models.CharField(max_length=50, verbose_name=_("Sorting code"), help_text=_("Enter the sorting code"), blank=True, null=True)
+    country_code = models.CharField(max_length=2, verbose_name=_("Country code"), help_text=_("Enter the country code (ISO 3166-1 alpha-2)"), blank=False, null=False)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, verbose_name=_("Latitude"), help_text=_("Enter the latitude"), blank=True, null=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, verbose_name=_("Longitude"), help_text=_("Enter the longitude"), blank=True, null=True)
+    full_address = models.TextField(verbose_name=_("Full address"), help_text=_("Enter the full address"), blank=False, null=False)
+    address_format_version = models.SmallIntegerField(default=1, verbose_name=_("Address format version"), help_text=_("Enter the address format version"), blank=False, null=False)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"), help_text=_("Enter the creation date"), blank=False, null=False)
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_("Updated at"), help_text=_("Enter the last update date"), blank=False, null=False)
+
+
 class OTPVerifications(models.Model):
     # the otp secret key will be the primary key of this table as it's unique
      otp_secret_key_id = models.CharField(max_length=64, null=False, editable=False, primary_key=True)
