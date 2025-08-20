@@ -13,6 +13,14 @@ from import_export.admin import ImportExportModelAdmin, ExportActionMixin, Expor
 
 # Register your models here.
 
+# main Admin site
+class AppAdminSite(admin.AdminSite):
+    site_header = _("Bookstore Admin")
+    site_title = _("Bookstore Admin Portal")
+    index_title = _("Welcome to the Bookstore Admin Portal")
+    
+    
+
 class BookImagesInline(admin.StackedInline):
     model = BookImages
     extra = 1

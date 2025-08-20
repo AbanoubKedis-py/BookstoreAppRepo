@@ -90,6 +90,9 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "django_celery_results",
     # "background_task", # you should change it to celery beat that use raddis in deployment
+    
+    # that help to log all the changes that the user made on the system and a tons of useful information
+    "easyaudit",
 
     # To add additional ui front end styles
     # # to reload the web page for any modification in develop mode
@@ -129,6 +132,12 @@ MIDDLEWARE = [
     
     # for tailwind reload that reload the page to display any modification on the page, in the developer mode
     "django_browser_reload.middleware.BrowserReloadMiddleware",
+    
+    # middleware to get the current user inside the django signals
+    'BooksStoreProjectSetting.middleware.CurrentUserMiddleware',
+    
+    # The middleware of the app that help to log all the changes that the user made on the system and a tons of useful information
+    'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
 ]
 
 ROOT_URLCONF = "Bookstore.urls"
@@ -349,7 +358,8 @@ JAZZMIN_SETTINGS = {
 
     # Title on the brand (19 chars max) (defaults to current_admin_site.site_header if absent or None)
     "site_brand": "Bookstore",
-
+    
+    
     # Logo to use for your site, must be present in static files, used for brand on top left
     "site_logo": None,
 
@@ -366,7 +376,7 @@ JAZZMIN_SETTINGS = {
     "site_icon": None,
 
     # Welcome text on the login screen
-    "welcome_sign": "Welcome to the library",
+    "welcome_sign": _("Welcome to the Bookstore admin panel"),
 
     # Copyright on the footer
     "copyright": "Bookstore",
@@ -377,6 +387,8 @@ JAZZMIN_SETTINGS = {
 
     # Field name on user model that contains avatar ImageField/URLField/Charfield or a callable that receives the user
     "user_avatar": "profile_img",
+    
+    
 
     ############
     # Top Menu #
@@ -398,7 +410,8 @@ JAZZMIN_SETTINGS = {
         {"name": _("View Site"), "url": "/"},
 
         # App with dropdown menu to all its models pages (Permissions checked against models)
-        {"app": "books"},
+        {"app": "BookstoreApp"},
+        {"app": "BooksStoreProjectSetting"},
     ],
 
     #############
@@ -428,16 +441,32 @@ JAZZMIN_SETTINGS = {
     "hide_models": [],
 
     # List of apps (and/or models) to base side menu ordering off of (does not need to contain all apps/models)
-    "order_with_respect_to": ["auth", "books", "books.author", "books.book"],
+    "order_with_respect_to": ["auth", "BooksStoreProjectSetting","BooksStoreProjectSetting.Country", "BooksStoreProjectSetting.Governorate", "BooksStoreProjectSetting.Cites", "BookstoreApp", "Payments", "Users"],
+    
+    # "apps_labels": {
+    #     "BooksStoreProjectSetting": "Books Store Project Settings",
+    #     "auth": "Authentications",
+    # },
+
 
     # Custom links to append to app groups, keyed on app name
     "custom_links": {
-        "books": [{
-            "name": "Make Messages", 
-            "url": "make_messages", 
-            "icon": "fas fa-comments",
-            "permissions": ["books.view_book"]
-        }]
+        # "books": [{
+        #     "name": "Make Messages", 
+        #     "url": "make_messages", 
+        #     "icon": "fas fa-comments",
+        #     "permissions": ["books.view_book"]
+        # }],
+        "Users":[
+            {
+                "name": "User Management",
+                "url": "admin:auth_user_changelist",
+                "icon": "fas fa-users",
+                "permissions": ["auth.view_user"]
+            }
+        ],
+        
+        
     },
 
     # Custom icons for side menu apps/models See https://fontawesome.com/icons?d=gallery&m=free&v=5.0.0,5.0.1,5.0.10,5.0.11,5.0.12,5.0.13,5.0.2,5.0.3,5.0.4,5.0.5,5.0.6,5.0.7,5.0.8,5.0.9,5.1.0,5.1.1,5.2.0,5.3.0,5.3.1,5.4.0,5.4.1,5.4.2,5.13.0,5.12.0,5.11.2,5.11.1,5.10.0,5.9.0,5.8.2,5.8.1,5.7.2,5.7.1,5.7.0,5.6.3,5.5.0,5.4.2
@@ -533,4 +562,20 @@ CELERY_RESULT_BACKEND = 'django-db'
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.scheduler:DatabaseScheduler'
 
 
+# django-easy-audit config
+# DJANGO_EASY_AUDIT_USER_DB_CONSTRAINT = False
+# EASY_AUDIT_UNIX_FIELD = 'user_id'
+# EASY_AUDIT_USER_FIELD = 'user_id'
+# EASY_AUDIT_IP_FIELD = 'ip_address'
+# EASY_AUDIT_AGENT_FIELD = 'user_agent'
+# EASY_AUDIT_TIMESTAMP_FIELD = 'timestamp'
+# EASY_AUDIT_LOGGER_NAME = 'django-easy-audit'
+# EASY_AUDIT_LOG_LEVEL = 'INFO'
+# EASY_AUDIT_USE_CELERY = True
+# EASY_AUDIT_CELERY_QUEUE = 'easy-audit'
+# EASY_AUDIT_CELERY_TASK = 'easy_audit.tasks.log_change'
+# EASY_AUDIT_CELERY_RETRY_DELAY = 5
+# EASY_AUDIT_CELERY_MAX_RETRIES = 3
+# EASY_AUDIT_CELERY_BACKEND = 'django-db'
+# EASY_AUDIT_CELERY_RESULT_BACKEND = 'django-db'
 
