@@ -16,10 +16,13 @@ from django.http import HttpResponseRedirect
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import get_language
-from .models import Country,Governorate,Cites, Policy, DefaultTextInWebpage, LastStavedJSON, WebSiteImages, WebsitePagesName, SupportedLanguages, AdminAreaType
+from .models import Country,Governorate,Cites, Policy, DefaultTextInWebpage, LastStavedJSON, WebSiteImages, WebsitePagesName, SupportedLanguages, AdminAreaType, AdminArea
 from .language_json_method import create_get_update_delete_language_from_json_file
 from .admin_supplement import return_translations_fields_to_fieldsets
-from .forms import DefaultTextInWebpageForm, WebSiteImagesFrom
+from .forms import DefaultTextInWebpageForm, WebSiteImagesFrom, AdminAreaTypeForm, AdminAreaForm
+from .admin_filters import AdminAreaTypeCustomFilter
+from import_export.admin import ImportExportModelAdmin, ExportActionMixin, ExportActionModelAdmin
+from .import_export_resources import AdminAreaResource
 
 
 
@@ -101,7 +104,7 @@ class BooksStoreProjectSettingAddressesAdminArea(AdminSite):
 
 class AdminAreaTypeModelAdmin(ModelAdmin):
     class Media:
-        js = ("js/admin_area_type_model.js",)
+        js = ("js/utils/copy_input_text_value_to.js", "js/utils/input_number_range_not_exceed.js")
         
     fieldsets = (
         (_("Main fields"),
@@ -112,17 +115,18 @@ class AdminAreaTypeModelAdmin(ModelAdmin):
             } ,
         ),
     )
+    list_display = ["__str__", "aat_level"]
+    form = AdminAreaTypeForm
     
     def get_queryset(self, request):
         qs = super().get_queryset(request)
+        print("qs: ",qs)
         return qs
     
     
     def add_view(self, request, form_url="", extra_context = None):
         try:
             self.fieldsets = return_translations_fields_to_fieldsets(True, self.fieldsets, ["aat_name","aat_description"],_("Those are the main fields for this database table"), ["wide",])
-            
-            print("return translations", return_translations_fields_to_fieldsets(True, self.fieldsets, ["aat_name","aat_description"],_("Those are the main fields for this database table"), ["wide",]))
             return super().add_view(request, form_url, extra_context)
         except:
             return super().add_view(request, form_url, extra_context)
@@ -137,6 +141,52 @@ class AdminAreaTypeModelAdmin(ModelAdmin):
     
     def has_delete_permission(self, request, obj=None):
         return True
+    
+    
+class AdminAreaModelAdmin(ImportExportModelAdmin, ExportActionModelAdmin):
+    class Media:
+        js = ("js/utils/copy_input_text_value_to.js",) 
+    fieldsets = (
+        (_("Main fields"),
+            {
+                "fields": ["country", "aa_type","aa_code", "aa_name", "aa_local_name", "aa_description"],
+                "description": _("Those are the main fields for this database table"),
+                "classes": ["wide"],
+            } ,
+        ),
+    )
+    list_filter = ["aa_code", AdminAreaTypeCustomFilter]
+    list_display = ["aa_code","__str__", "aa_type",]
+    form = AdminAreaForm
+    resource_classes = [AdminAreaResource,]
+    
+    
+    
+    def add_view(self, request, form_url="", extra_context = None):
+        try:
+            self.fieldsets = return_translations_fields_to_fieldsets(True, self.fieldsets, ["aa_name", "aa_local_name", "aa_description"],_("Those are the main fields for this database table"), ["wide",])
+            return super().add_view(request, form_url, extra_context)
+        except:
+            return super().add_view(request, form_url, extra_context)
+        
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        try:
+            self.fieldsets = return_translations_fields_to_fieldsets(True, self.fieldsets,["aa_name", "aa_local_name", "aa_description"],_("Those are the main fields for this database table"), ["wide",])
+            return super().change_view(request, object_id, form_url="", extra_context=None)
+        except:
+            return super().change_view(request, object_id, form_url="", extra_context=None)
+        
+    
+    def has_delete_permission(self, request, obj=None):
+        return True
+    
+    
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        # This function is used with the foreignkey fields
+        # i used it to filter the admin area type (aat) db objs by the aat_level to give me only the objects that has the level 1
+        if db_field.name == "aa_type":
+            kwargs["queryset"] = AdminAreaType.objects.filter(aat_level=1)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
     
     
     
@@ -404,7 +454,9 @@ class SupportedLanguageAdmin(ModelAdmin):
 
 admin.site.register([Governorate, Cites], ModelAdminDeletePermissionNo)
 admin.site.register(AdminAreaType, AdminAreaTypeModelAdmin)
+admin.site.register(AdminArea, AdminAreaModelAdmin)
 bookstore_project_setting_addresses_admin_area.register(AdminAreaType, AdminAreaTypeModelAdmin)
+bookstore_project_setting_addresses_admin_area.register(AdminArea, AdminAreaModelAdmin)
 bookstore_project_setting_addresses_admin_area.register([Governorate, Cites], ModelAdminDeletePermissionNo)
 admin.site.register(Policy)
 admin.site.register(LastStavedJSON)
