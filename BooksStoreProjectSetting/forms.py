@@ -1,7 +1,7 @@
 from typing import Any
 from django import forms
 from dal import autocomplete
-from .models import DefaultTextInWebpage, WebSiteImages
+from .models import DefaultTextInWebpage, WebSiteImages, AdminAreaType, AdminArea
 
 
 class DefaultTextInWebpageForm(forms.ModelForm):
@@ -21,6 +21,26 @@ class WebSiteImagesFrom(forms.ModelForm):
         fields = ('__all__')
         widgets = {
             'wpn': autocomplete.ModelSelect2(url="BSPS:wpn-autocomplete-dtw"),
+        }
+        
+class AdminAreaTypeForm(forms.ModelForm):
+    class Meta:
+        model = AdminAreaType
+        fields = ('__all__')
+        widgets = {
+            "aat_level": forms.NumberInput(attrs={'min': '1', 'max':4, 'step': 1, "onInput": "inputNumberRangeNotExceed('id_aat_level', 1, 4)"}),
+            "aat_name": forms.TextInput(attrs={"onInput": "copyInputTextValueTo('id_aat_name','id_aat_name_en')"}),
+            "aat_description": forms.Textarea(attrs={"class":"vLargeTextField","onInput": "copyInputTextValueTo('id_aat_description','id_aat_description_en')"}),
+        }
+        
+class AdminAreaForm(forms.ModelForm):
+    class Meta:
+        model = AdminArea
+        fields = ('__all__')
+        widgets = {
+            "aa_name": forms.TextInput(attrs={"onInput": "copyInputTextValueTo('id_aa_name','id_aa_name_en')"}),
+            "aa_local_name": forms.TextInput(attrs={"onInput": "copyInputTextValueTo('id_aa_local_name','id_aa_local_name_en')"}),
+            "aa_description": forms.Textarea(attrs={"class":"vLargeTextField","onInput": "copyInputTextValueTo('id_aa_description','id_aa_description_en')"}),
         }
     
 

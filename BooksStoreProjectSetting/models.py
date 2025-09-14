@@ -12,6 +12,7 @@ from django.template.defaultfilters import slugify
 from django.db.models.signals import post_save, pre_save, pre_delete
 import os
 from django.core.exceptions import ValidationError
+from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import activate, get_language
 from modeltrans.fields import TranslationField 
@@ -34,6 +35,13 @@ def validate_image_extensions(value) :
     valid_extensions = ['.jpg', '.png', '.jpeg']
     if not ext.lower() in valid_extensions :
         raise ValidationError('Unsupported file extension.')
+    
+def validate_aa_level_must_be_1(value):
+    # aa = admin area
+    # aat = admin area type
+    aat = AdminAreaType.objects.get(pk=value)
+    if aat.aat_level != 1:
+        raise ValidationError(_("Value (%(value)d) is not valid. The admin area type level must be 1.") % {"value": aat.aat_level})
 
 # Create your models here.
 
@@ -49,35 +57,7 @@ class ExtraFieldsForRecordCRUD(models.Model):
 
 class CountryManager(models.Manager):
     def upload_flag_image_to(self, instance, filename):
-        return f"""bookstore_project_setting_media/images/country_flags/{instance.country_name}-{filename}"""
-
-class AdminAreaType(models.Model):
-    #aat = admin_area_type
-    aat_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
-    aat_name = models.CharField(max_length=128, blank=False, null=False, verbose_name=_("Admin Area Type Name"), help_text=_("Enter the admin area type name"))
-    aat_description = models.TextField(blank=True, null=True, verbose_name=_("Admin Area Type Description"), help_text=_("Enter the admin area type description"))
-    aat_level = models.PositiveIntegerField(blank=False, null=False, verbose_name=_("Admin Area Type Level"), help_text=_("Enter the admin area type level"), validators=[MaxValueValidator(4), MinValueValidator(1)])
-    i18n = TranslationField(fields=["aat_name", "aat_description"], blank=False, null=False)
-    
-    def translated_name(self):
-        try:
-            return self.i18n[f"aat_name_{get_language()}"]
-        except:
-            return self.aat_name
-        
-    def translated_description(self):
-        try:
-            return self.i18n[f"aat_description_{get_language()}"]
-        except:
-            return self.aat_name
-        
-    def __str__(self):
-        try:
-            return self.i18n[f"aat_name_{get_language()}"]
-        except:
-            return self.aat_name
-        
-    
+        return f"""bookstore_project_setting_media/images/country_flags/{instance.country_name}-{filename}""" 
     
 
 class Country(models.Model):
@@ -122,17 +102,111 @@ class Country(models.Model):
         self.country_name = self.country_name.capitalize()
         
         super(Country, self).save(*args, **kwargs)
+
+class AdminAreaType(models.Model):
+    #aat = admin_area_type
+    aat_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
+    aat_name = models.CharField(max_length=128, blank=False, null=False, verbose_name=_("Admin Area Type Name"), help_text=_("Enter the admin area type name"))
+    # aat_code = models.CharField(max_length=8, blank=False, null=False, verbose_name=_("Admin Area Type Code"), help_text=_("Enter the admin area type code"))
+    aat_description = models.TextField(blank=True, null=True, verbose_name=_("Admin Area Type Description"), help_text=_("Enter the admin area type description"))
+    aat_level = models.PositiveIntegerField(blank=False, null=False, verbose_name=_("Admin Area Type Level"), help_text=_("Enter the admin area type level"), validators=[MaxValueValidator(4), MinValueValidator(1)])
+    i18n = TranslationField(fields=["aat_name", "aat_description"], blank=False, null=False)
+    
+    def translated_name(self):
+        try:
+            return self.i18n[f"aat_name_{get_language()}"]
+        except:
+            return self.aat_name
         
-# class AdminArea(ExtraFieldsForRecordCRUD, models.Model):
-#     ADMIN_AREA_TYPES = (
-#         ("city", _("City")),
-#         ("district", _("District")),
-#         ("region", _("Region")),
-#         ("country", _("Country")),
-#     )
-#     admin_area_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
-          
+    def translated_description(self):
+        try:
+            return self.i18n[f"aat_description_{get_language()}"]
+        except:
+            return self.aat_description
         
+    def __str__(self):
+        try:
+            return  self.i18n[f"aat_name_{get_language()}"]
+        except:
+            return  self.aat_name
+        
+   
+        
+class AdminArea(ExtraFieldsForRecordCRUD, models.Model):
+    """
+    CREATE TABLE admin_areas (
+    id SERIAL PRIMARY KEY,
+    country_id INT NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
+    code VARCHAR(50),                     -- ISO 3166-2 code if available
+    name VARCHAR(255) NOT NULL,
+    local_name VARCHAR(255)
+    );
+    """
+    # aa --> admin_area
+    aa_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
+    country = models.ForeignKey(Country,  null=False, blank=False, verbose_name=_("Country"), help_text= _("Select country for that admin area"), on_delete=models.CASCADE, related_name="country_admin_area")
+    aa_type = models.ForeignKey(AdminAreaType, null=True, blank=False, verbose_name=_("Admin area type"), help_text=_("Select a type for that admin area"), on_delete=models.SET_NULL, validators=[validate_aa_level_must_be_1])
+    aa_code = models.CharField(max_length=50, verbose_name=_("ISO code"), help_text=_("Enter the ISO code for that admin area"), blank=False, null=False, unique=True)
+    aa_name = models.CharField(max_length=255, verbose_name=_("Name"), help_text=_("Enter the admin area name"), blank=False, null=False)
+    aa_local_name = models.CharField(max_length=255, verbose_name=_("Local name"), help_text=_("Enter the admin area local name if exists"), blank=True, null=True)
+    aa_description = models.TextField(max_length=10000, verbose_name=_("Description"), help_text=_("Write a description for that admin area if necessary"), blank=True, null=True)
+
+    i18n = TranslationField(fields=["aa_name", "aa_local_name", "aa_description"], blank=True, null=True)
+    
+    
+    def __str__(self):
+        try:
+            return self.i18n[f"aa_name_{get_language()}"]
+        except:
+            return self.aa_name
+        
+    def translated_name(self):
+        try:
+            return self.i18n[f"aa_name_{get_language()}"]
+        except:
+            return self.aat_name
+        
+    def translated_description(self):
+        try:
+            return self.i18n[f"aa_description_{get_language()}"]
+        except:
+            return self.aa_description
+        
+    def translated_local_name(self):
+        try:
+            return self.i18n[f"aa_local_name{get_language()}"]
+        except:
+            return self.aa_local_name
+        
+    def get_translate_fields(self):
+        return self.i18n.get_translated_fields()
+
+    # def save(self, *args, **kwargs):
+    #     # save a copy to the cache
+    #     # first check if the instance exists in cache
+    #     # aa = admin_area
+    #     cache_key = AdminArea.return_model_cache_key()
+    #     aa_dict = cache.get(cache_key)
+    #     # check if there is not aa objects saved in cache (cache empty)
+    #     if aa_dict is None:
+    #         aa_dict = {self.aa_id: self}
+    #     # cache not empty
+    #     else:
+    #         # check if the object is in cache
+    #         try:
+    #             aa_dict[self.aa_id] = self
+    #         except:
+    #             aa_dict[self.aa_id] = self
+    #     # delete the old data
+    #     cache.delete(cache_key)
+    #     # add the new data
+    #     cache.set(cache_key, aa_dict, None)
+    #     return super().save(*args, **kwargs)
+    
+    @staticmethod
+    def return_model_cache_key():
+        return "aa_objects_dict"
+
 class SupportedLanguages(models.Model):
     language_code = models.SlugField(primary_key=True ,max_length=100, editable=False) # this is the primary key for this table, which is the name  of the language, but slug (hallo world->slug-> hallo-world)
     language_name = models.CharField(max_length=100, unique=True, verbose_name = _("Language name"), help_text= _("Enter the language name")) # This field store the name of the language
