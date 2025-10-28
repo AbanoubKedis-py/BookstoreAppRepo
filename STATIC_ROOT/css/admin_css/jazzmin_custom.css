@@ -625,4 +625,8 @@ input[type="number"] {
 
 }
 
+tbody {
+    background-color: white !important;
+}
+
 

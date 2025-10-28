@@ -15,33 +15,29 @@ from django.core.exceptions import ValidationError
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import activate, get_language
-from modeltrans.fields import TranslationField 
+from modeltrans.fields import TranslationField
+
 from django.utils import timezone
 from django.utils.html import format_html
 from .language_json_method import create_get_update_delete_language_from_json_file
 # from django.utils.translation import templatize
 from django.conf import settings
 from .middleware import get_current_user
+from .validators import ValidateAALevelMustBe, validate_image_extensions
 
 
 def upload_website_image_to(instance, filename):
     
     return f"""bookstore_project_setting_media/images/web_site_images/{instance.wpn.wpn_name}/{filename}"""
 
-    
 
-def validate_image_extensions(value) :
-    ext = os.path.splitext(value.name)[1]  # [0] returns path+filename
-    valid_extensions = ['.jpg', '.png', '.jpeg']
-    if not ext.lower() in valid_extensions :
-        raise ValidationError('Unsupported file extension.')
-    
 def validate_aa_level_must_be_1(value):
     # aa = admin area
     # aat = admin area type
     aat = AdminAreaType.objects.get(pk=value)
     if aat.aat_level != 1:
         raise ValidationError(_("Value (%(value)d) is not valid. The admin area type level must be 1.") % {"value": aat.aat_level})
+
 
 # Create your models here.
 
@@ -108,7 +104,7 @@ class AdminAreaType(models.Model):
     aat_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
     aat_name = models.CharField(max_length=128, blank=False, null=False, verbose_name=_("Admin Area Type Name"), help_text=_("Enter the admin area type name"))
     # aat_code = models.CharField(max_length=8, blank=False, null=False, verbose_name=_("Admin Area Type Code"), help_text=_("Enter the admin area type code"))
-    aat_description = models.TextField(blank=True, null=True, verbose_name=_("Admin Area Type Description"), help_text=_("Enter the admin area type description"))
+    aat_description = models.TextField(blank=True, null=True, verbose_name=_("Admin Area Type Description"), help_text=_("Enter a description text if necessary"))
     aat_level = models.PositiveIntegerField(blank=False, null=False, verbose_name=_("Admin Area Type Level"), help_text=_("Enter the admin area type level"), validators=[MaxValueValidator(4), MinValueValidator(1)])
     i18n = TranslationField(fields=["aat_name", "aat_description"], blank=False, null=False)
     
@@ -132,24 +128,26 @@ class AdminAreaType(models.Model):
         
    
         
-class AdminArea(ExtraFieldsForRecordCRUD, models.Model):
+class AdminArea(models.Model):
     """
-    CREATE TABLE admin_areas (
-    id SERIAL PRIMARY KEY,
-    country_id INT NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
-    code VARCHAR(50),                     -- ISO 3166-2 code if available
-    name VARCHAR(255) NOT NULL,
-    local_name VARCHAR(255)
-    );
+    aa ==> AdminArea
+    This db class will be used in the process of saving i18n addresses
+    
+    Admin Area in comes in the second place after country
+    
+    Also it has relation with another db class called AdminAreaTypes, because the admin area could be of different types
+    Ex: State, Governorate, etc..
+    
+    In this class the translation field will be the aa_name, aa_local_name and aa_description
     """
     # aa --> admin_area
     aa_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
     country = models.ForeignKey(Country,  null=False, blank=False, verbose_name=_("Country"), help_text= _("Select country for that admin area"), on_delete=models.CASCADE, related_name="country_admin_area")
-    aa_type = models.ForeignKey(AdminAreaType, null=True, blank=False, verbose_name=_("Admin area type"), help_text=_("Select a type for that admin area"), on_delete=models.SET_NULL, validators=[validate_aa_level_must_be_1])
+    aa_type = models.ForeignKey(AdminAreaType, null=True, blank=False, verbose_name=_("Admin area type"), help_text=_("Select a type for that admin area"), on_delete=models.SET_NULL, validators=[ValidateAALevelMustBe(level_must_be=1)])
     aa_code = models.CharField(max_length=50, verbose_name=_("ISO code"), help_text=_("Enter the ISO code for that admin area"), blank=False, null=False, unique=True)
     aa_name = models.CharField(max_length=255, verbose_name=_("Name"), help_text=_("Enter the admin area name"), blank=False, null=False)
     aa_local_name = models.CharField(max_length=255, verbose_name=_("Local name"), help_text=_("Enter the admin area local name if exists"), blank=True, null=True)
-    aa_description = models.TextField(max_length=10000, verbose_name=_("Description"), help_text=_("Write a description for that admin area if necessary"), blank=True, null=True)
+    aa_description = models.TextField(max_length=10000, verbose_name=_("Description"), help_text=_("Enter a description text if necessary"), blank=True, null=True)
 
     i18n = TranslationField(fields=["aa_name", "aa_local_name", "aa_description"], blank=True, null=True)
     
@@ -181,32 +179,245 @@ class AdminArea(ExtraFieldsForRecordCRUD, models.Model):
     def get_translate_fields(self):
         return self.i18n.get_translated_fields()
 
-    # def save(self, *args, **kwargs):
-    #     # save a copy to the cache
-    #     # first check if the instance exists in cache
-    #     # aa = admin_area
-    #     cache_key = AdminArea.return_model_cache_key()
-    #     aa_dict = cache.get(cache_key)
-    #     # check if there is not aa objects saved in cache (cache empty)
-    #     if aa_dict is None:
-    #         aa_dict = {self.aa_id: self}
-    #     # cache not empty
-    #     else:
-    #         # check if the object is in cache
-    #         try:
-    #             aa_dict[self.aa_id] = self
-    #         except:
-    #             aa_dict[self.aa_id] = self
-    #     # delete the old data
-    #     cache.delete(cache_key)
-    #     # add the new data
-    #     cache.set(cache_key, aa_dict, None)
-    #     return super().save(*args, **kwargs)
     
     @staticmethod
     def return_model_cache_key():
         return "aa_objects_dict"
+    
 
+class SubAdminArea(models.Model):
+    """
+    saa ==>
+    CREATE TABLE sub_admin_areas (
+    id SERIAL PRIMARY KEY,
+    admin_area_id INT NOT NULL REFERENCES admin_areas(id) ON DELETE CASCADE,
+    name VARCHAR(255) NOT NULL,
+    local_name VARCHAR(255)
+    );
+    """
+    saa_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
+    saa_code = models.CharField(max_length=10, verbose_name=_("ISO code"), help_text=_("Enter the sub admin area iso code"), blank=False, null=False, unique=True)
+    s_aat = models.ForeignKey(AdminAreaType, null=True, blank=False, verbose_name=_("Admin area type"), help_text=_("Select a type for that admin area"), on_delete=models.SET_NULL, validators=[ValidateAALevelMustBe(level_must_be=1)])
+    saa_aa = models.ForeignKey(AdminArea, null=False, blank=False, verbose_name=_("Admin area"), help_text=_("Select the admin area that this sub is belong to"), on_delete=models.CASCADE)
+    saa_name = models.CharField(max_length=255, verbose_name=_("Name"), help_text=_("Enter the sub admin area name"), blank=False, null=False)
+    saa_local_name = models.CharField(max_length=255, verbose_name=_("Local name"), help_text=_("Enter the local name of this sub admin area if exists"), blank=True, null=True)
+    saa_description = models.TextField(max_length=10000, verbose_name=("Description"), help_text=_("Enter a description text if necessary"), blank=True, null=True)
+    
+    i18n = TranslationField(fields=["saa_name", "saa_local_name", "saa_description"], blank=True, null=True)
+    
+    def __str__(self):
+        try:
+            return self.i18n[f"saa_name_{get_language()}"]
+        except:
+            return self.saa_name
+        
+    def translated_name(self):
+        try:
+            return self.i18n[f"saa_name_{get_language()}"]
+        except:
+            return self.saa_name
+        
+    def translated_description(self):
+        try:
+            return self.i18n[f"saa_description_{get_language()}"]
+        except:
+            return self.saa_description
+        
+    def translated_local_name(self):
+        try:
+            return self.i18n[f"saa_local_name{get_language()}"]
+        except:
+            return self.saa_local_name
+        
+    def get_translate_fields(self):
+        return self.i18n.get_translated_fields()
+
+    
+    @staticmethod
+    def return_model_cache_key():
+        return "saa_objects_dict"
+    
+class Localities(models.Model):
+    """
+    l => locality
+    """
+    
+    l_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
+    l_code = models.CharField(max_length=50, verbose_name=_("Locality code"), help_text=_("Enter the locality code"), blank=False, null=False, unique=True)
+    # saa => sub admin area
+    l_saa = models.ForeignKey(SubAdminArea, blank=True, null=True, verbose_name=_("Sub admin area"), help_text=_("Select the sub admin area for this locality"), on_delete=models.CASCADE)
+    # aa => admin area
+    l_aa = models.ForeignKey(AdminArea, blank=True, null=True, verbose_name=_("Admin area"), help_text=_("Select admin area for this locality"), on_delete=models.CASCADE)
+    # aat => admin admin area type (locality type)
+    l_aat = models.ForeignKey(AdminAreaType, blank=False, null=True, verbose_name=_("Locality type"), help_text=_("Select the type of this locality"), on_delete=models.SET_NULL, validators=[ValidateAALevelMustBe(level_must_be=3)])
+    l_name = models.CharField(max_length=255, blank=False, null=False, verbose_name=_("Name"), help_text=_("Enter the name of this locality"))
+    l_local_name = models.CharField(max_length=255, blank=True, null=True, verbose_name=_("Local name"), help_text=_("Enter the local name"))
+    l_description = models.TextField(max_length=10000, verbose_name=_("Description"), help_text=_("Enter a description text if necessary"), blank=True, null=True)
+    
+    i18n = TranslationField(fields=["l_name", "l_local_name", "l_description"], blank=True, null=True)
+    
+    def __str__(self):
+        try:
+            return self.i18n[f"l_name_{get_language()}"]
+        except:
+            return self.l_name
+        
+    def clean(self):
+        """
+        This function i will use for validating the fields
+        In specific the l_aa and l_saa, the validator will validate that those both fields at least one of them is not null
+        """
+        if self.l_aa is None and self.l_saa is None:
+            raise ValidationError({
+                "l_aa": _("Both fields sub admin area and admin area, have null values. At least on of the two field must be not null"),
+                "l_saa": _("Both fields sub admin area and admin area, have null values. At least on of the two field must be not null")
+            })
+        return super().clean()
+        
+    def save(self, *args, **kwargs):
+        
+        self.full_clean()
+        return super().save(*args, **kwargs)
+        
+    def translated_name(self):
+        try:
+            return self.i18n[f"l_name_{get_language()}"]
+        except:
+            return self.l_name
+        
+    def translated_description(self):
+        try:
+            return self.i18n[f"l_description_{get_language()}"]
+        except:
+            return self.l_description
+        
+    def translated_local_name(self):
+        try:
+            return self.i18n[f"l_local_name{get_language()}"]
+        except:
+            return self.l_local_name
+        
+    def get_translate_fields(self):
+        return self.i18n.get_translated_fields()
+
+    
+    @staticmethod
+    def return_model_cache_key():
+        return "l_objects_dict"
+    
+class SubLocalities(models.Model):
+    """
+    sl => sub locality/ies
+
+
+    """
+    
+    sl_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
+    sl_code = models.CharField(max_length=50, verbose_name=_("Sub locality code"), help_text=_("Enter sub locality code"), blank=False, null=False)
+    # l => locality
+    sl_l = models.ForeignKey(Localities, blank=False, null=False, verbose_name=("Locality"), help_text=_("Select the locality to which this sub locality is belong"), on_delete=models.CASCADE)
+    sl_aat = models.ForeignKey(AdminAreaType, blank=False, null=True, verbose_name=("Sub locality type"), help_text=_("Select a type of this sub locality"), on_delete=models.SET_NULL, validators=[ValidateAALevelMustBe(level_must_be=4)])
+    sl_name = models.CharField(max_length=255, verbose_name=_("Name"), help_text=_("Enter the sub locality name"), blank=False, null=False)
+    sl_local_name = models.CharField(max_length=255, verbose_name=_("Local name"), help_text=_("Enter the local name of this sub locality if exists"), blank=True, null=True)
+    sl_description = models.TextField(max_length=10000, verbose_name=_("Description"), help_text=_("Enter a description text if necessary"), blank=True, null=True)
+    
+    i18n = TranslationField(fields=["sl_name", "sl_local_name", "sl_description"], blank=True, null=True)
+    
+    def __str__(self):
+        try:
+            return self.i18n[f"sl_name_{get_language()}"]
+        except:
+            return self.sl_name
+    
+    def translated_name(self):
+        try:
+            return self.i18n[f"sl_name_{get_language()}"]
+        except:
+            return self.sl_name
+        
+    def translated_description(self):
+        try:
+            return self.i18n[f"sl_description_{get_language()}"]
+        except:
+            return self.sl_description
+        
+    def translated_local_name(self):
+        try:
+            return self.i18n[f"sl_local_name{get_language()}"]
+        except:
+            return self.sl_local_name
+        
+    def get_translate_fields(self):
+        return self.i18n.get_translated_fields()
+
+    
+    @staticmethod
+    def return_model_cache_key():
+        return "sl_objects_dict"
+    
+
+#This class must be in the Users app
+
+class AddressesStandard(models.Model):
+    """
+    as = addresses standard
+    CREATE TABLE addresses (
+    id BIGSERIAL PRIMARY KEY,    -- or UUID v7 if distributed
+
+    recipient_name VARCHAR(255),
+    organization   VARCHAR(255),
+
+    address_line1  VARCHAR(255) NOT NULL,
+    address_line2  VARCHAR(255),
+    address_line3  VARCHAR(255),
+
+    country_id     INT NOT NULL REFERENCES countries(id),
+    admin_area_id  INT REFERENCES admin_areas(id),
+    sub_admin_area_id INT REFERENCES sub_admin_areas(id),
+    locality_id    INT REFERENCES localities(id),
+    sublocality_id INT REFERENCES sublocalities(id),
+
+    postal_code    VARCHAR(50),
+    sorting_code   VARCHAR(50),
+
+    latitude       DECIMAL(9,6),
+    longitude      DECIMAL(9,6),
+
+    full_address   TEXT,
+    ) ;
+    """
+    
+    id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
+    recipient_name = models.CharField(max_length=255, verbose_name=_("Recipient name"), help_text=_("Enter the recipient name, the name of the person that this address belong to him"), blank=True, null=True)
+    organization = models.CharField(max_length=255, verbose_name=_("Organization"), help_text=_("Enter the organization name"), blank=True, null=True)
+    
+    address_line_1 = models.CharField(max_length=255, blank=False, null=False, verbose_name=_("Address line 1"), help_text=_("Enter the you address line 1"))
+    address_line_2 = models.CharField(max_length=255, blank=True, null=True, verbose_name=_("Address line 2"), help_text=_("Enter the you address line 2, if necessary"))
+    address_line_3 = models.CharField(max_length=255, blank=True, null=True, verbose_name=_("Address line 3"), help_text=_("Enter the you address line 3, if necessary"))
+    
+    country = models.ForeignKey(Country, blank=False, null=False, verbose_name=_("Country"), help_text=_("Select the country to which this address is belong to"), on_delete=models.PROTECT)
+    admin_area = models.ForeignKey(AdminArea, blank=True, null=True, verbose_name=_("Admin area"), help_text=_("Select the admin area"), on_delete=models.PROTECT)
+    sub_admin_area = models.ForeignKey(SubAdminArea, blank=True, null=True, verbose_name=_("Sub admin area"), help_text=_("Select the sub admin area"), on_delete=models.PROTECT)
+    locality = models.ForeignKey(Localities, blank=True, null=True, verbose_name=_("Locality"), help_text=_("Enter the locality"), on_delete=models.PROTECT)
+    sub_locality = models.ForeignKey(SubLocalities, blank=True, null=True, verbose_name=_("Sub locality"), help_text=_("Select the sub locality"), on_delete=models.PROTECT)
+    
+    postal_code = models.CharField(max_length=50, verbose_name=_("Postal code"), help_text=_("Enter the postal code"), blank=True, null=True)
+    sorting_code = models.CharField(max_length=50, verbose_name=_("Sorting code"), help_text=_("Enter sorting code"), blank=True, null=True)
+    
+    latitude = models.DecimalField(max_digits=15, null=False, editable=False)
+    longitude = models.DecimalField(max_digits=15, null=False, editable=False)
+    
+    full_address_text = models.TextField(max_length=1024, editable=False, null=False)
+    
+    
+    class Meta:
+        abstract = True
+        
+    def __str__(self):
+        return self.full_address_text
+        
+    
+    
 class SupportedLanguages(models.Model):
     language_code = models.SlugField(primary_key=True ,max_length=100, editable=False) # this is the primary key for this table, which is the name  of the language, but slug (hallo world->slug-> hallo-world)
     language_name = models.CharField(max_length=100, unique=True, verbose_name = _("Language name"), help_text= _("Enter the language name")) # This field store the name of the language

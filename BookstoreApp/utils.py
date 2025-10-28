@@ -21,3 +21,6 @@ def get_user_ip_function (request):
         else:
             get_user_ip = request.META.get('REMOTE_ADDR')
             return [get_user_ip, False] 
+        
+        
+        

@@ -104,6 +104,9 @@ class BooksStoreProjectSettingAddressesAdminArea(AdminSite):
 
 class AdminAreaTypeModelAdmin(ModelAdmin):
     class Media:
+        css = {
+            "all": ["css/admin_css/repeated.css", ],
+        }
         js = ("js/utils/copy_input_text_value_to.js", "js/utils/input_number_range_not_exceed.js")
         
     fieldsets = (
@@ -120,7 +123,6 @@ class AdminAreaTypeModelAdmin(ModelAdmin):
     
     def get_queryset(self, request):
         qs = super().get_queryset(request)
-        print("qs: ",qs)
         return qs
     
     
@@ -145,7 +147,10 @@ class AdminAreaTypeModelAdmin(ModelAdmin):
     
 class AdminAreaModelAdmin(ImportExportModelAdmin, ExportActionModelAdmin):
     class Media:
-        js = ("js/utils/copy_input_text_value_to.js",) 
+        css = {
+            "all": ("css/admin_css/import_export_custom.css",)
+        }
+        js = ("js/utils/copy_input_text_value_to.js","js/admin_js/import_export_custom.js") 
     fieldsets = (
         (_("Main fields"),
             {
@@ -157,8 +162,15 @@ class AdminAreaModelAdmin(ImportExportModelAdmin, ExportActionModelAdmin):
     )
     list_filter = ["aa_code", AdminAreaTypeCustomFilter]
     list_display = ["aa_code","__str__", "aa_type",]
+    # show_change_form_export = False
     form = AdminAreaForm
     resource_classes = [AdminAreaResource,]
+    
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        # Force the form to have media
+        form.media
+        return form
     
     
     
