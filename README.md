@@ -1,8 +1,23 @@
-📚 Bookstore App - E-commerce PlatformA complete and high-performance e-commerce website dedicated to selling books in various formats (physical, digital, audiobook). The system is designed to provide a seamless user experience and includes advanced tools for administrative and sales management.✨ Key FeaturesMultiple Formats: Support for selling physical books, eBooks (digital), and audiobooks.Authentication and Role Management: Secure login system with advanced management of different user categories (e.g., customers, administrators, sales managers).Management Panels: Full support for both the sales side (user front-end) and administrative management (back-office).Advanced Search: Fast, convenient, and efficient search engine to easily find desired titles.Logging System: Detailed recording (Audit Trail) of any activity performed on the system to ensure security and traceability.Internationalization (i18n): Full multi-language support. Currently supports:🇮🇹 Italian🇬🇧 English🇸🇦 Arabic (with RTL support)🔌 Third-Party API IntegrationsGoogle: - Login and Registration (OAuth2).Sending transactional emails.Address validation for physical shipments.Twilio:Sending SMS messages for account verification and security notifications (e.g., 2FA).🚀 Performance and Background TasksCaching: Utilization of Redis for data caching, ensuring extremely fast response times and excellent scalability.Asynchronous Tasks: Scheduling and managing background activities (such as mass email sending or report generation) via Celery and Celery Beat.💻 Technologies UsedFrontendTailwind CSS: For a responsive, modern, and highly customizable design.Backend & DatabaseDjango: Main web framework for solid and secure logic.Django REST Framework (DRF): For building robust RESTful APIs.PostgreSQL: Powerful and reliable relational database for data storage.Infrastructure & Asynchronous QueuesRedis: In-memory data structure store used as a message broker and caching system.Celery & Celery Beat: For executing asynchronous tasks and scheduled jobs.🛠️ Installation and Local Development (Draft)Note: These are the general steps to start the project in a development environment.Clone the repository:git clone [https://github.com/tuo-username/bookstore-app.git](https://github.com/tuo-username/bookstore-app.git)
-cd bookstore-app
-Create and activate a virtual environment:python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-Install dependencies:pip install -r requirements.txt
-Configure environment variables:Create a .env file in the root of the project and insert your credentials (Database, Google API, Twilio API, Redis, etc.).Run database migrations:python manage.py migrate
-Start auxiliary services (in separate terminals):# Start Redis (if not already running in the background)
-redis-server
+# Bookstore App
+An e-commerce website for selling books in various formats (print, digital, and audiobook). 
+
+## Features
+* **Authentication Management:** Secure handling of user logins and sessions.
+* **User Role Management:** Support for different user categories and permissions.
+* **Sales & Admin Support:** Dedicated management interfaces for both sales operations and administrative tasks.
+* **API Integrations:** * **Google:** Integrated for email dispatch, address validation, and social authentication/registration.
+    * **Twilio:** Integrated for sending SMS verification messages.
+* **Advanced Search:** Fast, user-friendly, and efficient search capabilities.
+* **Caching:** Optimized performance using **Redis**.
+* **Task Scheduling:** Background processing and scheduled tasks via **Celery** and **Celery Beat**.
+* **System Logging:** Detailed tracking and recording of all system activities.
+* **Internationalization (i18n):** Multi-language support, including Italian, English, and Arabic.
+
+## Technologies Used
+* **Tailwind CSS**
+* **Django**
+* **Django REST Framework**
+* **PostgreSQL**
+* **Redis**
+* **Celery & Celery Beat**
+* **Twilio**
