@@ -160,6 +160,7 @@
     font-size: 1.3rem;
     font-weight: bold;
     transition: all 0.3s ease-in-out;
+    cursor: pointer;
 }
 
 .grid-card-body>.flex-column>.address-actions>.modify-address:first-child {

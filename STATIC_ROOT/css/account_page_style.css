@@ -25,46 +25,9 @@ input[type="file"] {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     padding: 2rem;
     margin: 3rem 0;
-}
-
-.tool-tip {
-    max-width: 17rem;
-    max-height: 20rem;
-    visibility: hidden;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: max-content;
-    padding: 1rem 1.5rem;
-    font-size: 1.4rem;
-    background-color: black;
-    color: white;
-    border-radius: 1rem;
-    position: absolute;
-    bottom: 0%;
-    
-    transition: all 0.3s ease-in-out;
-    opacity: 0;
-}
-
-.tool-tip:hover {
-    overflow-y: scroll;
-}
-
-.tool-tip::before {
-    width: 2rem;
-    height: 3rem;
-    position: absolute;
-    background-color: black;
-    content: "";
-    left: -1.5rem;
-    bottom: 0;
-    clip-path: polygon(0 50%, 100% 90%, 100% 10%);
-    
 }
 
 .svg {
@@ -157,47 +120,9 @@ input[type="file"] {
     box-shadow: 16px 15px 37px 1px rgba(204,202,204,1);
 }
 
-
-
-.account > .container > .photo-welcome-text > .profile-img > label > .tool-tip {
-    left: calc(-100% * 5.5);
-}
-
-.account > .container > .photo-welcome-text > .profile-img > .delete_image_profile > .tool-tip {
-    right: calc(-100% * 4.5);;
-}
-
-.account > .container > .photo-welcome-text > .profile-img > label > .tool-tip::before {
-    display: none;
-}
-
-.account > .container > .photo-welcome-text > .profile-img > label > .tool-tip::after {
-    width: 2rem;
-    height: 3rem;
-    position: absolute;
-    background-color: black;
-    content: "";
-    bottom: 0rem;
-    right: -1.5rem;
-    clip-path: polygon(0 50%, 100% 90%, 100% 10%);
-    transform: rotate(180deg);
-}
-
 .account > .container > .photo-welcome-text > .profile-img > .test {
     display: none;
 }
-
-.account > .container > .photo-welcome-text > .profile-img > label:hover > .tool-tip{
-    visibility: visible;
-    opacity: 1;
-    
-}
-
-.account > .container > .photo-welcome-text > .profile-img > .delete_image_profile:hover > .tool-tip{
-    visibility: visible;
-    opacity: 1;
-}
-
 
 .account > .container > .photo-welcome-text > .welcome-text {
     width: 100%;
@@ -230,13 +155,12 @@ input[type="file"] {
 .account > .container > .account-pages-card > .card {
     width: 100%;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     border: 1px solid gray;
     border-radius: 1rem;
     align-self: stretch;
     padding: 1.5rem 2rem;
-
     text-decoration: none;
     color: black;
 
@@ -289,18 +213,6 @@ input[type="file"] {
 
 
 @media screen and (max-width: 800px) {
-    .tool-tip {
-        display: none;
-    }
-    
-    .tool-tip::before {
-        display: none;
-    }
-
-    .tool-tip::after {
-        display: none;
-    }
-
     .account > .container > .account-pages-card {
         grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
     }
@@ -310,3 +222,8 @@ input[type="file"] {
     }
 }
 
+/* RTL style for arabic */
+html[dir="rtl"] .account > .container > .account-pages-card > .card > .left-side-card {
+    margin-right: 0 !important;
+    margin-left: 2rem;
+}

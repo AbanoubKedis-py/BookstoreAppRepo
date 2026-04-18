@@ -12,6 +12,13 @@
         margin: 0 auto;
     }
 
+    .best-of-the-weak .slider-btns-dots{
+        display: flex;
+    }
+    .biographies-books .slider-btns-dots{
+        display: flex;
+    }
+
     .featured-categories > .container > .grid {
         grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
@@ -23,6 +30,7 @@
     .new-releases > .container > .new-releases-body > .promotion-card {
         width: fit-content;
     }
+    
 
     footer > .container {
         padding: 9.6rem 1.5rem;
@@ -32,6 +40,10 @@
 
 
 @media screen and (max-width: 1550px) and (min-width: 910px) {
+    /* For slider dot btn */
+    .slider-btns-dots{
+        display: flex;
+    }
 
     .book-gird-card > .lower-grid-card > .moveable-text {
         transform: translateY(0rem);
@@ -116,10 +128,6 @@
         padding: 1rem 2rem;
         color: var(--white);
         border-radius: 0.2rem;
-    }
-
-    .best-selling > .container > .slider > .bestselling-slider-btns {
-        display: flex;
     }
 
     .best-selling > .container > .slider > .bestselling-slider-btns-2{
@@ -213,7 +221,11 @@
 }
 
 
-@media screen and (max-width: 909px){
+@media screen and (max-width: 910px){
+    /* For slider dot btn */
+    .slider-btns-dots{
+        display: flex;
+    }
 
     header > nav > .navbar > .right-side > .search-bar {
         width: 100%;
@@ -540,6 +552,10 @@
 }
 
 @media screen and (max-width: 830px) {
+    /* For slider dot btn */
+    .slider-btns-dots{
+        display: flex;
+    }
     footer > .container > .upper-part > .upper-from > form > .form-btn {
         margin-top: 2rem;
     }
@@ -552,7 +568,10 @@
 
 
 @media screen and (max-width: 610px) {
-
+    /* For slider dot btn */
+    .slider-btns-dots{
+        display: none;
+    }
     .container {
         padding: 0 2rem;
     }

@@ -1,0 +1,22 @@
+.search-field-loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2em;
+    height: 2em;
+    margin: 0 1rem;
+  }
+
+  .circular-loader {
+    width: 100%;
+    height: 100%;
+    border: 5px solid rgba(247, 84, 84, 0.2); /* Light version of your color */
+    border-top: 5px solid rgb(247, 84, 84);    /* Your specified color */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }

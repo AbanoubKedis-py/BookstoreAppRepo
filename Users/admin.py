@@ -1,6 +1,7 @@
 from django.contrib import admin
-from .models import ExtendedUser, UserAddress, UserDeletedData, OTPVerifications
-from .forms import UserAddressAdminForm
+from .models import ExtendedUser, UserAddress, UserDeletedData, OTPVerifications, Address
+from .forms import UserAddressAdminForm, AddressAdminForm, UserAuthenticationForm
+
 
 
 class UserAddressInline(admin.StackedInline):
@@ -54,9 +55,14 @@ class OTPVerificationsModelAdmin(admin.ModelAdmin):
         return False
     def has_delete_permission(self, request, obj = None):
         return True
+    
+class AddressAdmin(admin.ModelAdmin):
+    form = AddressAdminForm
 
 # Register your models here.
 admin.site.register(ExtendedUser, UserModelAdmin)
 admin.site.register(UserAddress, UserAddressesModelAdmin)
 admin.site.register(UserDeletedData, ModelDeactivateDeletePermission)
 admin.site.register(OTPVerifications, OTPVerificationsModelAdmin)
+admin.site.register(Address, AddressAdmin)
+admin.site.login_form = UserAuthenticationForm

@@ -1,7 +1,20 @@
 {
-    "workbench.settings.useSplitJSON": true,
-    "terminal.integrated.autoReplies": {
+    // 1. Tells VS Code which environment to use
+    "python.defaultInterpreterPath": "D:\\Work\\BookstoreApp\\BookstoreAppEnv\\python.exe",
 
-    },
-    "terminal.integrated.defaultProfile.windows": "Command Prompt"
+    // 2. Stops automatic activation in the terminal
+    "python.terminal.activateEnvironment": false,
+
+    // 3. Adding the command that activate the conda enviroment, and it will run automatically when a new cmd terminal is open
+    "terminal.integrated.profiles.windows": {
+    "Command Prompt – Init": {
+      "path": [
+        "${env:windir}\\System32\\cmd.exe",
+        "${env:windir}\\Sysnative\\cmd.exe"
+      ],
+      "args": [ "/k", "conda activate ../BookstoreAppEnv" ],
+      "icon": "terminal-cmd"
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Command Prompt – Init"
 }

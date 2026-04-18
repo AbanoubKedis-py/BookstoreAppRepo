@@ -8,538 +8,689 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-31 14:37+0200\n"
-"PO-Revision-Date: 2025-05-18 21:02+0000\n"
+"POT-Creation-Date: 2026-04-16 15:02+0200\n"
+"PO-Revision-Date: 2026-04-16 15:18+0000\n"
 "Last-Translator: Abanoub Adly <pepo.zsbs13@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 "X-Translated-Using: django-rosetta 0.10.1\n"
 
-#: .\BooksStoreProjectSetting\admin.py:52
-#: .\BooksStoreProjectSetting\admin.py:138
-#: .\BooksStoreProjectSetting\admin.py:178
+#: .\BooksStoreProjectSetting\admin.py:34
+msgid "BSPS Addresses Admin Area"
+msgstr "عناوين BSPS منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\admin.py:35
+msgid "Books Store Project Setting Admin Addresses"
+msgstr "عناوين مسؤول إعداد مشروع متجر الكتب"
+
+#: .\BooksStoreProjectSetting\admin.py:36
+msgid "Welcome to the Books Store Project Setting Admin Addresses"
+msgstr "مرحبًا بك في عناوين مسؤول إعداد مشروع متجر الكتب"
+
+#: .\BooksStoreProjectSetting\admin.py:113
+#: .\BooksStoreProjectSetting\admin.py:155
+#: .\BooksStoreProjectSetting\admin.py:233
+#: .\BooksStoreProjectSetting\admin.py:319
+#: .\BooksStoreProjectSetting\admin.py:359
 msgid "Main fields"
-msgstr ""
+msgstr "المجالات الرئيسية"
 
-#: .\BooksStoreProjectSetting\admin.py:55
-#: .\BooksStoreProjectSetting\admin.py:81
-#: .\BooksStoreProjectSetting\admin.py:89
-#: .\BooksStoreProjectSetting\admin.py:141
-#: .\BooksStoreProjectSetting\admin.py:153
-#: .\BooksStoreProjectSetting\admin.py:160
-#: .\BooksStoreProjectSetting\admin.py:181
+#: .\BooksStoreProjectSetting\admin.py:116
+#: .\BooksStoreProjectSetting\admin.py:131
+#: .\BooksStoreProjectSetting\admin.py:138
+#: .\BooksStoreProjectSetting\admin.py:158
+#: .\BooksStoreProjectSetting\admin.py:179
+#: .\BooksStoreProjectSetting\admin.py:186
+#: .\BooksStoreProjectSetting\admin.py:236
+#: .\BooksStoreProjectSetting\admin.py:262
+#: .\BooksStoreProjectSetting\admin.py:270
+#: .\BooksStoreProjectSetting\admin.py:322
+#: .\BooksStoreProjectSetting\admin.py:334
+#: .\BooksStoreProjectSetting\admin.py:341
+#: .\BooksStoreProjectSetting\admin.py:362
 msgid "Those are the main fields for this database table"
-msgstr ""
+msgstr "هذه هي الحقول الرئيسية لجدول قاعدة البيانات هذا"
 
-#: .\BooksStoreProjectSetting\admin.py:241
+#: .\BooksStoreProjectSetting\admin.py:422
 msgid "The maximum language number can the app support is 325"
-msgstr ""
+msgstr "الحد الأقصى لعدد اللغات التي يمكن أن يدعمها التطبيق هو 325"
 
-#: .\BooksStoreProjectSetting\admin.py:246
-#: .\BooksStoreProjectSetting\admin.py:273
+#: .\BooksStoreProjectSetting\admin.py:427
+#: .\BooksStoreProjectSetting\admin.py:454
 msgid ""
 "Those fields for the translation system.\n"
-" If there is a language field is not field, the data will appear in the "
-"English form"
-msgstr ""
+" If there is a language field is not field, the data will appear in the English form"
+msgstr "نموذج اللغة الإنجليزية"
 
-#: .\BooksStoreProjectSetting\admin_supplement.py:30
+#: .\BooksStoreProjectSetting\admin_filters.py:8
+msgid "Admin Area Type"
+msgstr "نوع المنطقة الإدارية"
+
+#: .\BooksStoreProjectSetting\admin_supplement.py:34
 msgid "Translation fields"
-msgstr ""
+msgstr "مجالات الترجمة"
 
-#: .\BooksStoreProjectSetting\models.py:46
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "add aa_id or leave it as its"
+msgstr "أضف aa_id أو اتركه كما هو"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here the country code"
+msgstr "أدخل هنا رمز البلد"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here the admin area type code"
+msgstr "أدخل هنا رمز نوع منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here the admin area code"
+msgstr "أدخل هنا رمز المنطقة الإدارية"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here the admin area name"
+msgstr "أدخل هنا اسم منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here the admin area local name"
+msgstr "أدخل هنا الاسم المحلي لمنطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:89
+#: .\BooksStoreProjectSetting\import_export_resources.py:94
+msgid "insert here a description for the admin area"
+msgstr "أدخل هنا وصفًا لمنطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\import_export_resources.py:91
+#, python-format
+msgid "Translation Field for %(lang)s"
+msgstr "حقل الترجمة لـ %(lang)s"
+
+#: .\BooksStoreProjectSetting\models.py:55
 msgid "country numeric code"
-msgstr ""
+msgstr "الرمز الرقمي للبلد"
 
-#: .\BooksStoreProjectSetting\models.py:46
+#: .\BooksStoreProjectSetting\models.py:55
 msgid "Entre the country numeric Code"
-msgstr ""
+msgstr "أدخل الرمز الرقمي للدولة"
 
-#: .\BooksStoreProjectSetting\models.py:47
-#: .\BooksStoreProjectSetting\models.py:132
-#: .\BookstoreApp\templates\base.html:1086
-#: .\BookstoreApp\templates\base.html:1090
-#: .\BookstoreApp\templates\base.html:1176
-#: .\BookstoreApp\templates\base.html:1181
-#: .\BookstoreApp\templates\base.html:3266
-#: .\BookstoreApp\templates\base.html:3270
-#: .\BookstoreApp\templates\base_arabic.html:1087
-#: .\BookstoreApp\templates\base_arabic.html:1091
-#: .\BookstoreApp\templates\base_arabic.html:1177
-#: .\BookstoreApp\templates\base_arabic.html:1182
-#: .\BookstoreApp\templates\base_arabic.html:3273
-#: .\BookstoreApp\templates\base_arabic.html:3277
+#: .\BooksStoreProjectSetting\models.py:56
+#: .\BooksStoreProjectSetting\models.py:136
+#: .\BooksStoreProjectSetting\models.py:231
+#: .\BookstoreApp\templates\base.html:1089
+#: .\BookstoreApp\templates\base.html:1093
+#: .\BookstoreApp\templates\base.html:1179
+#: .\BookstoreApp\templates\base.html:1184
+#: .\BookstoreApp\templates\base.html:3269
+#: .\BookstoreApp\templates\base.html:3273
+#: .\BookstoreApp\templates\base_arabic.html:1088
+#: .\BookstoreApp\templates\base_arabic.html:1092
+#: .\BookstoreApp\templates\base_arabic.html:1178
+#: .\BookstoreApp\templates\base_arabic.html:1183
+#: .\BookstoreApp\templates\base_arabic.html:3274
+#: .\BookstoreApp\templates\base_arabic.html:3278 .\Users\models.py:649
 msgid "Country"
 msgstr "البلد"
 
-#: .\BooksStoreProjectSetting\models.py:47
-msgid "Enter the country name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:48
-msgid "Country phone code"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:48
-msgid "Enter the phone code of the country"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:49
-msgid "Country iso code"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:49
-msgid "Enter country iso code"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:50
-msgid "Country Location"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:50
-msgid "Enter the country location link"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:51
-msgid "Country flag image"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:51
-msgid "Upload the country flag image"
-msgstr ""
-
 #: .\BooksStoreProjectSetting\models.py:56
+msgid "Enter the country name"
+msgstr "أدخل اسم البلد"
+
 #: .\BooksStoreProjectSetting\models.py:57
+msgid "Country phone code"
+msgstr "رمز هاتف الدولة"
+
+#: .\BooksStoreProjectSetting\models.py:57
+msgid "Enter the phone code of the country"
+msgstr "أدخل رمز الهاتف الخاص بالبلد"
+
+#: .\BooksStoreProjectSetting\models.py:58
+msgid "Country iso code"
+msgstr "كود الدولة ايزو"
+
+#: .\BooksStoreProjectSetting\models.py:58
+msgid "Enter country iso code"
+msgstr "أدخل رمز الأيزو الخاص بالبلد"
+
+#: .\BooksStoreProjectSetting\models.py:59
+msgid "Country Location"
+msgstr "موقع البلد"
+
+#: .\BooksStoreProjectSetting\models.py:59
+msgid "Enter the country location link"
+msgstr "أدخل رابط موقع الدولة"
+
+#: .\BooksStoreProjectSetting\models.py:60
+msgid "Country flag image"
+msgstr "صورة علم الدولة"
+
+#: .\BooksStoreProjectSetting\models.py:60
+msgid "Upload the country flag image"
+msgstr "قم بتحميل صورة علم الدولة"
+
+#: .\BooksStoreProjectSetting\models.py:65
+#: .\BooksStoreProjectSetting\models.py:66
 msgid "Countries"
-msgstr ""
+msgstr "بلدان"
 
-#: .\BooksStoreProjectSetting\models.py:71
+#: .\BooksStoreProjectSetting\models.py:80
 msgid "The country name must be greater than 3 letters"
-msgstr ""
+msgstr "يجب أن يكون اسم الدولة أكبر من 3 أحرف"
 
-#: .\BooksStoreProjectSetting\models.py:75
+#: .\BooksStoreProjectSetting\models.py:84
 msgid "The country iso must be 3 letters"
-msgstr ""
+msgstr "يجب أن تكون الدولة ISO مكونة من 3 أحرف"
 
-#: .\BooksStoreProjectSetting\models.py:89
+#: .\BooksStoreProjectSetting\models.py:97
+msgid "Admin Area Type Name"
+msgstr "اسم نوع منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\models.py:97
+msgid "Enter the admin area type name"
+msgstr "أدخل اسم نوع منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\models.py:99
+msgid "Admin Area Type Description"
+msgstr "وصف نوع المنطقة الإدارية"
+
+#: .\BooksStoreProjectSetting\models.py:99
+#: .\BooksStoreProjectSetting\models.py:141
+msgid "Enter a description text if necessary"
+msgstr "أدخل نص الوصف إذا لزم الأمر"
+
+#: .\BooksStoreProjectSetting\models.py:100
+msgid "Admin Area Type Level"
+msgstr "مستوى نوع المنطقة الإدارية"
+
+#: .\BooksStoreProjectSetting\models.py:100
+msgid "Enter the admin area type level"
+msgstr "أدخل مستوى نوع منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\models.py:136
+msgid "Select country for that admin area"
+msgstr "حدد البلد لتلك المنطقة الإدارية"
+
+#: .\BooksStoreProjectSetting\models.py:137
+msgid "Admin area type"
+msgstr "نوع المنطقة الادارية"
+
+#: .\BooksStoreProjectSetting\models.py:137
+msgid "Select a type for that admin area"
+msgstr "حدد نوعًا لمنطقة الإدارة تلك"
+
+#: .\BooksStoreProjectSetting\models.py:138
+#, fuzzy
+#| msgid "OTP code"
+msgid "ISO code"
+msgstr "كلمة سر لحظية"
+
+#: .\BooksStoreProjectSetting\models.py:138
+msgid "Enter the ISO code for that admin area"
+msgstr "أدخل رمز ISO لمنطقة الإدارة تلك"
+
+#: .\BooksStoreProjectSetting\models.py:139
+msgid "Name"
+msgstr "اسم"
+
+#: .\BooksStoreProjectSetting\models.py:139
+msgid "Enter the admin area name"
+msgstr "أدخل اسم منطقة الإدارة"
+
+#: .\BooksStoreProjectSetting\models.py:140
+#, fuzzy
+#| msgid "Last name"
+msgid "Local name"
+msgstr "الاسم الاخير"
+
+#: .\BooksStoreProjectSetting\models.py:140
+msgid "Enter the admin area local name if exists"
+msgstr "أدخل الاسم المحلي لمنطقة الإدارة إذا كان موجودًا"
+
+#: .\BooksStoreProjectSetting\models.py:141
+msgid "Description"
+msgstr "وصف"
+
+#: .\BooksStoreProjectSetting\models.py:144
+msgid "Postal Code List"
+msgstr "قائمة الرمز البريدي"
+
+#: .\BooksStoreProjectSetting\models.py:188
 msgid "Language name"
-msgstr ""
+msgstr "اسم اللغة"
 
-#: .\BooksStoreProjectSetting\models.py:89
+#: .\BooksStoreProjectSetting\models.py:188
 msgid "Enter the language name"
-msgstr ""
+msgstr "أدخل اسم اللغة"
 
-#: .\BooksStoreProjectSetting\models.py:90
+#: .\BooksStoreProjectSetting\models.py:189
 msgid "Spoken in"
-msgstr ""
+msgstr "تحدث في"
 
-#: .\BooksStoreProjectSetting\models.py:91
+#: .\BooksStoreProjectSetting\models.py:190
 msgid "Main language for"
-msgstr ""
+msgstr "اللغة الرئيسية ل"
 
-#: .\BooksStoreProjectSetting\models.py:91
+#: .\BooksStoreProjectSetting\models.py:190
 msgid "Select the country in which the language is the main one"
-msgstr ""
+msgstr "اختر الدولة التي تكون لغتها هي اللغة الرئيسية"
 
-#: .\BooksStoreProjectSetting\models.py:108
+#: .\BooksStoreProjectSetting\models.py:207
 msgid "The language name must be at least 3 characters characters"
-msgstr ""
+msgstr "يجب أن يتكون اسم اللغة من 3 أحرف على الأقل"
 
-#: .\BooksStoreProjectSetting\models.py:114
+#: .\BooksStoreProjectSetting\models.py:213
 #, python-format
 msgid ""
 "Invalid language name. This language %(language_name)s is not exists in ISO"
-msgstr ""
+msgstr "اسم اللغة غير صالح. هذه اللغة %(language_name)s غير موجودة في ISO"
 
-#: .\BooksStoreProjectSetting\models.py:132
+#: .\BooksStoreProjectSetting\models.py:231
 msgid "Select the country"
-msgstr ""
+msgstr "اختر البلد"
 
-#: .\BooksStoreProjectSetting\models.py:133
+#: .\BooksStoreProjectSetting\models.py:232
 msgid "Enter the governorate abbreviation"
-msgstr ""
+msgstr "أدخل اختصار المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:134
+#: .\BooksStoreProjectSetting\models.py:233
 msgid "Governorate name"
-msgstr ""
+msgstr "اسم المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:134
+#: .\BooksStoreProjectSetting\models.py:233
 msgid "Enter the governorate name"
-msgstr ""
+msgstr "أدخل اسم المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:135
+#: .\BooksStoreProjectSetting\models.py:234
 msgid "Governorate phone code"
-msgstr ""
+msgstr "رمز هاتف المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:135
+#: .\BooksStoreProjectSetting\models.py:234
 msgid "Enter the governorate phone code"
-msgstr ""
+msgstr "أدخل رمز هاتف المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:136
+#: .\BooksStoreProjectSetting\models.py:235
 msgid "Governorate location"
-msgstr ""
+msgstr "موقع المحافظة"
 
-#: .\BooksStoreProjectSetting\models.py:136
+#: .\BooksStoreProjectSetting\models.py:235
 msgid "Enter the governorate location link"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:139
-#: .\BooksStoreProjectSetting\models.py:140
-msgid "Governorates"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:144
-msgid "Governorate:"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:149
-msgid "The governorate name must be greater than 3 letters"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:153
-msgid "The governorate abbreviation must be greater than 2 letters"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:176
-msgid "Governorate"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:176
-msgid "Select the Governorate"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:177
-msgid "Enter the city abbreviation"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:178
-msgid "City name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:178
-msgid "Enter the city name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:179
-msgid "City location"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:179
-msgid "Enter the city location link"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:180
-msgid "City postal code"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:180
-msgid "please entre the city postal code"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:183
-#: .\BooksStoreProjectSetting\models.py:184
-msgid "Cites"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:188
-msgid "City:"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:193
-msgid "The city name must be greater than 3 letters"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:197
-msgid "The city abbreviation must be greater than 2 letters"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:223
-msgid "Benefits name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:223
-msgid "Enter the benefit name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:224
-msgid "This Benefits is..."
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:224
-msgid "Benefit description"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:224
-msgid "Please describe this benefit"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:227
-msgid "User benefit: "
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:233
-msgid "Type name"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:233
-msgid "Enter the name of the type of user"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:234
-msgid "Benefits"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:234
-msgid "Select the benefits that this type of user will have"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:235
-msgid "Type Description"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:235
-msgid "Describe this user type can do what"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:235
-msgid "This type of user can do..."
-msgstr ""
+msgstr "أدخل رابط موقع المحافظة"
 
 #: .\BooksStoreProjectSetting\models.py:238
+#: .\BooksStoreProjectSetting\models.py:239
+msgid "Governorates"
+msgstr "المحافظات"
+
+#: .\BooksStoreProjectSetting\models.py:243
+msgid "Governorate:"
+msgstr "محافظة:"
+
+#: .\BooksStoreProjectSetting\models.py:248
+msgid "The governorate name must be greater than 3 letters"
+msgstr "يجب أن يكون اسم المحافظة أكبر من 3 أحرف"
+
+#: .\BooksStoreProjectSetting\models.py:252
+msgid "The governorate abbreviation must be greater than 2 letters"
+msgstr "يجب أن يكون اختصار المحافظة أكبر من حرفين"
+
+#: .\BooksStoreProjectSetting\models.py:275
+msgid "Governorate"
+msgstr "محافظة"
+
+#: .\BooksStoreProjectSetting\models.py:275
+msgid "Select the Governorate"
+msgstr "اختر المحافظة"
+
+#: .\BooksStoreProjectSetting\models.py:276
+msgid "Enter the city abbreviation"
+msgstr "أدخل اختصار المدينة"
+
+#: .\BooksStoreProjectSetting\models.py:277
+msgid "City name"
+msgstr "اسم المدينة"
+
+#: .\BooksStoreProjectSetting\models.py:277
+msgid "Enter the city name"
+msgstr "أدخل اسم المدينة"
+
+#: .\BooksStoreProjectSetting\models.py:278
+msgid "City location"
+msgstr "موقع المدينة"
+
+#: .\BooksStoreProjectSetting\models.py:278
+msgid "Enter the city location link"
+msgstr "أدخل رابط موقع المدينة"
+
+#: .\BooksStoreProjectSetting\models.py:279
+msgid "City postal code"
+msgstr "الرمز البريدي للمدينة"
+
+#: .\BooksStoreProjectSetting\models.py:279
+msgid "please entre the city postal code"
+msgstr "يرجى إدخال الرمز البريدي للمدينة"
+
+#: .\BooksStoreProjectSetting\models.py:282
+#: .\BooksStoreProjectSetting\models.py:283
+msgid "Cites"
+msgstr "يستشهد"
+
+#: .\BooksStoreProjectSetting\models.py:287
+msgid "City:"
+msgstr "مدينة:"
+
+#: .\BooksStoreProjectSetting\models.py:292
+msgid "The city name must be greater than 3 letters"
+msgstr "يجب أن يكون اسم المدينة أكبر من 3 أحرف"
+
+#: .\BooksStoreProjectSetting\models.py:296
+msgid "The city abbreviation must be greater than 2 letters"
+msgstr "يجب أن يكون اختصار المدينة أكبر من حرفين"
+
+#: .\BooksStoreProjectSetting\models.py:322
+msgid "Benefits name"
+msgstr "اسم الفوائد"
+
+#: .\BooksStoreProjectSetting\models.py:322
+msgid "Enter the benefit name"
+msgstr "أدخل اسم المنفعة"
+
+#: .\BooksStoreProjectSetting\models.py:323
+msgid "This Benefits is..."
+msgstr "هذه فوائد..."
+
+#: .\BooksStoreProjectSetting\models.py:323
+msgid "Benefit description"
+msgstr "وصف المنفعة"
+
+#: .\BooksStoreProjectSetting\models.py:323
+msgid "Please describe this benefit"
+msgstr "يرجى وصف هذه الفائدة"
+
+#: .\BooksStoreProjectSetting\models.py:326
+msgid "User benefit: "
+msgstr "فائدة المستخدم:"
+
+#: .\BooksStoreProjectSetting\models.py:332
+msgid "Type name"
+msgstr "اكتب الاسم"
+
+#: .\BooksStoreProjectSetting\models.py:332
+msgid "Enter the name of the type of user"
+msgstr "أدخل اسم نوع المستخدم"
+
+#: .\BooksStoreProjectSetting\models.py:333
+msgid "Benefits"
+msgstr "فوائد"
+
+#: .\BooksStoreProjectSetting\models.py:333
+msgid "Select the benefits that this type of user will have"
+msgstr "حدد المزايا التي سيحصل عليها هذا النوع من المستخدمين"
+
+#: .\BooksStoreProjectSetting\models.py:334
+msgid "Type Description"
+msgstr "وصف النوع"
+
+#: .\BooksStoreProjectSetting\models.py:334
+msgid "Describe this user type can do what"
+msgstr "وصف هذا النوع من المستخدمين يمكن أن يفعل ماذا"
+
+#: .\BooksStoreProjectSetting\models.py:334
+msgid "This type of user can do..."
+msgstr "هذا النوع من المستخدمين يستطيع القيام..."
+
+#: .\BooksStoreProjectSetting\models.py:337
 msgid "Type of user:"
-msgstr ""
+msgstr "نوع المستخدم:"
 
-#: .\BooksStoreProjectSetting\models.py:244
+#: .\BooksStoreProjectSetting\models.py:344
 msgid "Web page name"
-msgstr ""
+msgstr "اسم صفحة الويب"
 
-#: .\BooksStoreProjectSetting\models.py:244
+#: .\BooksStoreProjectSetting\models.py:344
 msgid ""
 "Enter the web page name.\n"
 "It mus be unique name"
-msgstr ""
+msgstr "يجب أن يكون اسمًا فريدًا"
 
-#: .\BooksStoreProjectSetting\models.py:245
+#: .\BooksStoreProjectSetting\models.py:345
 msgid "Web page description"
-msgstr ""
+msgstr "وصف صفحة الويب"
 
-#: .\BooksStoreProjectSetting\models.py:245
+#: .\BooksStoreProjectSetting\models.py:345
 msgid "Describe this web page"
-msgstr ""
+msgstr "قم بوصف صفحة الويب هذه"
 
-#: .\BooksStoreProjectSetting\models.py:245
+#: .\BooksStoreProjectSetting\models.py:345
 msgid "This web page is...."
-msgstr ""
+msgstr "هذه الصفحة هي ...."
 
-#: .\BooksStoreProjectSetting\models.py:248
+#: .\BooksStoreProjectSetting\models.py:348
 msgid "WPN(Website Page Name) | "
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:259
-msgid "Policy title"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:259
-msgid "Enter the policy title"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:260
-msgid "Policy"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:260
-msgid "Enter the policy"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:260
-msgid "This policy is..."
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:266
-msgid "Policy: "
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:280
-msgid "Text title"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:280
-msgid "Write the text title. It must be in english"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:281
-msgid "Text Description"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:281
-msgid "Describe this text"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:281
-msgid "This text is..."
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:282
-msgid "Illustrations Image"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:282
-msgid "Upload an illustration image of the position of the text in the webpage"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:283
-msgid "Default Webpage Text"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:283
-msgid "Enter the text"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:288
-msgid "Default Text in Webpage"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:289
-msgid "Default Texts in Webpages"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:296
-#: .\BooksStoreProjectSetting\models.py:303
-msgid "The  dropped image will be displayed here"
-msgstr ""
-
-#: .\BooksStoreProjectSetting\models.py:320 .\BookstoreApp\models.py:231
-msgid "Display image"
-msgstr ""
+msgstr "WPN (اسم صفحة الموقع) |"
 
 #: .\BooksStoreProjectSetting\models.py:361
+msgid "Text title"
+msgstr "عنوان النص"
+
+#: .\BooksStoreProjectSetting\models.py:361
+msgid "Write the text title. It must be in english"
+msgstr "اكتب عنوان النص. It must be in english"
+
+#: .\BooksStoreProjectSetting\models.py:362
+msgid "Text Description"
+msgstr "وصف النص"
+
+#: .\BooksStoreProjectSetting\models.py:362
+msgid "Describe this text"
+msgstr "وصف هذا النص"
+
+#: .\BooksStoreProjectSetting\models.py:362
+msgid "This text is..."
+msgstr "هذا النص..."
+
+#: .\BooksStoreProjectSetting\models.py:363
+msgid "Illustrations Image"
+msgstr "صورة توضيحية"
+
+#: .\BooksStoreProjectSetting\models.py:363
+msgid ""
+"Upload an illustration image of the position of the text in the webpage"
+msgstr "قم بتحميل صورة توضيحية لموضع النص في صفحة الويب"
+
+#: .\BooksStoreProjectSetting\models.py:364
+msgid "Default Webpage Text"
+msgstr "نص صفحة الويب الافتراضية"
+
+#: .\BooksStoreProjectSetting\models.py:364
+msgid "Enter the text"
+msgstr "أدخل النص"
+
+#: .\BooksStoreProjectSetting\models.py:369
+msgid "Default Text in Webpage"
+msgstr "النص الافتراضي في صفحة الويب"
+
+#: .\BooksStoreProjectSetting\models.py:370
+msgid "Default Texts in Webpages"
+msgstr "النصوص الافتراضية في صفحات الويب"
+
+#: .\BooksStoreProjectSetting\models.py:377
+#: .\BooksStoreProjectSetting\models.py:384
+msgid "The  dropped image will be displayed here"
+msgstr "سيتم عرض الصورة المسقطة هنا"
+
+#: .\BooksStoreProjectSetting\models.py:401 .\BookstoreApp\models.py:231
+msgid "Display image"
+msgstr "عرض الصورة"
+
+#: .\BooksStoreProjectSetting\models.py:426
 msgid "WSI(Website Image) | "
-msgstr ""
+msgstr "WSI(صورة الموقع) |"
 
-#: .\BookstoreApp\admin.py:58
+#: .\BooksStoreProjectSetting\models.py:432
+msgid "Policy title"
+msgstr "عنوان السياسة"
+
+#: .\BooksStoreProjectSetting\models.py:432
+msgid "Enter the policy title"
+msgstr "أدخل عنوان السياسة"
+
+#: .\BooksStoreProjectSetting\models.py:433
+msgid "Policy"
+msgstr "سياسة"
+
+#: .\BooksStoreProjectSetting\models.py:433
+msgid "Enter the policy"
+msgstr "أدخل السياسة"
+
+#: .\BooksStoreProjectSetting\models.py:433
+msgid "This policy is..."
+msgstr "هذه السياسة..."
+
+#: .\BooksStoreProjectSetting\models.py:439
+msgid "Policy: "
+msgstr "سياسة:"
+
+#: .\BookstoreApp\admin.py:18
+msgid "Bookstore Admin"
+msgstr "مدير المكتبة"
+
+#: .\BookstoreApp\admin.py:19
+msgid "Bookstore Admin Portal"
+msgstr "بوابة إدارة المكتبة"
+
+#: .\BookstoreApp\admin.py:20
+msgid "Welcome to the Bookstore Admin Portal"
+msgstr "مرحبًا بك في بوابة إدارة المكتبة"
+
+#: .\BookstoreApp\admin.py:66
 msgid "Book fields"
-msgstr ""
+msgstr "حقول الكتاب"
 
-#: .\BookstoreApp\admin.py:59
+#: .\BookstoreApp\admin.py:67
 msgid "Those are the main fields for the Book table"
-msgstr ""
+msgstr "هذه هي الحقول الرئيسية لجدول الكتاب"
 
-#: .\BookstoreApp\admin.py:64
+#: .\BookstoreApp\admin.py:72
 msgid "Book Relations Fields"
 msgstr ""
+"Error 504 (Server Error)!!1504. That’s an error.There was an error. Please "
+"try again later. That’s all we know."
 
-#: .\BookstoreApp\admin.py:65
+#: .\BookstoreApp\admin.py:73
 msgid ""
-"Those are the fields that make relations between other important tables link "
-"the Book Category, Book Copy type, etc..."
-msgstr ""
+"Those are the fields that make relations between other important tables link"
+" the Book Category, Book Copy type, etc..."
+msgstr "فئة الكتاب، نوع نسخة الكتاب، الخ..."
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "add book_id or leave it blank"
-msgstr ""
+msgstr "أضف book_id أو اتركه فارغًا"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "Add the book title"
-msgstr ""
+msgstr "أضف عنوان الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "Add the book publication date"
-msgstr ""
+msgstr "أضف تاريخ نشر الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "Add the book publication number"
-msgstr ""
+msgstr "أضف رقم نشر الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "Add a description for the book"
-msgstr ""
+msgstr "أضف وصفًا للكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "insert here the path in which the book sample pdf exists"
-msgstr ""
+msgstr "أدخل هنا المسار الذي يوجد به نموذج الكتاب pdf"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "insert here the book quantity"
-msgstr ""
+msgstr "أدخل هنا كمية الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "insert here the book price"
-msgstr ""
+msgstr "أدخل هنا سعر الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "insert here the book inventory sku code"
-msgstr ""
+msgstr "أدخل هنا رمز SKU الخاص بمخزون الكتب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid "insert here the book series name"
-msgstr ""
+msgstr "أدخل هنا اسم سلسلة الكتب"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid ""
 "insert here the book author nickname, note that you can add more than one "
 "other by separating them using comma (,)"
-msgstr ""
+msgstr "الأخرى بالفصل بينها باستخدام الفاصلة (،)"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid ""
 "insert here the book category name, note that you can add more than one "
 "other by separating them using comma (,)"
-msgstr ""
+msgstr "الأخرى بالفصل بينها باستخدام الفاصلة (،)"
 
 #: .\BookstoreApp\import_export_resources.py:42
 msgid ""
 "insert here the book copy  type, note that you can add more than one other "
 "by separating them using comma (,)"
-msgstr ""
+msgstr "وذلك بالفصل بينهما باستخدام الفاصلة (،)"
 
 #: .\BookstoreApp\import_export_resources.py:76
 msgid "Video"
-msgstr ""
+msgstr "فيديو"
 
 #: .\BookstoreApp\import_export_resources.py:76
 msgid "Video as link"
-msgstr ""
+msgstr "الفيديو كرابط"
 
 #: .\BookstoreApp\import_export_resources.py:76 .\BookstoreApp\models.py:238
 msgid "ALL"
-msgstr ""
+msgstr "الجميع"
 
 #: .\BookstoreApp\import_export_resources.py:134
 msgid "Book ID for media"
-msgstr ""
+msgstr "معرف الكتاب للوسائط"
 
 #: .\BookstoreApp\import_export_resources.py:135 .\BookstoreApp\models.py:239
 msgid "Book media type"
-msgstr ""
+msgstr "نوع وسائط الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:136 .\BookstoreApp\models.py:241
 msgid "Book video"
-msgstr ""
+msgstr "كتاب الفيديو"
 
 #: .\BookstoreApp\import_export_resources.py:137
 msgid "Book video link"
-msgstr ""
+msgstr "رابط فيديو الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:138
 msgid "Book media file"
-msgstr ""
+msgstr "كتاب ملف الوسائط"
 
 #: .\BookstoreApp\import_export_resources.py:140
 msgid "Book ID form image"
-msgstr ""
+msgstr "صورة نموذج معرف الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:141
 msgid "Book image name"
-msgstr ""
+msgstr "اسم صورة الكتاب"
 
 #: .\BookstoreApp\import_export_resources.py:142
 msgid "Book image path"
-msgstr ""
+msgstr "كتاب مسار الصورة"
 
 #: .\BookstoreApp\models.py:33
 #, fuzzy, python-format
@@ -552,8 +703,7 @@ msgid ""
 "\n"
 "                                Image not valid.\n"
 "\n"
-"                                The image width must be 300px, not "
-"%(img_width)spx; and height must be 449px not %(img_height)spx\n"
+"                                The image width must be 300px, not %(img_width)spx; and height must be 449px not %(img_height)spx\n"
 "                                "
 msgstr ""
 "\n"
@@ -562,64 +712,64 @@ msgstr ""
 
 #: .\BookstoreApp\models.py:45
 msgid "Unsupported file extension."
-msgstr ""
+msgstr "امتداد الملف غير معتمد."
 
 #: .\BookstoreApp\models.py:114
 msgid "SKU code:"
-msgstr ""
+msgstr "رمز SKU:"
 
 #: .\BookstoreApp\models.py:114
 msgid "Enter the SKU (Stock keeping Unit) code, for that inventory"
-msgstr ""
+msgstr "أدخل رمز SKU (وحدة حفظ المخزون) لهذا المخزون"
 
 #: .\BookstoreApp\models.py:115
 msgid "Inventory name:"
-msgstr ""
+msgstr "اسم المخزون:"
 
 #: .\BookstoreApp\models.py:115
 msgid "Enter the inventory name"
-msgstr ""
+msgstr "أدخل اسم المخزون"
 
 #: .\BookstoreApp\models.py:116
 msgid "Inventory location link: "
-msgstr ""
+msgstr "رابط موقع المخزون:"
 
 #: .\BookstoreApp\models.py:116
 msgid "Enter the inventory location link"
-msgstr ""
+msgstr "أدخل رابط موقع المخزون"
 
 #: .\BookstoreApp\models.py:117
 msgid "Inventory description:"
-msgstr ""
+msgstr "وصف المخزون:"
 
 #: .\BookstoreApp\models.py:117
 msgid "Please enter the inventory description as json data"
-msgstr ""
+msgstr "الرجاء إدخال وصف المخزون كبيانات json"
 
 #: .\BookstoreApp\models.py:124
 #, python-format
 msgid "Inventory name: %(inv_name)s"
-msgstr ""
+msgstr "اسم المخزون: %(inv_name)s"
 
 #: .\BookstoreApp\models.py:172
 msgid "Book Format"
-msgstr ""
+msgstr "تنسيق الكتاب"
 
 #: .\BookstoreApp\models.py:178
 msgid "Book Inventory: "
-msgstr ""
+msgstr "جرد الكتاب:"
 
 #: .\BookstoreApp\models.py:178
 msgid "Select the book inventory"
-msgstr ""
+msgstr "حدد مخزون الكتب"
 
 #: .\BookstoreApp\models.py:191 .\BookstoreApp\models.py:197
 msgid "Show & download book sample"
-msgstr ""
+msgstr "عرض وتحميل نموذج الكتاب"
 
 #: .\BookstoreApp\models.py:200
 msgid "Display book sample"
-msgstr ""
+msgstr "عرض عينة الكتاب"
 
 #: .\BookstoreApp\models.py:206
 #, fuzzy
@@ -629,11 +779,11 @@ msgstr "الاسم الاخير"
 
 #: .\BookstoreApp\models.py:206
 msgid "Enter the image name"
-msgstr ""
+msgstr "أدخل اسم الصورة"
 
 #: .\BookstoreApp\models.py:207
 msgid "Image"
-msgstr ""
+msgstr "صورة"
 
 #: .\BookstoreApp\models.py:207
 #, fuzzy
@@ -644,11 +794,9 @@ msgstr ""
 #| "                                                  "
 msgid ""
 "\n"
-"                                                                       Browse "
-"the image.\n"
+"                                                                       Browse the image.\n"
 "\n"
-"                                                                       The "
-"image size must be width 300px and height 449px.\n"
+"                                                                       The image size must be width 300px and height 449px.\n"
 "\n"
 "                                                                       "
 msgstr ""
@@ -658,27 +806,27 @@ msgstr ""
 
 #: .\BookstoreApp\models.py:211
 msgid "Book: "
-msgstr ""
+msgstr "كتاب:"
 
 #: .\BookstoreApp\models.py:211 .\BookstoreApp\models.py:240
 msgid "Select the book"
-msgstr ""
+msgstr "حدد الكتاب"
 
 #: .\BookstoreApp\models.py:238
 msgid "Video as Link"
-msgstr ""
+msgstr "الفيديو كرابط"
 
 #: .\BookstoreApp\models.py:238
 msgid "Video upload"
-msgstr ""
+msgstr "تحميل الفيديو"
 
 #: .\BookstoreApp\models.py:239
 msgid "Chose the boom media type, that  you want to add"
-msgstr ""
+msgstr "اختر نوع وسائط الازدهار الذي تريد إضافته"
 
 #: .\BookstoreApp\models.py:240
 msgid "Book"
-msgstr ""
+msgstr "كتاب"
 
 #: .\BookstoreApp\models.py:241
 #, fuzzy
@@ -689,19 +837,17 @@ msgstr ""
 #| "                                                  "
 msgid ""
 "\n"
-"                                                                   Browse "
-"the video.\n"
+"                                                                   Browse the video.\n"
 "\n"
-"                                                                   The video "
-"extension must be one of the following (mp4, wmv, flv)."
+"                                                                   The video extension must be one of the following (mp4, wmv, flv)."
 msgstr ""
-"\n"
+"يجب أن يكون الامتداد واحدًا مما يلي (mp4، wmv، flv).\n"
 "كلمة السر اللحظية هذه غير صحيحة.\n"
 "اعد الموحاولة"
 
 #: .\BookstoreApp\models.py:244
 msgid "Video URL"
-msgstr ""
+msgstr "عنوان URL للفيديو"
 
 #: .\BookstoreApp\models.py:244
 #, fuzzy
@@ -711,66 +857,68 @@ msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى �
 
 #: .\BookstoreApp\models.py:245
 msgid "Book file"
-msgstr ""
+msgstr "ملف الكتاب"
 
 #: .\BookstoreApp\models.py:245
 msgid "Browse any file"
-msgstr ""
+msgstr "تصفح أي ملف"
 
 #: .\BookstoreApp\models.py:259
 msgid ""
-"At least one media type (video link, video file, or file) should be selected."
-msgstr ""
+"At least one media type (video link, video file, or file) should be "
+"selected."
+msgstr "يجب تحديد نوع وسائط واحد على الأقل (رابط فيديو أو ملف فيديو أو ملف)."
 
 #: .\BookstoreApp\models.py:261 .\BookstoreApp\models.py:264
 #: .\BookstoreApp\models.py:267 .\BookstoreApp\models.py:270
 #, python-format
 msgid "Invalid file type \"%(type)s\"."
-msgstr ""
+msgstr "نوع الملف غير صالح \"%(type)s\""
 
 #: .\BookstoreApp\models.py:261
 msgid "You should select the correct file type, before uploading it (File)."
-msgstr ""
+msgstr "يجب عليك تحديد نوع الملف الصحيح قبل تحميله (ملف)."
 
 #: .\BookstoreApp\models.py:264
 msgid ""
 "You should select the correct file type, before uploading it (Video upload)."
-msgstr ""
+msgstr "يجب عليك تحديد نوع الملف الصحيح قبل تحميله (تحميل الفيديو)."
 
 #: .\BookstoreApp\models.py:267
 msgid ""
-"You should select the correct file type, before uploading it (Video as Link)."
-msgstr ""
+"You should select the correct file type, before uploading it (Video as "
+"Link)."
+msgstr "يجب عليك تحديد نوع الملف الصحيح قبل تحميله (الفيديو كرابط)."
 
 #: .\BookstoreApp\models.py:270
 msgid ""
 "If you select the \"All\" choice from Book media type, you should fill all "
 "the below fields"
-msgstr ""
+msgstr "الحقول أدناه"
 
 #: .\BookstoreApp\models.py:278 .\BookstoreApp\models.py:284
 msgid "Show & download book file"
-msgstr ""
+msgstr "عرض وتحميل ملف الكتاب"
 
 #: .\BookstoreApp\models.py:287
 msgid "Display book file"
-msgstr ""
+msgstr "عرض ملف الكتاب"
 
 #: .\BookstoreApp\models.py:294 .\BookstoreApp\models.py:300
 msgid "Show & download book video"
-msgstr ""
+msgstr "عرض وتحميل فيديو الكتاب"
 
 #: .\BookstoreApp\models.py:303
 msgid "Display book video"
-msgstr ""
+msgstr "عرض فيديو الكتاب"
 
 #: .\BookstoreApp\templates\admin_templates\books_list.html:12
 msgid "Add books from sheet"
-msgstr ""
+msgstr "إضافة كتب من الورقة"
 
 #: .\BookstoreApp\templates\app_templates\about_us.html:19
 msgid "About Us"
-msgstr ""
+msgstr "معلومات عنا"
 
 #: .\BookstoreApp\templates\app_templates\pagination.html:9
 msgid "Previous"
@@ -780,375 +928,619 @@ msgstr "السابق"
 msgid "Next"
 msgstr "التالى"
 
-#: .\BookstoreApp\templates\base.html:1206
-#: .\BookstoreApp\templates\base.html:1295
-#: .\BookstoreApp\templates\base.html:3312
-#: .\BookstoreApp\templates\base_arabic.html:1207
-#: .\BookstoreApp\templates\base_arabic.html:1296
-#: .\BookstoreApp\templates\base_arabic.html:3319
+#: .\BookstoreApp\templates\base.html:1209
+#: .\BookstoreApp\templates\base.html:1298
+#: .\BookstoreApp\templates\base.html:3315
+#: .\BookstoreApp\templates\base_arabic.html:1208
+#: .\BookstoreApp\templates\base_arabic.html:1297
+#: .\BookstoreApp\templates\base_arabic.html:3320
 msgid "Language"
-msgstr ""
+msgstr "لغة"
 
-#: .\BookstoreApp\templates\resuable-templates\tool-tip.html:10
-msgid "{{tool_tip_message}}"
-msgstr ""
+#: .\BookstoreApp\templates\reusable_templates\modal_popup.html:28
+msgid "Close"
+msgstr "يغلق"
 
-#: .\BookstoreApp\views.py:198 .\BookstoreApp\views.py:318 .\Users\views.py:133
-#: .\Users\views.py:305
+#: .\BookstoreApp\views.py:198 .\BookstoreApp\views.py:321
+#: .\Users\views.py:133 .\Users\views.py:679
 msgid "Page not found"
-msgstr ""
+msgstr "لم يتم العثور على الصفحة"
 
-#: .\Bookstore\settings.py:214 .\Bookstore\settings.py:234
+#: .\Bookstore\settings.py:232 .\Bookstore\settings.py:252
 msgid "English"
-msgstr ""
+msgstr "إنجليزي"
 
-#: .\Bookstore\settings.py:391
+#: .\Bookstore\settings.py:381
+msgid "Welcome to the Bookstore admin panel"
+msgstr "مرحبًا بك في لوحة إدارة المكتبة"
+
+#: .\Bookstore\settings.py:412
 msgid "View Site"
-msgstr ""
+msgstr "عرض الموقع"
 
-#: .\Users\forms.py:30 .\Users\forms.py:286 .\Users\models.py:360
+#: .\Users\forms.py:33 .\Users\forms.py:294 .\Users\models.py:683
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
-#: .\Users\forms.py:30 .\Users\forms.py:286
+#: .\Users\forms.py:33 .\Users\forms.py:294
 msgid "Enter a valid e-mail address.\\nThe e-mail has max character of 150.\\n"
 msgstr ""
-"أدخل عنوان بريد إلكتروني صالح. \\n\n"
+"أدخل عنوان بريد إلكتروني صالح.\\nالحد الأقصى لعدد الأحرف في البريد الإلكتروني هو 150 حرفًا.\\nأدخل عنوان بريد إلكتروني صالح. \\n\n"
 "البريد الإلكتروني له حرف 150 كحد أقصى. \\n"
 
-#: .\Users\forms.py:31 .\Users\forms.py:256
+#: .\Users\forms.py:34 .\Users\forms.py:264 .\Users\models.py:643
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: .\Users\forms.py:31 .\Users\forms.py:256
-msgid ""
-"Required 150 characters or fewer.\\nLetters, digits and @/./+/-/_ only.\\n"
+#: .\Users\forms.py:34 .\Users\forms.py:264
+msgid "Required 150 characters or fewer.\\nLetters, digits and @/./+/-/_ only.\\n"
 msgstr ""
-"مطلوب 150 حرف أو أقل. \\n\n"
+"مطلوب 150 حرفًا أو أقل.\\nأحرف وأرقام و@/./+/-/_ فقط.\\nمطلوب 150 حرف أو أقل. \\n\n"
 "حروف وارقام و @/.// -/_ فقط. \\n"
 
-#: .\Users\forms.py:32 .\Users\forms.py:246
+#: .\Users\forms.py:35 .\Users\forms.py:254
 msgid "First name"
 msgstr "الاسم الأوّل"
 
-#: .\Users\forms.py:32 .\Users\forms.py:246
+#: .\Users\forms.py:35 .\Users\forms.py:254
 msgid ""
 "Enter your first name, the first name must be less than 150 characters.\\n"
 msgstr "أدخل اسمك الأول، يجب أن يكون الاسم الأول أقل من 150 حرفًا. \\n"
 
-#: .\Users\forms.py:33 .\Users\forms.py:247
+#: .\Users\forms.py:36 .\Users\forms.py:255
 msgid "Middle name"
 msgstr "اسمك الاوسط"
 
-#: .\Users\forms.py:33 .\Users\forms.py:247
+#: .\Users\forms.py:36 .\Users\forms.py:255
 msgid ""
 "Enter your middle/father name, the middle/father name must be less than 150 "
 "characters.\\n"
 msgstr "أدخل اسمك الأوسط/الأب، يجب أن يكون اسم الوسط/الأب أقل من 150 حرفًا. \\n"
 
-#: .\Users\forms.py:34 .\Users\forms.py:248
+#: .\Users\forms.py:37 .\Users\forms.py:256
 msgid "Last name"
 msgstr "الاسم الاخير"
 
-#: .\Users\forms.py:34 .\Users\forms.py:248
+#: .\Users\forms.py:37 .\Users\forms.py:256
 msgid ""
 "Enter your last/family name, the last/family name must be less than 150 "
 "characters.\\n"
 msgstr ""
-"أدخل اسم عائلتك/الأخير، يجب أن يكون اسم العائلة, يجب ان يكون أقل من 150 "
-"حرفًا. \\n"
+"الشخصيات.\\nأدخل اسم عائلتك/الأخير، يجب أن يكون اسم العائلة, يجب ان يكون أقل"
+" من 150 حرفًا. \\n"
 
-#: .\Users\forms.py:35 .\Users\forms.py:314
+#: .\Users\forms.py:38 .\Users\forms.py:322
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
-#: .\Users\forms.py:35 .\Users\forms.py:314
+#: .\Users\forms.py:38 .\Users\forms.py:322
 msgid ""
 "Enter your phone number.\\nThe phone number must start with your country "
 "code.\\n"
 msgstr ""
-"أدخل رقم هاتفك. \\n\n"
+"الكود.\\nأدخل رقم هاتفك. \\n\n"
 "يجب أن يبدأ رقم الهاتف برمز بلدك. \\n"
 
-#: .\Users\forms.py:36 .\Users\forms.py:155 .\Users\forms.py:223
+#: .\Users\forms.py:39 .\Users\forms.py:157 .\Users\forms.py:231
 #: .\Users\templates\verify_account_using_password.html:87
 msgid "Password"
 msgstr "كلمة السّر"
 
-#: .\Users\forms.py:36 .\Users\forms.py:223 .\Users\forms.py:242
+#: .\Users\forms.py:39 .\Users\forms.py:231 .\Users\forms.py:250
 msgid ""
-"Your password can’t be too similar to your other personal information."
-"\\nYour password must contain at least 8 characters.\\nYour password can’t "
-"be a commonly used password.\\nYour password can’t be entirely numeric.\\n"
+"Your password can’t be too similar to your other personal "
+"information.\\nYour password must contain at least 8 characters.\\nYour "
+"password can’t be a commonly used password.\\nYour password can’t be "
+"entirely numeric.\\n"
 msgstr ""
-"لا يمكن أن تكون كلمة المرور الخاصة بك مشابهة جدًا لمعلوماتك الشخصية الأخرى. "
-"\\n\n"
+"أن تكون كلمة مرور شائعة الاستخدام.\\nلا يمكن أن تكون كلمة المرور رقمية بالكامل.\\nلا يمكن أن تكون كلمة المرور الخاصة بك مشابهة جدًا لمعلوماتك الشخصية الأخرى. \\n\n"
 "يجب أن تحتوي كلمة المرور الخاصة بك على 8 أحرف على الأقل. \\n\n"
 "لا يمكن أن تكون كلمة المرور الخاصة بك كلمة مرور شائعة الاستخدام. \\n\n"
 "كلمة السر الخاصة بك لا يمكن أن تكون رقمية تماما. \\n"
 
-#: .\Users\forms.py:37 .\Users\forms.py:224
+#: .\Users\forms.py:40 .\Users\forms.py:232
 msgid "Confirm Password"
 msgstr "تأكيد كلمة  السر"
 
-#: .\Users\forms.py:37 .\Users\forms.py:224
+#: .\Users\forms.py:40 .\Users\forms.py:232
 msgid "Enter the same password as before, for verification.\\n"
 msgstr "أدخل نفس كلمة السر السابقة، للتحقق. \\n"
 
-#: .\Users\forms.py:38
+#: .\Users\forms.py:41 .\Users\forms.py:368
 msgid "Yes, i want"
 msgstr "نعم, ارغب"
 
-#: .\Users\forms.py:38
+#: .\Users\forms.py:41 .\Users\forms.py:368
 msgid "No, thanks"
 msgstr "لا, شكراً"
 
-#: .\Users\forms.py:63 .\Users\forms.py:273
+#: .\Users\forms.py:66 .\Users\forms.py:281
 #, python-format
 msgid ""
 "The username is not valid, because it's contain not allowed special "
 "character (%(not_allowed_char)s)"
 msgstr ""
-"اسم المستخدم غير صالح، لأنه يحتوي على رموز خاصة غير مسموح بها "
-"(%(not_allowed_char)s)"
+"الحرف (%(not_allowed_char)s)اسم المستخدم غير صالح، لأنه يحتوي على رموز خاصة "
+"غير مسموح بها (%(not_allowed_char)s)"
 
-#: .\Users\forms.py:66 .\Users\forms.py:276
+#: .\Users\forms.py:69 .\Users\forms.py:284
 msgid "This username is already exists"
 msgstr "اسم المستخدم هذا موجود بالفعل"
 
-#: .\Users\forms.py:72
+#: .\Users\forms.py:75
 msgid "Please enter your first name, it's important."
 msgstr "من فضلك أدخل اسمك الأول، إنه مهم."
 
-#: .\Users\forms.py:78
+#: .\Users\forms.py:81
 msgid "Please enter your middle name, it's important."
 msgstr "من فضلك أدخل اسمك الأوسط، إنه مهم."
 
-#: .\Users\forms.py:84
+#: .\Users\forms.py:87
 msgid "Please enter your last name, it's important."
 msgstr "من فضلك أدخل اسمك الأخير، إنه مهم."
 
-#: .\Users\forms.py:93 .\Users\forms.py:96 .\Users\forms.py:295
-#: .\Users\forms.py:298
+#: .\Users\forms.py:96 .\Users\forms.py:99 .\Users\forms.py:303
+#: .\Users\forms.py:306
 msgid "This email is already exists"
 msgstr "هذا البريد مستخدم بالفعل"
 
-#: .\Users\forms.py:98 .\Users\forms.py:300
+#: .\Users\forms.py:101 .\Users\forms.py:308
 msgid "The email is not valid"
 msgstr "البريد الإلكتروني غير صالح"
 
-#: .\Users\forms.py:102 .\Users\forms.py:304
+#: .\Users\forms.py:105 .\Users\forms.py:312
 msgid "Please enter your email, it's important."
 msgstr "من فضلك أدخل بريدك الإلكتروني، إنه مهم."
 
-#: .\Users\forms.py:109 .\Users\forms.py:321
+#: .\Users\forms.py:112 .\Users\forms.py:329
 msgid "This phone number is already exists"
 msgstr "رقم الهاتف هذا موجود بالفعل"
 
-#: .\Users\forms.py:112 .\Users\forms.py:324
+#: .\Users\forms.py:115 .\Users\forms.py:332
 msgid "Please enter your phone number, it's important."
 msgstr "من فضلك أدخل رقم هاتفك، إنه مهم."
 
-#: .\Users\forms.py:118
+#: .\Users\forms.py:120
 msgid "You must agree to our policy to register."
-msgstr ""
+msgstr "يجب عليك الموافقة على سياستنا للتسجيل."
 
-#: .\Users\forms.py:129
+#: .\Users\forms.py:131
 msgid "Please enter your password, it's important"
 msgstr "من فضلك أدخل كلمة السر الخاصة بك، فمن المهم."
 
-#: .\Users\forms.py:131
+#: .\Users\forms.py:133
 msgid "Your password must not contain any personal information"
 msgstr "يجب ألا تحتوي كلمة المرور الخاصة بك على أي معلومات شخصية."
 
-#: .\Users\forms.py:133
+#: .\Users\forms.py:135
 msgid ""
 "Your password must contain at least one uppercase letter, one lowercase "
 "letter, one number, and one special character"
 msgstr ""
-"يجب أن تحتوي كلمة المرور الخاصة بك على حرف كبير واحد على الأقل وحرف صغير "
-"ورقم واحد وحرف خاص واحد."
+"حرف ورقم واحد وحرف خاص واحديجب أن تحتوي كلمة المرور الخاصة بك على حرف كبير "
+"واحد على الأقل وحرف صغير ورقم واحد وحرف خاص واحد."
 
-#: .\Users\forms.py:135
+#: .\Users\forms.py:137
 msgid "Your password must contain at least 8 characters"
 msgstr "يجب أن تحتوي كلمة المرور الخاصة بك على 8 أحرف على الأقل."
 
-#: .\Users\forms.py:148 .\Users\forms.py:230
+#: .\Users\forms.py:150 .\Users\forms.py:238
 msgid "The two password dose not matches"
 msgstr "كلمة المرور لا تتطابق"
 
-#: .\Users\forms.py:154
+#: .\Users\forms.py:156
 msgid "Username or Email"
 msgstr "اسم المستخدم او البريد الالكترونى:"
 
-#: .\Users\forms.py:154
+#: .\Users\forms.py:156
 msgid "Enter your username or your email"
 msgstr "ادخل اسم المستخدم او البريد الالكترونى:"
 
-#: .\Users\forms.py:155
+#: .\Users\forms.py:157
 msgid "Enter your account password"
 msgstr "أدخل كلمة مرور حسابك"
 
-#: .\Users\forms.py:160
+#: .\Users\forms.py:162
 #, python-format
 msgid ""
 "\n"
 "                          Username/E-mail is not correct.\n"
-"                          Please enter a correct %(username)s or E-mail and "
-"password.\n"
+"                          Please enter a correct %(username)s or E-mail and password.\n"
 "                          Note that both fields are case-sensitive.\"\n"
 "                          "
 msgstr ""
 "\n"
 "اسم المستخدم او البريد الالكترونى او كلمة السر غير صحيحة\n"
 "رجائاً ادخل اسم المستخدم او البريد الالكترونى و كلمة السر صحيحين\n"
-"اذا كان اسم المستخدم او كلمة السر مكتوب بللغة الانجليزية يرجع مؤاعات الحروف "
-"الكبير و الصغير فلى هذه اللغة"
+"اذا كان اسم المستخدم او كلمة السر مكتوب بللغة الانجليزية يرجع مؤاعات الحروف الكبير و الصغير فلى هذه اللغة"
 
-#: .\Users\forms.py:166
+#: .\Users\forms.py:168
 msgid "This account is inactive."
-msgstr ""
+msgstr "هذا الحساب غير نشط."
 
-#: .\Users\forms.py:241
+#: .\Users\forms.py:249
 msgid "Old Password"
 msgstr "كلمة السّر القديمة"
 
-#: .\Users\forms.py:242
+#: .\Users\forms.py:250
 #, fuzzy
 #| msgid "Forget password"
 msgid "New password"
 msgstr "نسيت كلمة السر"
 
-#: .\Users\forms.py:243
+#: .\Users\forms.py:251
 #, fuzzy
 #| msgid "Email confirmation"
 msgid "New password confirmation"
 msgstr "تفعيل البريد الالكترونى"
 
-#: .\Users\models.py:73 .\Users\models.py:97 .\Users\models.py:135
+#: .\Users\forms.py:369
+msgid "Make as Default"
+msgstr "جعل كافتراضي"
+
+#: .\Users\forms.py:373
+msgid "Additional instructions"
+msgstr "تعليمات إضافية"
+
+#: .\Users\forms.py:445
+#, python-format
+msgid ""
+"'%(phone_number)s' is not a valid phone number for the selected country."
+msgstr "إن '%(phone_number)s' ليس رقم هاتف صالحًا للبلد المحدد."
+
+#: .\Users\forms.py:449
+#, python-format
+msgid ""
+"\n"
+"                    Phone number prefix +%(prefix_entered)s does not match the selected country (expected +%(country_prefix)s).\n"
+"                    "
+msgstr ""
+"\n"
+"مقدمة رقم الهاتف (%(prefix_entered)s) لا تتطابق مع الدولة المختارة (%(country_prefix)s)."
+
+#: .\Users\forms.py:474
+#, python-format
+msgid ""
+"The postal code you entered (%(postal_code)s) does not belong to the "
+"selected locality"
+msgstr "المنطقة المختارة"
+
+#: .\Users\models.py:73 .\Users\models.py:97 .\Users\models.py:133
 msgid "[CLIENT NAME]"
 msgstr "[أسم العميل]"
 
-#: .\Users\models.py:75 .\Users\models.py:99 .\Users\models.py:137
+#: .\Users\models.py:75 .\Users\models.py:99 .\Users\models.py:135
 msgid "[OTP CODE]"
 msgstr "[كلمة سر لحظية]"
 
-#: .\Users\models.py:251
+#: .\Users\models.py:240 .\Users\views.py:143 .\Users\views.py:298
+#: .\Users\views.py:692 .\Users\views.py:789 .\Users\views.py:952
+#: .\Users\views.py:1003 .\Users\views.py:1056 .\Users\views.py:1111
+msgid "Home"
+msgstr "الرئيسية"
+
+#: .\Users\models.py:241
+msgid "Organization"
+msgstr "منظمة"
+
+#: .\Users\models.py:247
+msgid "Select the user on which you want to append this address."
+msgstr "حدد المستخدم الذي تريد إلحاق هذا العنوان به."
+
+#: .\Users\models.py:250
+msgid ""
+"Enter the full name of the person receiving the package (e.g., Jane Doe).\\n\n"
+"                         This field is required.\\n"
+msgstr ""
+"هذا الحقل مطلوب.\\nأدخل الاسم الكامل للشخص الذي سيتسلم الطرد (مثلاً: سارة أحمد).\n"
+"\n"
+"هذا الحقل مطلوب."
+
+#: .\Users\models.py:252
+msgid ""
+"Enter the full name of the person receiving the package (e.g., Jane Doe)."
+msgstr "أدخل الاسم الكامل للشخص الذي سيتسلم الطرد (مثلاً: سارة أحمد)."
+
+#: .\Users\models.py:255
+msgid ""
+"Include your phone_number.\\n\n"
+"                         We’ll only call if there’s an issue with your delivery.\\n\n"
+"                         This field is required.\\n\n"
+"                         "
+msgstr ""
+"يرجى إدراج رقم هاتفك.\n"
+"\n"
+"لن نتصل بك إلا في حال وجود مشكلة في التوصيل.\n"
+"\n"
+"هذا الحقل مطلوب."
+
+#: .\Users\models.py:259
+msgid ""
+"Include your area code. We’ll only call if there’s an issue with your "
+"delivery."
+msgstr "توصيل."
+
+#: .\Users\models.py:262
+msgid ""
+"Help us find you: Is this a Residential (Home) or Commercial (Business) address?\\n\n"
+"                         This Field is required.\\n"
+msgstr "هذا الحقل مطلوب.\\n"
+
+#: .\Users\models.py:264
+msgid ""
+"Help us find you: Is this a Residential (Home) or Commercial (Business) "
+"address?"
+msgstr "عنوان؟"
+
+#: .\Users\models.py:267
+msgid ""
+"Enter your house number and street name (e.g., 123 Maple St).\\n\n"
+"                         You can also use this for P.O. boxes.\\n\n"
+"                         \\nThis field is required.\\n"
+msgstr "\\nهذا الحقل مطلوب.\\n"
+
+#: .\Users\models.py:270
+msgid ""
+"Enter your house number and street name (e.g., 123 Maple St). You can also "
+"use this for P.O. boxes."
+msgstr "استخدم هذا لـ P.O. صناديق."
+
+#: .\Users\models.py:273
+msgid ""
+"Use this line for your apartment, suite, unit, or building number (e.g., Apt 4B, Ste 200).\\n\n"
+"                         This Field is optional.\\n"
+msgstr "هذا الحقل اختياري.\\n"
+
+#: .\Users\models.py:275
+msgid ""
+"Use this line for your apartment, suite, unit, or building number (e.g., Apt"
+" 4B, Ste 200)."
+msgstr "4 ب، ست 200)."
+
+#: .\Users\models.py:278 .\Users\models.py:283
+msgid ""
+"Select the destination country to update available provinces or states.\\n\n"
+"                         This Field is required.\\n"
+msgstr "هذا الحقل مطلوب.\\n"
+
+#: .\Users\models.py:280 .\Users\models.py:285
+msgid ""
+"Select the destination country to update available provinces or states."
+msgstr "حدد بلد الوجهة لتحديث المقاطعات أو الولايات المتاحة."
+
+#: .\Users\models.py:288
+msgid ""
+"Select your State, Province, or Region.\\n\n"
+"                         This field is required.\\n"
+msgstr "هذا الحقل مطلوب.\\n"
+
+#: .\Users\models.py:290
+msgid "Select your State, Province, or Region."
+msgstr "حدد ولايتك أو مقاطعتك أو منطقتك."
+
+#: .\Users\models.py:293
+msgid ""
+"Enter your City or Town.\\n\n"
+"                         This field is required"
+msgstr "هذه الخانة مطلوبه"
+
+#: .\Users\models.py:295
+msgid "Enter your City or Town."
+msgstr "أدخل مدينتك أو بلدتك."
+
+#: .\Users\models.py:298
+msgid ""
+"Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA).\\n\n"
+"                         This field is required.\\n"
+msgstr "هذا الحقل مطلوب.\\n"
+
+#: .\Users\models.py:300
+msgid "Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA)."
+msgstr ""
+"أدخل الرمز البريدي أو الرمز البريدي الخاص بك (على سبيل المثال، 90210 أو SW1A"
+" 1AA)."
+
+#: .\Users\models.py:303
+msgid "Set this as your primary address for future orders.\\n"
+msgstr "قم بتعيين هذا كعنوانك الأساسي للطلبات المستقبلية.\\n"
+
+#: .\Users\models.py:304
+msgid "Set this as your primary address for future orders."
+msgstr "قم بتعيين هذا كعنوانك الأساسي للطلبات المستقبلية."
+
+#: .\Users\models.py:307
+msgid ""
+"Provide specific delivery instructions, such as a gate code, hidden "
+"entrance, or where to leave the package if you’re not home.\\n"
+msgstr "المدخل، أو مكان ترك الطرد إذا لم تكن بالمنزل.\\n"
+
+#: .\Users\models.py:308
+msgid ""
+"Provide specific delivery instructions, such as a gate code, hidden "
+"entrance, or where to leave the package if you’re not home."
+msgstr "المدخل، أو مكان ترك الطرد إذا لم تكن في المنزل."
+
+#: .\Users\models.py:321
 msgid "Male"
 msgstr "ذكر"
 
-#: .\Users\models.py:251
+#: .\Users\models.py:321
 msgid "Female"
 msgstr "أنثى"
 
-#: .\Users\models.py:261
+#: .\Users\models.py:331
 msgid "Gender"
 msgstr "النوع"
 
-#: .\Users\models.py:261
+#: .\Users\models.py:331
 msgid "Select your gender"
-msgstr ""
+msgstr "اختر جنسك"
 
-#: .\Users\models.py:325
+#: .\Users\models.py:605 .\Users\models.py:645
+msgid "Backup phone"
+msgstr "هاتف احتياطي"
+
+#: .\Users\models.py:605
+#, fuzzy
+#| msgid "Change your name"
+msgid "Enter your backup phone number"
+msgstr "عدل أسمك"
+
+#: .\Users\models.py:616
 msgid "Default address"
-msgstr ""
+msgstr "العنوان الافتراضي"
 
-#: .\Users\models.py:325
+#: .\Users\models.py:616 .\Users\models.py:656
 msgid "Do you want to make this address as default?"
-msgstr ""
+msgstr "هل تريد جعل هذا العنوان كافتراضي؟"
 
-#: .\Users\models.py:346
+#: .\Users\models.py:643
+msgid "Select the user for this address"
+msgstr "اختار مستخدم لهذا العنوان"
+
+#: .\Users\models.py:644
+msgid "Recipient name"
+msgstr "أسم المستقبل"
+
+#: .\Users\models.py:646
+msgid "Address type"
+msgstr "نوع العنوان"
+
+#: .\Users\models.py:647
+msgid "Address line 1"
+msgstr "العنوان سطر 1"
+
+#: .\Users\models.py:648
+msgid "Address line 2"
+msgstr "سطر العنوان 2"
+
+#: .\Users\models.py:650
+msgid "Admin Area"
+msgstr "المنطقة الادارية"
+
+#: .\Users\models.py:651
+msgid "Locality"
+msgstr "محلية"
+
+#: .\Users\models.py:652
+#| msgid "OTP code"
+msgid "Postal code"
+msgstr "كود البريد"
+
+#: .\Users\models.py:653
+msgid "Latitude"
+msgstr "خط العرض"
+
+#: .\Users\models.py:653
+msgid "Enter the latitude"
+msgstr "أدخل خط العرض"
+
+#: .\Users\models.py:654
+msgid "Longitude"
+msgstr "خط الطول"
+
+#: .\Users\models.py:654
+msgid "Enter the longitude"
+msgstr "أدخل خط الطول"
+
+#: .\Users\models.py:655
+#, fuzzy
+#| msgid "Email confirmation"
+msgid "Additional Information"
+msgstr "تفعيل البريد الالكترونى"
+
+#: .\Users\models.py:669
 msgid "OTP code"
 msgstr "كلمة سر لحظية"
 
-#: .\Users\models.py:347
+#: .\Users\models.py:670
 msgid "OTP valid until"
 msgstr "كلمة سر لحظية صالحة إلى"
 
-#: .\Users\models.py:348
+#: .\Users\models.py:671
 msgid "OTP expiration interval"
 msgstr "مدة صلاحية كلمة السر اللحظية"
 
-#: .\Users\models.py:348
+#: .\Users\models.py:671
 msgid "The OTP expiration interval is in minutes"
 msgstr "مدة صلاحية كلمة السر اللحظية تقاص بل دقائق"
 
-#: .\Users\models.py:350
+#: .\Users\models.py:673
 msgid "Email verification"
 msgstr "التحقق من البريد الألكترونى"
 
-#: .\Users\models.py:351
+#: .\Users\models.py:674
 msgid "Phone number verification"
 msgstr "التحقق من رقم الهاتف"
 
-#: .\Users\models.py:352
+#: .\Users\models.py:675
 msgid "Forget password verification"
 msgstr "التحقق لكلمة السر المنسية"
 
-#: .\Users\models.py:353
+#: .\Users\models.py:676
 msgid "Authentication"
 msgstr "لتسجيل الدخول"
 
-#: .\Users\models.py:355
+#: .\Users\models.py:678
 msgid "OTP verification type"
 msgstr "الغرض من كلمة السر اللحظية"
 
-#: .\Users\models.py:356
+#: .\Users\models.py:679
 msgid "User"
 msgstr "المستخدم"
 
-#: .\Users\models.py:357
+#: .\Users\models.py:680
 msgid "Message OTP sent to user"
 msgstr "الرسالة المرسلة المحتوية على كلمة السر اللحظية"
 
-#: .\Users\models.py:358
+#: .\Users\models.py:681
 msgid "OTP message sent at"
 msgstr "الرسالة المحتوية على كلمة السر اللحظية مرسلة فى تمام"
 
-#: .\Users\models.py:361
+#: .\Users\models.py:684
 msgid "Phone SMS"
 msgstr "عبر الرسائل القصيرة على الهاتف"
 
-#: .\Users\models.py:363
+#: .\Users\models.py:686
 msgid "OTP message sent via"
 msgstr "الرسالة المحتوية على كلمة السر اللحظية مرسله عبر"
 
-#: .\Users\models.py:364
+#: .\Users\models.py:687
 msgid "OTP verified at"
 msgstr "تم التحقق باستخدام كلمة سر لحظية فى تمام"
 
-#: .\Users\models.py:366
+#: .\Users\models.py:689
 msgid "Confirmed"
 msgstr "تم التحقق"
 
-#: .\Users\models.py:367
+#: .\Users\models.py:690
 msgid "On hold"
 msgstr "فى انتظار التحقق"
 
-#: .\Users\models.py:368
+#: .\Users\models.py:691
 msgid "Cancelled"
 msgstr "ملغاه"
 
-#: .\Users\models.py:369
+#: .\Users\models.py:692
 msgid "Expired"
 msgstr "منتهى الصلاحية"
 
-#: .\Users\models.py:370
+#: .\Users\models.py:693
 msgid "Error occurred during otp verification process (Invalid session error)"
-msgstr ""
+msgstr "حدث خطأ أثناء عملية التحقق من OTP (خطأ جلسة غير صالح)"
 
-#: .\Users\models.py:372
+#: .\Users\models.py:695
 msgid "OTP status"
 msgstr "حالة كلمة السر اللحظية"
 
-#: .\Users\models.py:377
+#: .\Users\models.py:700
 #, python-format
 msgid "OTP number: (%(otp)s), for user (%(user)s)"
-msgstr ""
+msgstr "رقم OTP: (%(otp)s)، للمستخدم (%(user)s)"
 
-#: .\Users\templates\access_and_security.html:12 .\Users\views.py:415
-#: .\Users\views.py:578 .\Users\views.py:629 .\Users\views.py:681
-#: .\Users\views.py:736
+#: .\Users\templates\access_and_security.html:12 .\Users\views.py:789
+#: .\Users\views.py:952 .\Users\views.py:1003 .\Users\views.py:1056
+#: .\Users\views.py:1111
 msgid "Access and security"
 msgstr "الوصول و الأمان"
 
@@ -1157,7 +1549,7 @@ msgstr "الوصول و الأمان"
 #: .\Users\templates\forget_password.html:20
 #: .\Users\templates\forget_password.html:76
 msgid "OTP Verification"
-msgstr ""
+msgstr "التحقق من OTP"
 
 #: .\Users\templates\activate_phone_number.html:87
 #: .\Users\templates\email_verification_otp.html:89
@@ -1199,24 +1591,16 @@ msgstr "ستنتهي صلاحية كلمة السر اللحظية في:"
 msgid "Confirm"
 msgstr "تحقق"
 
-#: .\Users\templates\addresses_list.html:14 .\Users\views.py:256
+#: .\Users\templates\addresses_list.html:22 .\Users\views.py:298
 msgid "My addresses"
 msgstr "عناوينى"
 
-#: .\Users\templates\addresses_list.html:63
-msgid "Apartment n."
-msgstr ""
-
-#: .\Users\templates\addresses_list.html:63
-msgid "floor"
-msgstr ""
-
-#: .\Users\templates\change_account_holder_name.html:22 .\Users\views.py:578
+#: .\Users\templates\change_account_holder_name.html:22 .\Users\views.py:952
 msgid "Change your name"
 msgstr "عدل أسمك"
 
 #: .\Users\templates\change_email.html:24
-#: .\Users\templates\change_username.html:23 .\Users\views.py:629
+#: .\Users\templates\change_username.html:23 .\Users\views.py:1003
 msgid "Change your username"
 msgstr "عدل أسم المستخدم"
 
@@ -1229,7 +1613,7 @@ msgstr "عدل أسم المستخدم"
 msgid "Change password"
 msgstr "نسيت كلمة السر"
 
-#: .\Users\templates\change_phone_number.html:23 .\Users\views.py:736
+#: .\Users\templates\change_phone_number.html:23 .\Users\views.py:1111
 #, fuzzy
 #| msgid "Change your name"
 msgid "Change your phone number"
@@ -1265,7 +1649,17 @@ msgstr "البريد الألكترونى او رقم الهاتف"
 msgid "Insert your e-mail or phone number"
 msgstr "أدخل بريدك الألكترونى او رقم هاتفك"
 
-#: .\Users\templates\user_signup.html:20 .\Users\views.py:318
+#: .\Users\templates\user_add_address.html:22
+#: .\Users\templates\user_update_address.html:25
+msgid "Required Fields"
+msgstr "الحقول المطلوبة"
+
+#: .\Users\templates\user_add_address.html:525
+#: .\Users\templates\user_update_address.html:528
+msgid "Optional Fields"
+msgstr "الحقول الاختيارية"
+
+#: .\Users\templates\user_signup.html:20 .\Users\views.py:692
 msgid "Signup"
 msgstr "افتح حساب"
 
@@ -1303,102 +1697,144 @@ msgstr "غير"
 msgid "The account is not activated"
 msgstr "الحساب غير مفعل"
 
-#: .\Users\views.py:143 .\Users\views.py:256 .\Users\views.py:318
-#: .\Users\views.py:415 .\Users\views.py:578 .\Users\views.py:629
-#: .\Users\views.py:681 .\Users\views.py:736
-msgid "Home"
-msgstr "الرئيسية"
-
 #: .\Users\views.py:143
 msgid "Login"
 msgstr "تسجيل الدخول"
 
 #: .\Users\views.py:147
 msgid "You have been successfully logged out"
-msgstr ""
+msgstr "لقد تم تسجيل الخروج بنجاح"
 
-#: .\Users\views.py:256 .\Users\views.py:415 .\Users\views.py:578
-#: .\Users\views.py:629 .\Users\views.py:681 .\Users\views.py:736
+#: .\Users\views.py:298 .\Users\views.py:789 .\Users\views.py:952
+#: .\Users\views.py:1003 .\Users\views.py:1056 .\Users\views.py:1111
 msgid "Your account"
 msgstr "حسابك"
 
-#: .\Users\views.py:342
+#: .\Users\views.py:330
+#, fuzzy
+#| msgid "Your have successfully verified your email"
+msgid "You have successfully added a new address"
+msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
+
+#: .\Users\views.py:371
+#, python-format
+msgid "You have successfully updated this address (%(address_obj)s)"
+msgstr "لقد قمت بنجاح بتحديث هذا العنوان (%(address_obj)s)"
+
+#: .\Users\views.py:373 .\Users\views.py:428
+#, python-format
+msgid ""
+"Sorry we cannot change this address (%(address_obj)s) to default, due to the"
+" following error (%(e)s)"
+msgstr "الخطأ التالي (%(e)s)"
+
+#: .\Users\views.py:426
+#, python-format
+msgid ""
+"You have successfully changed this address (%(address_obj)s) to default"
+msgstr "لقد نجحت في تغيير هذا العنوان (%(address_obj)s) إلى الوضع الافتراضي"
+
+#: .\Users\views.py:472
+#, python-format
+msgid "You have successfully removed this address (%(address)s)"
+msgstr "لقد قمت بإزالة هذا العنوان بنجاح (%(address)s)"
+
+#: .\Users\views.py:476
+#, python-format
+msgid ""
+"The this address cannot be deleted (%(address)s) due to the following error "
+"%(e)s"
+msgstr "%(ه)s"
+
+#: .\Users\views.py:537
+msgid "No country founded"
+msgstr "لم يتم تأسيس أي دولة"
+
+#: .\Users\views.py:561 .\Users\views.py:597
+msgid "No admin area founded"
+msgstr "لم يتم تأسيس منطقة إدارية"
+
+#: .\Users\views.py:565
+msgid "No admin area found for the selected country"
+msgstr "لم يتم العثور على منطقة إدارية للبلد المحدد"
+
+#: .\Users\views.py:602
+msgid "No locality found for the selected admin area"
+msgstr "لم يتم العثور على منطقة محلية لمنطقة الإدارة المحددة"
+
+#: .\Users\views.py:716
 #, python-format
 msgid ""
 "Congratulations %(user)s you have successfully created your account.\n"
 "        You account now is not active.\n"
-"        To activate it you should verify you e-mail, so we have sent to your "
-"e-mail an OTP for verification"
+"        To activate it you should verify you e-mail, so we have sent to your e-mail an OTP for verification"
 msgstr ""
-"مبروك %(user)s لقد فتحت حسابك بنجاح على موقعنا.\n"
+"أرسل OTP عبر البريد الإلكتروني للتحققمبروك %(user)s لقد فتحت حسابك بنجاح على موقعنا.\n"
 "ولاكن للأسف أنه حالياً غير مفعل.\n"
-"لتفعيل يجب التحقق من فاعلية بريدك الألكترونى, لذلك قمنا بأرسال كلمة سر لحظية "
-"عبر بريدك الألكترونى."
+"لتفعيل يجب التحقق من فاعلية بريدك الألكترونى, لذلك قمنا بأرسال كلمة سر لحظية عبر بريدك الألكترونى."
 
-#: .\Users\views.py:369
+#: .\Users\views.py:743
 msgid "Password not correct."
-msgstr ""
+msgstr "كلمة المرور غير صحيحة."
 
-#: .\Users\views.py:369
+#: .\Users\views.py:743
 msgid "Try again"
-msgstr ""
+msgstr "حاول ثانية"
 
-#: .\Users\views.py:432 .\Users\views.py:885
+#: .\Users\views.py:806 .\Users\views.py:1260
 msgid "We have successfully sent an OTP to your email"
 msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
 
-#: .\Users\views.py:436 .\Users\views.py:451
+#: .\Users\views.py:810 .\Users\views.py:825
 #, fuzzy
 #| msgid "This phone number already exists"
 msgid "The email or phone number not exists"
 msgstr "رقم الهاتف هذا موجود بالفعل"
 
-#: .\Users\views.py:445 .\Users\views.py:889 .\Users\views.py:1207
+#: .\Users\views.py:819 .\Users\views.py:1264 .\Users\views.py:1582
 #, fuzzy
 #| msgid "We have successfully sent an OTP to your email"
 msgid "We have successfully sent an OTP via SMS your phone"
 msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
 
-#: .\Users\views.py:448
+#: .\Users\views.py:822
 #, fuzzy
 #| msgid "This phone number is already exists"
 msgid "This phone number is not active, you cannot  use it"
 msgstr "رقم الهاتف هذا موجود بالفعل"
 
-#: .\Users\views.py:505
+#: .\Users\views.py:879
 msgid "Password has been changed successfully."
-msgstr ""
+msgstr "تم تغيير كلمة المرور بنجاح."
 
-#: .\Users\views.py:536
+#: .\Users\views.py:910
 msgid "Password has been changed successfully"
-msgstr ""
+msgstr "تم تغيير كلمة المرور بنجاح"
 
-#: .\Users\views.py:583 .\Users\views.py:634
+#: .\Users\views.py:957 .\Users\views.py:1008
 msgid "The name of this account holder has been changed successfully"
 msgstr "أسم صاحب الحساب تم تعديله بنجاح"
 
-#: .\Users\views.py:681
+#: .\Users\views.py:1056
 msgid "Change your email"
 msgstr "غير بريدك الألكترونى"
 
-#: .\Users\views.py:686 .\Users\views.py:741
+#: .\Users\views.py:1061 .\Users\views.py:1116
 msgid ""
 "\n"
-"                                         You have successfully changed you e-"
-"mail.\n"
-"                                         You have to verify it to make it "
-"active, so we have sent to your email an OTP\n"
+"                                         You have successfully changed you e-mail.\n"
+"                                         You have to verify it to make it active, so we have sent to your email an OTP\n"
 "                                         "
 msgstr ""
 "\n"
 "لقد قمت بتعديل بريدك الالكترونى.\n"
 "ولاكن يجب تفعيله, لذلك قمنا بأرسال كلمة سر لحظيه, لتفعيله."
 
-#: .\Users\views.py:831
+#: .\Users\views.py:1206
 msgid "Verification success, now you can change your password"
-msgstr ""
+msgstr "تم التحقق بنجاح، الآن يمكنك تغيير كلمة المرور الخاصة بك"
 
-#: .\Users\views.py:835 .\Users\views.py:959 .\Users\views.py:1152
+#: .\Users\views.py:1210 .\Users\views.py:1334 .\Users\views.py:1527
 msgid ""
 "\n"
 "                                                  Invalid OTP.\n"
@@ -1409,94 +1845,102 @@ msgstr ""
 "كلمة السر اللحظية هذه غير صحيحة.\n"
 "اعد الموحاولة"
 
-#: .\Users\views.py:851 .\Users\views.py:975 .\Users\views.py:1170
+#: .\Users\views.py:1226 .\Users\views.py:1350 .\Users\views.py:1545
 msgid "The OTP has expired"
 msgstr "أنتهت صلاحية كلمة السر اللحظية"
 
-#: .\Users\views.py:864 .\Users\views.py:988 .\Users\views.py:1185
+#: .\Users\views.py:1239 .\Users\views.py:1363 .\Users\views.py:1560
 msgid "Invalid session OTP"
 msgstr "جلسة كلمة سر لحظية غير صالحة"
 
-#: .\Users\views.py:911 .\Users\views.py:1010 .\Users\views.py:1033
+#: .\Users\views.py:1286 .\Users\views.py:1385 .\Users\views.py:1408
 msgid "We have sent a new OTP to your email."
 msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
 
-#: .\Users\views.py:914 .\Users\views.py:1248
+#: .\Users\views.py:1289 .\Users\views.py:1623
 #, fuzzy
 #| msgid "We have sent a new OTP to your email."
 msgid "We have sent a new OTP to your phone number."
 msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
 
-#: .\Users\views.py:955
+#: .\Users\views.py:1330
 msgid "Your have successfully verified your email"
 msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
 
-#: .\Users\views.py:1058
+#: .\Users\views.py:1433
 msgid "Invalid email"
 msgstr "البريد الالكترونى غير صالح"
 
-#: .\Users\views.py:1072
+#: .\Users\views.py:1447
 #, python-format
 msgid "We have sent a new OTP to your new email (%(email)s)"
-msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني الجديد (%(email)s)"
+msgstr ""
+"لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني الجديد (%(email)s)"
 
-#: .\Users\views.py:1147
+#: .\Users\views.py:1522
 #, fuzzy
 #| msgid "Your have successfully verified your email"
 msgid "Your have successfully activate your phone number"
 msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
 
-#: .\Users\views.py:1219
+#: .\Users\views.py:1594
 #, fuzzy
 #| msgid "Insert the otp sent to your email"
 msgid "We are not able to send the otp via this phone number"
 msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى بريدك الإلكتروني"
 
-#: .\Users\views.py:1284
+#: .\Users\views.py:1659
 msgid "This username already exists"
 msgstr "اسم المستخدم هذا موجود بالفعل"
 
-#: .\Users\views.py:1286
+#: .\Users\views.py:1661
 msgid "This username is available"
 msgstr "اسم المستخدم هذا متاح"
 
-#: .\Users\views.py:1296
+#: .\Users\views.py:1671
 msgid "This email already exists"
 msgstr "هذا البريد مستخدم بالفعل"
 
-#: .\Users\views.py:1298
+#: .\Users\views.py:1673
 msgid "This email is available"
 msgstr "هذا البريد الإلكتروني متاح"
 
-#: .\Users\views.py:1307
+#: .\Users\views.py:1682
 msgid "This phone number already exists"
 msgstr "رقم الهاتف هذا موجود بالفعل"
 
-#: .\Users\views.py:1309
+#: .\Users\views.py:1684
 msgid "This phone number is available"
 msgstr "رقم الهاتف هذا متاح"
 
-#: .\Users\views.py:1328 .\Users\views.py:1342
+#: .\Users\views.py:1703 .\Users\views.py:1717
 msgid ""
 "\n"
 "                                          \"Invalid image extension.\n"
-"                                          The image extension must be one of "
-"this (.jpg, .png, .jpeg).\n"
+"                                          The image extension must be one of this (.jpg, .png, .jpeg).\n"
 "                                          Try again\"\n"
 "                                          "
 msgstr ""
+"\n"
+"\"امتداد الصورة غير صالح.\n"
+"يجب أن يكون امتداد الصورة أحد الأنواع التالية: (.jpg, .png, .jpeg).\n"
+"حاول مرة أخرى.\""
 
-#: .\Users\views.py:1339
+#: .\Users\views.py:1714
 msgid "You have successfully add your profile image"
-msgstr ""
+msgstr "لقد قمت بإضافة صورة ملفك الشخصي بنجاح"
 
-#: .\Users\views.py:1356
+#: .\Users\views.py:1731
 msgid "The image has been successfully deleted"
-msgstr ""
+msgstr "تم حذف الصورة بنجاح"
 
-#: .\Users\views.py:1359
+#: .\Users\views.py:1734
 msgid "No image found to delete"
-msgstr ""
+msgstr "لم يتم العثور على صورة لحذفها"
+
+#, fuzzy
+#~ msgid "Use your name"
+#~ msgstr "اسم المستخدم"
 
 #~ msgid "Link"
 #~ msgstr "الرابط"

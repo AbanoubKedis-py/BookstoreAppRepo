@@ -1,3 +1,4 @@
+
 .container {
     display: flex;
     flex-direction: column;
@@ -447,6 +448,70 @@ input:focus ~ label {
 
 .margin-bottom-1rem {
     margin-bottom: 1rem;
+}
+
+/* Inheriting your existing variables */
+:root {
+    --primary-color: #7c3aed;
+    --error-color: #ef4444;
+    --border-color: #d1d5db;
+}
+
+.textarea-frame {
+    position: relative;
+    border-bottom: 2px solid var(--secondary-gray-1080);
+    margin-top: 25px; /* Extra space for the floating label */
+}
+
+.textarea-field {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 10px 0;
+    background: transparent;
+    font-size: 1rem;
+    resize: vertical; /* Allows user to drag height, but keeps width fixed */
+    min-height: 5rem;
+    height: 12rem;
+    font-family: inherit; /* Textareas don't inherit font by default */
+
+    line-height: 30px; /* This must match the background-size height */
+    background-image: linear-gradient(transparent 29px, var(--secondary-gray-1080) 1px);
+    background-size: 100% 30px;
+    background-attachment: local; /* Keeps lines aligned when scrolling */
+}
+
+/* Label Animation for Textarea */
+.textarea-field:focus + .label-of-signup-page,
+.textarea-field:not(:placeholder-shown) + .label-of-signup-page {
+    transform: translateY(-35px); /* Moves it higher than a standard input */
+    color: black;
+}
+
+/* Smooth transition for the label */
+.label-of-signup-page {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: black;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* The purple underline animation */
+.textarea-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: black;
+    transition: width 0.3s ease;
+}
+
+.textarea-frame:focus-within::after {
+    width: 100%;
 }
 
 

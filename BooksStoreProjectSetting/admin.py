@@ -16,7 +16,7 @@ from django.http import HttpResponseRedirect
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import get_language
-from .models import Country,Governorate,Cites, Policy, DefaultTextInWebpage, LastStavedJSON, WebSiteImages, WebsitePagesName, SupportedLanguages, AdminAreaType, AdminArea
+from .models import Country,Governorate,Cites, Policy, DefaultTextInWebpage, WebSiteImages, WebsitePagesName, SupportedLanguages, AdminAreaType, AdminArea
 from .language_json_method import create_get_update_delete_language_from_json_file
 from .admin_supplement import return_translations_fields_to_fieldsets
 from .forms import DefaultTextInWebpageForm, WebSiteImagesFrom, AdminAreaTypeForm, AdminAreaForm
@@ -154,13 +154,13 @@ class AdminAreaModelAdmin(ImportExportModelAdmin, ExportActionModelAdmin):
     fieldsets = (
         (_("Main fields"),
             {
-                "fields": ["country", "aa_type","aa_code", "aa_name", "aa_local_name", "aa_description"],
+                "fields": ["country", "aa_parent","aa_type","aa_code", "aa_name", "aa_local_name", "aa_description", "aa_postal_code_list"],
                 "description": _("Those are the main fields for this database table"),
                 "classes": ["wide"],
             } ,
         ),
     )
-    list_filter = ["aa_code", AdminAreaTypeCustomFilter]
+    list_filter = ["aa_code","aa_name", AdminAreaTypeCustomFilter]
     list_display = ["aa_code","__str__", "aa_type",]
     # show_change_form_export = False
     form = AdminAreaForm
@@ -196,8 +196,8 @@ class AdminAreaModelAdmin(ImportExportModelAdmin, ExportActionModelAdmin):
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         # This function is used with the foreignkey fields
         # i used it to filter the admin area type (aat) db objs by the aat_level to give me only the objects that has the level 1
-        if db_field.name == "aa_type":
-            kwargs["queryset"] = AdminAreaType.objects.filter(aat_level=1)
+        # if db_field.name == "aa_type":
+        #     kwargs["queryset"] = AdminAreaType.objects.filter(aat_level=1)
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
     
     
@@ -471,10 +471,10 @@ bookstore_project_setting_addresses_admin_area.register(AdminAreaType, AdminArea
 bookstore_project_setting_addresses_admin_area.register(AdminArea, AdminAreaModelAdmin)
 bookstore_project_setting_addresses_admin_area.register([Governorate, Cites], ModelAdminDeletePermissionNo)
 admin.site.register(Policy)
-admin.site.register(LastStavedJSON)
 bookstore_project_setting_addresses_admin_area.register(DefaultTextInWebpage, DefaultTextInWebpageAdmin)
 admin.site.register(SupportedLanguages, SupportedLanguageAdmin)
 admin.site.register(Country, CountryAdmin)
 bookstore_project_setting_addresses_admin_area.register(Country, CountryAdmin)
 admin.site.register(WebsitePagesName, WebsitePagesNameAdmin)
 admin.site.register(WebSiteImages, WebsiteImageAdmin)
+admin.site.register(DefaultTextInWebpage, DefaultTextInWebpageAdmin)

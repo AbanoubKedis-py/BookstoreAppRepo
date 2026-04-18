@@ -36,7 +36,7 @@
     color: #f75454;
   }
   
-  .custom-select::after {
+  html[dir="ltr"] .custom-select::after {
     content: '';
     border-width: 5px;
     border-style: solid;
@@ -48,6 +48,21 @@
     right: 10px;
     bottom: 10px;
   }
+
+  /* change the position of the menu arrow down to left with arabic */
+
+  html[dir="rtl"] .custom-select::after {
+    content: '';
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent;
+    border-top-color: #222;
+    display: inline-block;
+    border-radius: 2px;
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+  } 
   
   .custom-select .selector-options {
     list-style: none;
@@ -71,6 +86,7 @@
   }
   
   .custom-select .selector-options li {
+    font-size: 1.7rem;
     height: 35px;
     display: flex;
     align-items: center;

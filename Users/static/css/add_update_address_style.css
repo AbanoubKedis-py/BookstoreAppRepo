@@ -1,0 +1,76 @@
+.container-modal > h1 {
+    font-size: 2.5rem;
+}
+
+.input-up-frame {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-up-frame > .input-frame{
+    width: 80%;
+}
+
+.input-frame {
+    margin: 0 2rem;
+}
+
+
+.server-request-btn {
+    font-size: 1.4rem;
+    font-weight: bold;
+    /* max-width: 7rem; */
+    padding: 1rem 2rem;
+    background-color: #19110b;
+    color:#FFF;
+    cursor: pointer;
+    border-radius: 1.2rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 1px 2px 5px 3px #00000075;
+    user-select: none;
+}
+
+.server-request-btn:hover {
+    color: #FFF;
+    box-shadow: 0px 0px 3px 1px #00000075;
+}
+
+.server-request-btn:active {
+    box-shadow: 2px 6px 5px 3px #00000075;
+}
+
+.input-frame:has(.select-search-input):focus-within::after,
+.input-frame:has(.select-search-input):has(input:not(:placeholder-shown))::after {
+    width: 0%;
+}
+
+/* To remove the effect on drop down menu in the select field */
+/* not that the select field parent element must be not label */
+label {
+    z-index: 0 !important;
+}
+
+.input-frame:has(#id_is_default) {
+    align-items: flex-start;
+}
+
+#id_is_default{
+    position: relative;
+    left: 0 !important;
+    width: 20%;
+    transform: translateY(50%);
+}
+
+@media screen and (max-width:912px) {
+    .input-up-frame {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .input-frame {
+        margin-bottom: 1rem;
+    }
+}

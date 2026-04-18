@@ -4,7 +4,7 @@ from django.db.models.query import QuerySet
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.translation import gettext_lazy as _, get_language, activate
 from django.utils import timezone
-from django.utils.html import format_html
+from django.utils.decorators import method_decorator
 from django_htmx.http import HttpResponseClientRedirect
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth import authenticate, login, logout
@@ -14,7 +14,10 @@ from django.contrib.auth.views import LogoutView, LoginView, PasswordChangeView
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.hashers import check_password
 from django.views.generic import FormView, CreateView, UpdateView, ListView, DeleteView
+from django.views import View
+from django.views.decorators.cache import cache_page
 from django.conf import settings
+from django.forms.models import model_to_dict
 from datetime import datetime, timedelta
 import pyotp
 from django.contrib.auth import get_user_model
@@ -24,12 +27,12 @@ from django.core.exceptions import ValidationError
 from django.core.cache import cache
 from django.db.models import F
 from django.urls import reverse, reverse_lazy
-from .models import ExtendedUser, UserAddress
+from .models import ExtendedUser, UserAddress, Address
 from django.http import HttpRequest, HttpResponse, Http404
 from django.contrib import messages
-from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, UserAddAddressForm
+from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, AddressForm
 from .models import ExtendedUser, upload_user_profile_image, validate_image_extensions, OTPVerifications, send_otp_to_email_or_phone_when_user_ask
-from BooksStoreProjectSetting.models import WebSiteImages, DefaultTextInWebpage
+from BooksStoreProjectSetting.models import WebSiteImages, DefaultTextInWebpage, Country, AdminArea
 from BooksStoreProjectSetting.language_country_system import CountryLanguage
 from BookstoreApp.utils import get_user_ip_function
 from .utils import create_otp_with_interval
@@ -47,7 +50,7 @@ from django.views.generic.base import RedirectView, TemplateView
 
 # Functions need
     
-    
+# @method_decorator(cache_page(settings.MY_CACHE_SITE_PAGE_TIME_DICT['login'], cache="site-pages"), name="dispatch")    
 class Login(LoginView, BookstoreHome):
     template_name = "login2.html"
     authentication_form = UserAuthenticationForm
@@ -207,14 +210,37 @@ class UserProfile(DetailView, BookstoreHome):
 
 class UserAddressesList(ListView, BookstoreHome):
     template_name = "addresses_list.html"
-    model = UserAddress
+    model = Address
     context_object_name = "addresses_obj"
     object_list = []
     paginate_by = 5
     ordering = ["is_default",]
     allow_empty = True
 
-    
+    def get(self, request, *args, **kwargs):
+        # This method will be called at when the request is sent from use
+        """ In order for this to work, you should have the user_data_dict saved in cache under the user_id key, otherwise it will
+            generate an error
+        """
+        # get the user_data_dict from cache
+        user_data_dict = cache.get(str(self.request.user.user_id))
+        # check if the user_address and user_default_address keys are return a None Value, which means that they are not initialized yet cache
+        if user_data_dict["user_addresses"] is None and user_data_dict["user_default_address"] is None:
+            # get the user_addresses from the db and put them into cache when the user access the page "my addresses"
+            # this line store all the normal address from the db
+            user_data_dict["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(Address, self.request.user.user_id)
+            # this line get only the default address if exists otherwise will be None
+            default_address_obj = ExtendedUser.get_user_addresses_from_db_to_cache(Address, self.request.user.user_id, return_default=True)
+            user_data_dict["user_default_address"] = None if default_address_obj == {} else default_address_obj
+            # delete the old user_data_dict in cache
+            cache.delete(str(id))
+            # update cache use the new value
+            cache.set(str(self.request.user.user_id), user_data_dict, None)
+
+        # I used this method to call the get_queryset method to get the db object
+        self.get_queryset()
+        return super().get(request, *args, **kwargs)
+        
     def dispatch(self, request, *args, **kwargs):
         # add language system
         url_if_exists = self.apply_language_country_system(request)
@@ -247,18 +273,13 @@ class UserAddressesList(ListView, BookstoreHome):
         user_address_list = []
         # check if the user has a default address
         if user_addresses_dict["user_default_address"] is not None: user_address_list.append(user_addresses_dict["user_default_address"])
-        print("user_address_list: ", user_address_list)
-        for key in user_addresses_dict["user_addresses"].keys():
-            user_address_list.append(user_addresses_dict["user_addresses"][str(key)])
-        self.object_list = user_address_list
-        return user_address_list
-    
-    
-    def get(self, request, *args, **kwargs):
-        # This method will be called at when the request is sent from use
-        # I used this method to call the get_queryset method to get the db object
-        self.get_queryset()
-        return super(ListView, self).get(request, *args, **kwargs)
+        if user_addresses_dict["user_addresses"] != {}:
+            for key in user_addresses_dict["user_addresses"].keys():
+                user_address_list.append(user_addresses_dict["user_addresses"][str(key)])
+            self.object_list = user_address_list
+            return user_address_list
+        else:
+            return {}
     
     def get_template_names(self):
         return ["addresses_list.html",]
@@ -271,6 +292,8 @@ class UserAddressesList(ListView, BookstoreHome):
         # get the page default text
         context_data = self.get_page_default_text(context_data, "user_addresses_list")
         context_data = self.get_page_default_text(context_data, "modal_footer_btns_text")
+        context_data = self.get_page_default_text(context_data, "modal_update_address")
+        context_data = self.get_page_default_text(context_data, "modal_add_address")
         # template base direction (rtl or ltr)
         context_data = self.extend_template_variable(context_data, get_language())
         # page navigator
@@ -279,7 +302,7 @@ class UserAddressesList(ListView, BookstoreHome):
         return context_data
 
 class UserAddAddress(CreateView, BookstoreHome):
-    form_class = UserAddAddressForm
+    form_class = AddressForm
     template_name = "user_add_address.html"
     object = None
     success_url = ""
@@ -287,40 +310,114 @@ class UserAddAddress(CreateView, BookstoreHome):
     def get(self, request, *args, **kwargs):
         # if the request come from htmx
         if request.headers.get('HX-Request'):
-            return render(request, "user_add_address.html", context=self.get_context_data())
+            """important note, do not user the self.template_name, because it return the "base_arabic.html" template instead of 
+            the user_add_address template
+            Because this class inherit all functionality of the BookstoreHome, which also its template name
+            """
+            return render(request, self.get_template_names()[0], context=self.get_context_data())
         return super().get(request, *args, **kwargs)
     
     def get_template_names(self):
         return ["user_add_address.html",]
     
     def dispatch(self, request, *args, **kwargs):
-        
         url_if_exits = self.apply_language_country_system(request)
         if url_if_exits is not None:
             return redirect(url_if_exits)
         # This part commit the save function of the form and return success message
         if request.method == "POST" and self.get_form().is_valid() is True:
-            self.get_form().save(commit=True)
+            instance = self.get_form().save(commit=False)
+            instance.user = self.request.user
+            instance.save()
             messages.success(request, _("You have successfully added a new address"))
             return HttpResponse("")
         return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
         context_data = super(UserAddAddress, self).get_context_data(**kwargs)
-        context_data["test"] = "fuck you"
+        # add the language system context data
+        context_data = self.get_language_system_context_data(context_data)
+        context_data = self.get_page_default_text(context_data, "modal_update_address")
+        context_data = self.get_page_default_text(context_data, "modal_add_address")
         return context_data
-    
-    
+   
+class UserUpdateAddress(UpdateView, BookstoreHome):
+    form_class = AddressForm
+    object = None
+    template_name = "user_update_address.html"
+    success_url = "/users/"
 
+    def get_object(self):
+        return ExtendedUser.get_address_from_cache_or_db(self.request.user.user_id, self.kwargs["address_id"], Address)
+
+    def get(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        # if the request come from htmx
+        if request.headers.get('HX-Request'):
+            return render(request, self.get_template_names()[0], context=self.get_context_data())
+        return super().get(request, *args, **kwargs)
+    
+    def get_template_names(self):
+        return ["user_update_address.html",]
+    
+    def dispatch(self, request, *args, **kwargs):
+        url_if_exits = self.apply_language_country_system(request)
+        if url_if_exits is not None:
+            return redirect(url_if_exits)
+        # This part commit the save function of the form and return success message
+        if request.method == "POST" and self.get_form().is_valid() is True:
+            try:
+                instance = self.get_form().save(commit=False)
+                instance = self.update_the_data_from_form_manually(instance)
+                ExtendedUser.update_address_in_cache(instance,self.request.user.user_id)
+                messages.success(request, _("""You have successfully updated this address (%(address_obj)s)""") % {'address_obj': self.get_object().recipient_name})
+            except Exception as e:
+                messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().recipient_name, "e":e})
+                    
+            return HttpResponse("")
+        return super().dispatch(request, *args, **kwargs)
+    
+    
+    def update_the_data_from_form_manually(self, form):
+        """
+        This function will update the data given from the form manually
+        """
+        address_updated_obj = Address.objects.filter(pk=self.get_object().address_id)
+        address_updated_obj.update(recipient_name = form.recipient_name,
+            phone_number = form.phone_number,
+            country_code = form.country_code,
+            address_type = form.address_type,
+            address_line1 = form.address_line1,
+            address_line2 = form.address_line2,
+            admin_area = form.admin_area,
+            locality = form.locality,
+            postal_code = form.postal_code,
+            is_default = form.is_default,
+            metadata = form.metadata)
+        return address_updated_obj[0]
+        
+    
+    def get_context_data(self, **kwargs):
+        context_data = super().get_context_data(**kwargs)
+        # # add language system context data
+        context_data = self.get_language_system_context_data(context_data)
+        context_data = self.get_page_default_text(context_data, "modal_update_address")
+        context_data = self.get_page_default_text(context_data, "modal_add_address")
+        context_data["address_id"] = self.kwargs["address_id"]
+        return context_data
+
+
+    
+# HTMX views
 class MakeAddressAsDefault(BookstoreHome, UpdateView):
     template_name = "make_address_default.html"
-    model = UserAddress
+    model = Address
     fields = ["is_default",]
     object = None
     success_url = "/users/"
 
     def dispatch(self, request, *args, **kwargs):
-        # add language system
+        # add language systemfull_name
         url_if_exists = self.apply_language_country_system(request)
         if url_if_exists is not None:
             return redirect(url_if_exists)
@@ -328,9 +425,9 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
         if request.method == "POST":
                 try:
                     ExtendedUser.change_default_address(self.get_object(), self.request.user.user_id)
-                    messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().full_name})
+                    messages.success(request, _("""You have successfully changed this address (%(address_obj)s) to default""") % {'address_obj': self.get_object().recipient_name})
                 except Exception as e:
-                    messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().full_name, "e":e})
+                    messages.error(request, _("""Sorry we cannot change this address (%(address_obj)s) to default, due to the following error (%(e)s)""") % {'address_obj': self.get_object().recipient_name, "e":e})
                     
                 return redirect("Users:user-addresses", self.request.user.username)
             
@@ -353,46 +450,15 @@ class MakeAddressAsDefault(BookstoreHome, UpdateView):
             return render(request, "make_address_default.html", context=self.get_context_data())
         return super().get(request, *args, **kwargs)
     
-
-    def update_address_when_request_post(self):
-        # Update the address wanted to be default
-        address_obj = self.get_object()
-        address_obj.is_default = True
-        address_obj.save()
-        # get all user data from cache
-        address_data_dict = cache.get(self.request.user.user_id)
-        if address_data_dict["user_default_address"] is not None:
-            # update the old default address in db making the is_default_attr_false
-            obj = address_data_dict["user_default_address"]["address_obj"]
-            obj.is_default = False
-            obj.save()
-            try:
-                # remove the new default address form the addresses dict
-                address_data_dict["user_addresses"].pop(str(address_obj.address_id))
-            except:
-                pass
-            # also add the old address to the addresses dict in the cache
-            address_data_dict["user_addresses"][f"{obj.address_id}"] = ExtendedUser.make_all_relations_object_in_address_in_dict(obj)
-        else:
-            # put the new default address in the cache
-            address_data_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
-            # delete the default address from not default addresses dict if exists
-            try:
-                address_data_dict["user_addresses"].pop(str(address_obj.address_id))
-            except:
-                pass
-        # update cache
-        cache.set(f"{self.request.user.user_id}", address_data_dict, timeout=None)
-    
     def get_template_names(self):
         return ["make_address_default.html",]
 
     def get_object(self):
-        return ExtendedUser.get_address_from_cache_or_db(self.request.user.user_id, self.kwargs["address_id"], UserAddress)
+        return ExtendedUser.get_address_from_cache_or_db(self.request.user.user_id, self.kwargs["address_id"], Address)
 
 class RemoveAddress(BookstoreHome, DeleteView):
     template_name = "remove_address.html"
-    model = UserAddress
+    model = Address
     object = None
     success_url = "/users/"
     context_object_name = "db_object"
@@ -405,11 +471,11 @@ class RemoveAddress(BookstoreHome, DeleteView):
         
         if request.method == "POST":
             try:
-                messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().full_name})
+                messages.success(request, _("You have successfully removed this address (%(address)s)") % {"address": self.get_object().recipient_name})
                 self.remove_address()
                 return redirect(request.headers["Referer"])
             except Exception as e:
-                messages.error(request, _("The this address cannot be deleted (%(address)s) due to the following error %(e)s") % {"address": self.get_object().full_name, "e":e})
+                messages.error(request, _("The this address cannot be deleted (%(address)s) due to the following error %(e)s") % {"address": self.get_object().recipient_name, "e":e})
             
         
         return super().dispatch(request, *args, **kwargs)
@@ -442,7 +508,205 @@ class RemoveAddress(BookstoreHome, DeleteView):
         return ["remove_address.html",]
 
     def get_object(self):
-        return ExtendedUser.get_address_from_cache_or_db(self.request.user.user_id, self.kwargs["address_id"], UserAddress)
+        return ExtendedUser.get_address_from_cache_or_db(self.request.user.user_id, self.kwargs["address_id"], Address)
+    
+class GetAddUserFormFieldData(View):
+    actions = None
+    """
+    This class is used to get some value from the backend to the front using django-htmx
+    The goal is to provide to the use the need data to facilitate the add address form
+    """
+    def get(self, request, *args, **kwargs):
+        # Return an empty response to let the dispatch decise which method to run base on self.action
+        return HttpResponse("")
+    
+    def get_user_full_name(self, request):
+        if request.headers.get('HX-Request'):
+            return HttpResponse(f"{request.user.first_name} {request.user.middle_name} {request.user.last_name}")
+        else:
+            return HttpResponse("")
+        
+    def get_from_cache_or_db(self, cache_key=None,generative_cache_key_to_save=None, db_class=None, db_class_key_name=None,
+                             db_sub_class=None, related_field_name=None,fields_names_and_values=None, sub_objects_list_name="",cache_timeout=None,dict_object_and_list_of_related_objects=True,):
+        """
+        - This method will be called when the search inside the cache or DB is needed
+        - The function also after searching inside the DB it save the result inside the cache following the following rules
+          {'db_class_key_name': object, 'sub_object_list_name': []} or {'db_class_key_name': object}
+        The return of that method is a dict that contain the object and the sub objects if the needed or None for un found objects
+        """
+        if cache_key is None or generative_cache_key_to_save is None or db_class is None or db_class_key_name is None or db_sub_class is None or related_field_name is None or fields_names_and_values is None:
+            print("Those field (cache_key, db_class, db_class_key_name, db_sub_class, related_field_nam) of method get_from_cache_or_db() are needed")
+            return None
+        # search inside the cache if the cache_key exists
+        cache_key_data = cache.get(str(cache_key))
+        # cache_key not inside the cache
+        if cache_key_data is None:
+            # Search inside the DB for the cache_key (obj pk) and the sup admin area
+            db_obj = db_class.objects.filter(pk=cache_key)
+            # check if the db_obj exists
+            if db_obj.exists():
+                db_obj = db_obj.first()
+                # construct the db_obj dict
+                db_obj_dict = {str(db_class_key_name): db_obj}
+                del db_obj # to save memory
+                # check if dict_object_and_list_of_related_objects is True so proceed with the sub data (related data)
+                if dict_object_and_list_of_related_objects:
+                    # search for the child obj of the parent found obj, then save it inside the list and that list saved in db_obj_dict[str(sub_objects_list_name)]
+                    # look up fields to customize the filter method to accept a specific fields name
+                    lookup_field = f"{related_field_name}__pk"
+                    db_obj_dict[str(sub_objects_list_name)] = [sub_obj for sub_obj in db_sub_class.objects.select_related(related_field_name).filter(**fields_names_and_values)]
+                    # save only if the len of db_obj_dict[str(sub_objects_list_name)] > 0
+                    if len(db_obj_dict[str(sub_objects_list_name)]) > 0:
+                        # delete old caches of that value if exists
+                        try: 
+                            cache.delete(str(generative_cache_key_to_save))
+                            # and add the new data to cache
+                            cache.set(str(generative_cache_key_to_save), db_obj_dict, cache_timeout)
+                        # add it directly to the cache
+                        except: cache.set(str(generative_cache_key_to_save), db_obj_dict, cache_timeout)
+                        # return it after save
+                    return db_obj_dict
+                # only the db_obj need not the sub with it
+                else:
+                    # remove old data if exists inside the cache and add the new data to evitate conflict
+                    try:
+                        cache.delete(str(generative_cache_key_to_save))
+                        cache.set(str(generative_cache_key_to_save), db_obj_dict, cache_timeout)
+                    # if not proceed with saving data
+                    except: cache.set(str(generative_cache_key_to_save), db_obj_dict, cache_timeout)
+                    return db_obj_dict
+                
+            else:
+                return None
+            
+        else:
+            return cache_key_data
+
+    
+    def get_admin_areas_for_selected_country(self, request):
+        """
+        - This method will return a list to the user for the admin areas for selected country
+        - The method will search first inside the cache, if not found the admin area list for specific country code, then will
+        search inside the DB, this will be handled by self.get_from_cache_or_db
+        - The searched fields preformed inside the DB will permanently saved in cache for feature using, to reduce the 
+        usage of the DB
+        """
+        # check we receive an HX-Request
+        if request.headers.get('HX-Request'):
+            # get the country code form the request of type POST
+            country_code = request.POST.get('country_code')
+            # if the country code is not specified yet close the function
+            if country_code == "": return HttpResponse("""<li>- - -</li>""")
+
+            # search inside the cache or Db if the country data exists
+            country_data = self.get_from_cache_or_db(country_code, country_code, Country, "country_obj", AdminArea, related_field_name="country",sub_objects_list_name="admin_areas", fields_names_and_values={"country__pk":country_code, "aa_type__aat_level":1})
+            # country data inside the cache or db
+            if country_data is not None:
+                response = """"""
+                if len(country_data["admin_areas"]) > 0:
+                    for admin_area_obj in country_data["admin_areas"]:
+                        response += f"""<li data-value="{admin_area_obj.pk}">{admin_area_obj}</li>"""
+                    # turn the response
+                    return HttpResponse(response)
+                # if the is no admin area for selected country
+                else: return HttpResponse(f"""<li data-value="">{_("No admin area found for the selected country")}</li>""")
+                # the user try to miss with the data value
+            else:
+                return HttpResponse("""<li data-value="">- - -</li>""")
+            
+        return HttpResponse("")
+    
+    def get_localites_for_selected_admin_area(self, request):
+        """
+        - This method will return a list to the user for the localites for admin areas
+        - The method will search first inside the cache, if not found the localites list for specific admin areas, then will
+        search inside the DB using method , this will be handled by self.get_from_cache_or_db
+        - The searched fields preformed inside the DB will permanently saved in cache for feature using, to reduce the 
+        usage of the DB
+        """
+        if request.headers.get('HX-Request'):
+            country_code =  request.POST.get('country_code')
+            admin_area_pk = request.POST.get('admin_area')
+            # if the country code and the admin area is not specified yet close the function
+            if country_code == "" or admin_area_pk == "": return HttpResponse("""<li data-value="">- - -</li>""")
+
+            get_all_localities_that_belongs_to_admin_area = self.get_from_cache_or_db(admin_area_pk,f"{country_code}-{admin_area_pk}", AdminArea, "admin_area", AdminArea, related_field_name="aa_parent",sub_objects_list_name="localites", fields_names_and_values={"country__pk":country_code,"aa_parent__pk":admin_area_pk, "aa_type__aat_level":3})
+            # locality data inside the cache or db
+            if get_all_localities_that_belongs_to_admin_area is not None:
+                response = """"""
+                if len(get_all_localities_that_belongs_to_admin_area["localites"]) > 0:
+                    for locality in get_all_localities_that_belongs_to_admin_area["localites"]:
+                        response += f"""<li data-value="{locality.pk}">{locality}</li>"""
+                    # turn the response
+                    return HttpResponse(response)
+                # if the is no localites for selected admin_area
+                else: return HttpResponse(f"""<li data-value="">{_("No locality found for the selected admin area")}</li>""")
+                # the user try to miss with the data value
+            else:
+                return HttpResponse("""<li data-value="">- - -</li>""")
+            
+    def search_locality(self, request):
+        """
+        The gaol if this method is to filter out from the AdminArea table the locality areas that have a self foreign key
+        to a parent area
+
+        Also if the sub admin areas (locality) are many, the user can also search for his locality
+
+        Args:
+            request (HTTPRequest): The request comes from the django templated
+
+        Returns:
+            (HTTPResponse): the response html to be displayed on the form
+        """
+        if request.headers.get('HX-Request'):
+            # the admin area that the user previously select from the admin_area field
+            admin_area_pk = request.POST.get('admin_area')
+            # the locality tha the user search inside the locality search field
+            search_locality_name = request.POST.get('locality-search')
+            if admin_area_pk != "":
+                response = """"""
+                get_all_localities_that_belongs_to_admin_area = AdminArea.objects.filter(aa_parent__pk=admin_area_pk)
+                if len(get_all_localities_that_belongs_to_admin_area) > 0:
+                    if search_locality_name != "":
+                        user_filtered_locality = get_all_localities_that_belongs_to_admin_area.filter(aa_name__istartswith = search_locality_name)
+                        if len(user_filtered_locality) > 0:
+                            for locality in user_filtered_locality:
+                                response += f"""<li data-value="{locality.pk}">{locality}</li>"""
+                        else: response = f"""<li>{_("No admin area founded")}</li>"""
+
+                    else:
+                        for locality in get_all_localities_that_belongs_to_admin_area:
+                            response += f"""<li data-value="{locality.pk}">{locality}</li>"""
+                else: response = f"""<li >{_("No locality found for the selected admin area")}</li>"""
+                return HttpResponse(response)
+            else:
+                return HttpResponse("<li> - - - - </li>")
+        else:
+            return HttpResponse("")
+
+    def get_user_phone_number(self, request):
+        if request.headers.get('HX-Request'):
+            return HttpResponse(f"{self.request.user.phone_number}")
+        else:
+            return HttpResponse("")
+
+    
+
+    def dispatch(self, request, *args, **kwargs):
+        # 1. Normalize the method (e.g., 'get')
+        method = request.method.lower()
+        
+        # 2. Check if we have a mapping for this method in 'actions'
+        if self.actions and method in self.actions:
+            handler_name = self.actions[method]
+            handler = getattr(self, handler_name, None)
+            
+            if handler:
+                # Execute the custom method and RETURN the response immediately
+                return handler(request, *args, **kwargs)
+        
+        # 3. Fallback to standard Django behavior if no action is defined
+        return super().dispatch(request, *args, **kwargs)
 
     
 

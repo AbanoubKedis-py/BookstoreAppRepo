@@ -199,7 +199,6 @@ var password1_wrong = document.getElementsByClassName("wrong-svg-for-password1")
 
 function check_password1_input(){
     let regex_not_contain_personal_info = new RegExp('' + username_input.value + '|' + first_name_input.value + '|' + middle_name_input.value + '|' + last_name_input.value + '|' + email_input.value + '|' + '/' + phone_number_input.value,"gmi");
-    console.log(password1_input.value.match(regex_not_contain_personal_info));
     if (!regex_not_contain_personal_info.test(password1_input.value)) {
         password1_correct[0].classList.remove("display-none");
         password1_wrong[0].classList.add("display-none");
@@ -271,7 +270,6 @@ var submit_button = document.getElementById("id_submit_button");
 
 
 policy_checkbox.addEventListener("mousedown", function(){
-    console.log(policy_checkbox.checked);
     if(!policy_checkbox.checked) {
         submit_button.disabled = false;
     } else {

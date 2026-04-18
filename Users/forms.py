@@ -1,12 +1,14 @@
 from django import forms
 from django.contrib.auth.base_user import AbstractBaseUser
-from .models import UserAddress, ExtendedUser, create_user_data_dictionary_cache
+from .models import UserAddress, ExtendedUser, create_user_data_dictionary_cache, Address
 from dal import autocomplete
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth import authenticate
 from phonenumber_field.formfields import PhoneNumberField
+from phonenumbers import parse, is_valid_number, CountryCodeSource
+import phonenumbers
 from django.core.validators import EmailValidator
 from django.core.exceptions import ValidationError
 from django.core.cache import cache
@@ -14,10 +16,11 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 import re
 from BooksStoreProjectSetting.language_country_system import get_supported_languages_for_country
+from BooksStoreProjectSetting.models import Country, AdminArea
 
 class UserAddressAdminForm(forms.ModelForm):
     class Meta:
-        model = UserAddress
+        model = Address
         fields = ('__all__')
         widgets = {
             'country': autocomplete.ModelSelect2(url='Users:country-autocomplete-form'),
@@ -110,7 +113,6 @@ class NewUserCreationForm(UserCreationForm):
             return phone_number
         else:
             raise forms.ValidationError(_("Please enter your phone number, it's important."))
-        return phone_number
     
     def clean_agree_to_policy(self, *args, **kwargs):
         agree_to_policy = self.cleaned_data["agree_to_policy"]
@@ -210,11 +212,13 @@ class UserAuthenticationForm(AuthenticationForm):
             user_data_cache_dict["selected_country"] = get_user_db_object.user_country
             user_data_cache_dict["supported_languages_for_country"] = get_supported_languages_for_country(user_data_cache_dict["selected_country"])
             # get the user addresses list
-            user_data_cache_dict["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(UserAddress, user.user_id)
-            default_address_obj = UserAddress.objects.select_related("user").filter(user__user_id=user.user_id, is_default=True).first()
-            if default_address_obj is not None:
-                user_data_cache_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(default_address_obj)
-            else: user_data_cache_dict["user_default_address"] = None
+            user_data_cache_dict["user_addresses"] = None
+            user_data_cache_dict["user_default_address"] = None
+            # user_data_cache_dict["user_addresses"] = ExtendedUser.get_user_addresses_from_db_to_cache(Address, user.user_id)
+            # default_address_obj = Address.objects.select_related("user").filter(user__user_id=user.user_id, is_default=True).first()
+            # if default_address_obj is not None:
+            #     user_data_cache_dict["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(default_address_obj)
+            # else: user_data_cache_dict["user_default_address"] = None
             user_data_cache_dict["selected_language"] = get_user_db_object.user_preferred_language
             cache.set(f"{user.user_id}", user_data_cache_dict, None)
             cache.set(f"{user.username}", user, timeout=None)
@@ -337,7 +341,139 @@ class ChangePhoneNumberForm(forms.ModelForm):
 class UserAddAddressForm(forms.ModelForm):
 
     class Meta:
-        model = UserAddress
+        model = Address
         fields = ("__all__")
+
+
+class AddressAdminForm(forms.ModelForm):
+    class Meta:
+        model = Address
+        fields = ('__all__')
+        widgets = {
+            "admin_area": autocomplete.ModelSelect2(url="Users:admin-area-country-autocomplete", forward=['country_code']),
+            "locality": autocomplete.ModelSelect2(url="Users:admin-area-locality-autocomplete", forward=['admin_area']),
+        }
+
+class AddressForm(forms.ModelForm):
+    use_required_attribute = False
+    # Required fields
+    recipient_name = forms.CharField(label=_("Recipient name"),help_text=Address.objects.help_text('recipient_name', False),widget=forms.TextInput(attrs={"placeholder":"To help css"}))
+    phone_number = PhoneNumberField(label=_("Backup phone"),help_text=Address.objects.help_text('recipient_name', False),widget=forms.NumberInput(attrs={"placeholder":"To help css"}))
+    address_type = forms.ChoiceField(label=_("Address type"),choices=Address.objects.address_type(),help_text=Address.objects.help_text('address_type', False))
+    address_line1 = forms.CharField(label=_("Address line 1"),help_text=Address.objects.help_text('address_line1', False),widget=forms.TextInput(attrs={"placeholder":"To help css"}))
+    country_code = forms.ModelChoiceField(label=_("Country"),queryset=Country.objects.all(), help_text=Address.objects.help_text('country_code', False))
+    admin_area = forms.ModelChoiceField(label=_("Admin Area"),queryset=AdminArea.objects.filter(aa_type__aat_level=1), help_text=Address.objects.help_text('admin_area', False))
+    locality = forms.ModelChoiceField(label=_("Locality"),queryset=AdminArea.objects.filter(aa_type__aat_level__gt = 1), help_text=Address.objects.help_text('locality', False))
+    postal_code = forms.CharField(label=_("Postal code"),help_text=Address.objects.help_text('postal_code', False), widget=forms.TextInput(attrs={"maxlength":250,"placeholder":"To help css"}))
+    radio_choice = {"1":_("Yes, i want"),"0":_("No, thanks")}
+    is_default = forms.ChoiceField(label=_("Make as Default"), help_text=Address.objects.help_text('is_default', False), widget=forms.RadioSelect(attrs={"type":"radio"}), choices=radio_choice)
+    # Not required fields
+    # make the field not required using required=False attribute
+    address_line2 = forms.CharField(label=_("Address line 2"),required=False,help_text=Address.objects.help_text('address_line2', False),widget=forms.TextInput(attrs={"placeholder":"To help css"}))
+    metadata = forms.CharField(required=False, label=_("Additional instructions"), help_text=Address.objects.help_text("metadata", False), widget=forms.Textarea(attrs={"placeholder": " ", "class":"input-field textarea-field", "cols":5}))
+
+    # save country for phone number prefix country validation
+    save_country = None
+
+    # save locality for postal code verification
+    save_locality = None
+    class Meta:
+        model = Address
+        fields = (
+            'recipient_name',
+            'country_code', 
+            'phone_number',
+            'address_type', 
+            'address_line1', 
+            'address_line2', 
+            'admin_area', 
+            'locality',
+            'postal_code',
+            'is_default',
+            'metadata',
+            )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # if the form called for update
+        if self.instance and self.instance.pk:
+            # we will do some data modification in the following fields (is_default, metadata)
+            self.initial['is_default'] = 1 if self.instance.is_default else 0
+            # in case tha the meta data is not initialized yet by user
+            try:
+                self.initial['metadata'] = self.instance.metadata['user-instructions']
+            except:
+                pass
+        
+    def clean_is_default(self):
+        is_default = self.cleaned_data["is_default"]
+        if bool(int(is_default)):
+            is_default = True
+        else:
+            is_default = False
+        return is_default
+    
+    def clean_metadata(self):
+        metadata = self.cleaned_data["metadata"]
+        if metadata == "":
+            metadata = None
+        else:
+            metadata = {
+                "user-instructions": metadata
+            }
+        return metadata
+    
+    def clean_country_code(self):
+        country_code = self.cleaned_data["country_code"]
+        self.save_country = country_code
+        return country_code
+    
+    def clean_phone_number(self):
+        country = self.save_country
+        phone_number = self.cleaned_data["phone_number"]
+        if (not country or country is None) or not phone_number:
+            return phone_number
+        try:
+            row_data = self.data["phone_number"]
+
+            country_phone_number_prefix = self.save_country.country_phone_code
+            # Parse the raw input against the selected country
+            parsed = parse(row_data, country_phone_number_prefix)
+
+            # Check if the number is valid for the selected country
+            if not is_valid_number(parsed):
+                raise forms.ValidationError(_("'%(phone_number)s' is not a valid phone number for the selected country." % {"phone_number": phone_number}))
+
+            # Check if the country code matches the selected country
+            if str(parsed.country_code) != str(country_phone_number_prefix):
+                raise forms.ValidationError(_("""
+                    Phone number prefix +%(prefix_entered)s does not match the selected country (expected +%(country_prefix)s).
+                    """) % {'prefix_entered':parsed.country_code, 'country_prefix':country_phone_number_prefix})
+                
+        except phonenumbers.phonenumberutil.NumberParseException:
+            raise forms.ValidationError("Enter a valid phone number.")  
+        
+        return phone_number
+    
+    def clean_locality(self):
+        locality = self.cleaned_data["locality"]
+        self.save_locality = locality
+        return locality
+    
+    def clean_postal_code(self):
+        postal_code = self.cleaned_data["postal_code"]
+        locality = self.save_locality
+        if (not locality or locality is None) or not postal_code:
+            return postal_code
+        
+        locality_postal_code_list = locality.aa_postal_code_list
+        # using the index function to check if the postal code entered by user exists in the list or not
+        try:
+            locality_postal_code_list.index(postal_code)
+        except:
+            raise forms.ValidationError(_("The postal code you entered (%(postal_code)s) does not belong to the selected locality") % {'postal_code': postal_code})
+        return postal_code
+    
+    
 
             

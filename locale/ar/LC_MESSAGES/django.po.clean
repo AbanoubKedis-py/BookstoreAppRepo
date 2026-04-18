@@ -1,0 +1,1464 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-13 17:05+0200\n"
+"PO-Revision-Date: 2026-04-14 19:05+0000\n"
+"Last-Translator: Abanoub Adly <pepo.zsbs13@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"X-Translated-Using: django-rosetta 0.10.1\n"
+
+msgid "BSPS Addresses Admin Area"
+msgstr ""
+
+msgid "Books Store Project Setting Admin Addresses"
+msgstr ""
+
+msgid "Welcome to the Books Store Project Setting Admin Addresses"
+msgstr ""
+
+msgid "Main fields"
+msgstr ""
+
+msgid "Those are the main fields for this database table"
+msgstr ""
+
+msgid "The maximum language number can the app support is 325"
+msgstr ""
+
+msgid ""
+"Those fields for the translation system.\n"
+" If there is a language field is not field, the data will appear in the "
+"English form"
+msgstr ""
+
+msgid "Admin Area Type"
+msgstr ""
+
+msgid "Translation fields"
+msgstr ""
+
+msgid "add aa_id or leave it as its"
+msgstr ""
+
+msgid "insert here the country code"
+msgstr ""
+
+msgid "insert here the admin area type code"
+msgstr ""
+
+msgid "insert here the admin area code"
+msgstr ""
+
+msgid "insert here the admin area name"
+msgstr ""
+
+msgid "insert here the admin area local name"
+msgstr ""
+
+msgid "insert here a description for the admin area"
+msgstr ""
+
+#, python-format
+msgid "Translation Field for %(lang)s"
+msgstr ""
+
+msgid "country numeric code"
+msgstr ""
+
+msgid "Entre the country numeric Code"
+msgstr ""
+
+msgid "Country"
+msgstr "البلد"
+
+msgid "Enter the country name"
+msgstr ""
+
+msgid "Country phone code"
+msgstr ""
+
+msgid "Enter the phone code of the country"
+msgstr ""
+
+msgid "Country iso code"
+msgstr ""
+
+msgid "Enter country iso code"
+msgstr ""
+
+msgid "Country Location"
+msgstr ""
+
+msgid "Enter the country location link"
+msgstr ""
+
+msgid "Country flag image"
+msgstr ""
+
+msgid "Upload the country flag image"
+msgstr ""
+
+msgid "Countries"
+msgstr ""
+
+msgid "The country name must be greater than 3 letters"
+msgstr ""
+
+msgid "The country iso must be 3 letters"
+msgstr ""
+
+msgid "Admin Area Type Name"
+msgstr ""
+
+msgid "Enter the admin area type name"
+msgstr ""
+
+msgid "Admin Area Type Description"
+msgstr ""
+
+msgid "Enter a description text if necessary"
+msgstr ""
+
+msgid "Admin Area Type Level"
+msgstr ""
+
+msgid "Enter the admin area type level"
+msgstr ""
+
+msgid "Select country for that admin area"
+msgstr ""
+
+msgid "Admin area type"
+msgstr ""
+
+msgid "Select a type for that admin area"
+msgstr ""
+
+#, fuzzy
+#| msgid "OTP code"
+msgid "ISO code"
+msgstr "كلمة سر لحظية"
+
+msgid "Enter the ISO code for that admin area"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Enter the admin area name"
+msgstr ""
+
+#, fuzzy
+#| msgid "Last name"
+msgid "Local name"
+msgstr "الاسم الاخير"
+
+msgid "Enter the admin area local name if exists"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Postal Code List"
+msgstr ""
+
+msgid "Language name"
+msgstr ""
+
+msgid "Enter the language name"
+msgstr ""
+
+msgid "Spoken in"
+msgstr ""
+
+msgid "Main language for"
+msgstr ""
+
+msgid "Select the country in which the language is the main one"
+msgstr ""
+
+msgid "The language name must be at least 3 characters characters"
+msgstr ""
+
+#, python-format
+msgid ""
+"Invalid language name. This language %(language_name)s is not exists in ISO"
+msgstr ""
+
+msgid "Select the country"
+msgstr ""
+
+msgid "Enter the governorate abbreviation"
+msgstr ""
+
+msgid "Governorate name"
+msgstr ""
+
+msgid "Enter the governorate name"
+msgstr ""
+
+msgid "Governorate phone code"
+msgstr ""
+
+msgid "Enter the governorate phone code"
+msgstr ""
+
+msgid "Governorate location"
+msgstr ""
+
+msgid "Enter the governorate location link"
+msgstr ""
+
+msgid "Governorates"
+msgstr ""
+
+msgid "Governorate:"
+msgstr ""
+
+msgid "The governorate name must be greater than 3 letters"
+msgstr ""
+
+msgid "The governorate abbreviation must be greater than 2 letters"
+msgstr ""
+
+msgid "Governorate"
+msgstr ""
+
+msgid "Select the Governorate"
+msgstr ""
+
+msgid "Enter the city abbreviation"
+msgstr ""
+
+msgid "City name"
+msgstr ""
+
+msgid "Enter the city name"
+msgstr ""
+
+msgid "City location"
+msgstr ""
+
+msgid "Enter the city location link"
+msgstr ""
+
+msgid "City postal code"
+msgstr ""
+
+msgid "please entre the city postal code"
+msgstr ""
+
+msgid "Cites"
+msgstr ""
+
+msgid "City:"
+msgstr ""
+
+msgid "The city name must be greater than 3 letters"
+msgstr ""
+
+msgid "The city abbreviation must be greater than 2 letters"
+msgstr ""
+
+msgid "Benefits name"
+msgstr ""
+
+msgid "Enter the benefit name"
+msgstr ""
+
+msgid "This Benefits is..."
+msgstr ""
+
+msgid "Benefit description"
+msgstr ""
+
+msgid "Please describe this benefit"
+msgstr ""
+
+msgid "User benefit: "
+msgstr ""
+
+msgid "Type name"
+msgstr ""
+
+msgid "Enter the name of the type of user"
+msgstr ""
+
+msgid "Benefits"
+msgstr ""
+
+msgid "Select the benefits that this type of user will have"
+msgstr ""
+
+msgid "Type Description"
+msgstr ""
+
+msgid "Describe this user type can do what"
+msgstr ""
+
+msgid "This type of user can do..."
+msgstr ""
+
+msgid "Type of user:"
+msgstr ""
+
+msgid "Web page name"
+msgstr ""
+
+msgid ""
+"Enter the web page name.\n"
+"It mus be unique name"
+msgstr ""
+
+msgid "Web page description"
+msgstr ""
+
+msgid "Describe this web page"
+msgstr ""
+
+msgid "This web page is...."
+msgstr ""
+
+msgid "WPN(Website Page Name) | "
+msgstr ""
+
+msgid "Text title"
+msgstr ""
+
+msgid "Write the text title. It must be in english"
+msgstr ""
+
+msgid "Text Description"
+msgstr ""
+
+msgid "Describe this text"
+msgstr ""
+
+msgid "This text is..."
+msgstr ""
+
+msgid "Illustrations Image"
+msgstr ""
+
+msgid "Upload an illustration image of the position of the text in the webpage"
+msgstr ""
+
+msgid "Default Webpage Text"
+msgstr ""
+
+msgid "Enter the text"
+msgstr ""
+
+msgid "Default Text in Webpage"
+msgstr ""
+
+msgid "Default Texts in Webpages"
+msgstr ""
+
+msgid "The  dropped image will be displayed here"
+msgstr ""
+
+msgid "Display image"
+msgstr ""
+
+msgid "WSI(Website Image) | "
+msgstr ""
+
+msgid "Policy title"
+msgstr ""
+
+msgid "Enter the policy title"
+msgstr ""
+
+msgid "Policy"
+msgstr ""
+
+msgid "Enter the policy"
+msgstr ""
+
+msgid "This policy is..."
+msgstr ""
+
+msgid "Policy: "
+msgstr ""
+
+msgid "Bookstore Admin"
+msgstr ""
+
+msgid "Bookstore Admin Portal"
+msgstr ""
+
+msgid "Welcome to the Bookstore Admin Portal"
+msgstr ""
+
+msgid "Book fields"
+msgstr ""
+
+msgid "Those are the main fields for the Book table"
+msgstr ""
+
+msgid "Book Relations Fields"
+msgstr ""
+
+msgid ""
+"Those are the fields that make relations between other important tables link "
+"the Book Category, Book Copy type, etc..."
+msgstr ""
+
+msgid "add book_id or leave it blank"
+msgstr ""
+
+msgid "Add the book title"
+msgstr ""
+
+msgid "Add the book publication date"
+msgstr ""
+
+msgid "Add the book publication number"
+msgstr ""
+
+msgid "Add a description for the book"
+msgstr ""
+
+msgid "insert here the path in which the book sample pdf exists"
+msgstr ""
+
+msgid "insert here the book quantity"
+msgstr ""
+
+msgid "insert here the book price"
+msgstr ""
+
+msgid "insert here the book inventory sku code"
+msgstr ""
+
+msgid "insert here the book series name"
+msgstr ""
+
+msgid ""
+"insert here the book author nickname, note that you can add more than one "
+"other by separating them using comma (,)"
+msgstr ""
+
+msgid ""
+"insert here the book category name, note that you can add more than one "
+"other by separating them using comma (,)"
+msgstr ""
+
+msgid ""
+"insert here the book copy  type, note that you can add more than one other "
+"by separating them using comma (,)"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "Video as link"
+msgstr ""
+
+msgid "ALL"
+msgstr ""
+
+msgid "Book ID for media"
+msgstr ""
+
+msgid "Book media type"
+msgstr ""
+
+msgid "Book video"
+msgstr ""
+
+msgid "Book video link"
+msgstr ""
+
+msgid "Book media file"
+msgstr ""
+
+msgid "Book ID form image"
+msgstr ""
+
+msgid "Book image name"
+msgstr ""
+
+msgid "Book image path"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                                  Invalid OTP.\n"
+#| "                                                  Try agin\n"
+#| "                                                  "
+msgid ""
+"\n"
+"                                Image not valid.\n"
+"\n"
+"                                The image width must be 300px, not "
+"%(img_width)spx; and height must be 449px not %(img_height)spx\n"
+"                                "
+msgstr ""
+"\n"
+"كلمة السر اللحظية هذه غير صحيحة.\n"
+"اعد الموحاولة"
+
+msgid "Unsupported file extension."
+msgstr ""
+
+msgid "SKU code:"
+msgstr ""
+
+msgid "Enter the SKU (Stock keeping Unit) code, for that inventory"
+msgstr ""
+
+msgid "Inventory name:"
+msgstr ""
+
+msgid "Enter the inventory name"
+msgstr ""
+
+msgid "Inventory location link: "
+msgstr ""
+
+msgid "Enter the inventory location link"
+msgstr ""
+
+msgid "Inventory description:"
+msgstr ""
+
+msgid "Please enter the inventory description as json data"
+msgstr ""
+
+#, python-format
+msgid "Inventory name: %(inv_name)s"
+msgstr ""
+
+msgid "Book Format"
+msgstr ""
+
+msgid "Book Inventory: "
+msgstr ""
+
+msgid "Select the book inventory"
+msgstr ""
+
+msgid "Show & download book sample"
+msgstr ""
+
+msgid "Display book sample"
+msgstr ""
+
+#, fuzzy
+#| msgid "Last name"
+msgid "Image name:"
+msgstr "الاسم الاخير"
+
+msgid "Enter the image name"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "                                                  Invalid OTP.\n"
+#| "                                                  Try agin\n"
+#| "                                                  "
+msgid ""
+"\n"
+"                                                                       Browse "
+"the image.\n"
+"\n"
+"                                                                       The "
+"image size must be width 300px and height 449px.\n"
+"\n"
+"                                                                       "
+msgstr ""
+"\n"
+"كلمة السر اللحظية هذه غير صحيحة.\n"
+"اعد الموحاولة"
+
+msgid "Book: "
+msgstr ""
+
+msgid "Select the book"
+msgstr ""
+
+msgid "Video as Link"
+msgstr ""
+
+msgid "Video upload"
+msgstr ""
+
+msgid "Chose the boom media type, that  you want to add"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "                                                  Invalid OTP.\n"
+#| "                                                  Try agin\n"
+#| "                                                  "
+msgid ""
+"\n"
+"                                                                   Browse "
+"the video.\n"
+"\n"
+"                                                                   The video "
+"extension must be one of the following (mp4, wmv, flv)."
+msgstr ""
+"\n"
+"كلمة السر اللحظية هذه غير صحيحة.\n"
+"اعد الموحاولة"
+
+msgid "Video URL"
+msgstr ""
+
+#, fuzzy
+#| msgid "Insert the otp sent to your email"
+msgid "Insert the video url"
+msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى بريدك الإلكتروني"
+
+msgid "Book file"
+msgstr ""
+
+msgid "Browse any file"
+msgstr ""
+
+msgid ""
+"At least one media type (video link, video file, or file) should be selected."
+msgstr ""
+
+#, python-format
+msgid "Invalid file type \"%(type)s\"."
+msgstr ""
+
+msgid "You should select the correct file type, before uploading it (File)."
+msgstr ""
+
+msgid ""
+"You should select the correct file type, before uploading it (Video upload)."
+msgstr ""
+
+msgid ""
+"You should select the correct file type, before uploading it (Video as Link)."
+msgstr ""
+
+msgid ""
+"If you select the \"All\" choice from Book media type, you should fill all "
+"the below fields"
+msgstr ""
+
+msgid "Show & download book file"
+msgstr ""
+
+msgid "Display book file"
+msgstr ""
+
+msgid "Show & download book video"
+msgstr ""
+
+msgid "Display book video"
+msgstr ""
+
+msgid "Add books from sheet"
+msgstr ""
+
+msgid "About Us"
+msgstr ""
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالى"
+
+msgid "Language"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Welcome to the Bookstore admin panel"
+msgstr ""
+
+msgid "View Site"
+msgstr ""
+
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+msgid "Enter a valid e-mail address.\\nThe e-mail has max character of 150.\\n"
+msgstr ""
+"أدخل عنوان بريد إلكتروني صالح. \\n\n"
+"البريد الإلكتروني له حرف 150 كحد أقصى. \\n"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid ""
+"Required 150 characters or fewer.\\nLetters, digits and @/./+/-/_ only.\\n"
+msgstr ""
+"مطلوب 150 حرف أو أقل. \\n\n"
+"حروف وارقام و @/.// -/_ فقط. \\n"
+
+msgid "First name"
+msgstr "الاسم الأوّل"
+
+msgid ""
+"Enter your first name, the first name must be less than 150 characters.\\n"
+msgstr "أدخل اسمك الأول، يجب أن يكون الاسم الأول أقل من 150 حرفًا. \\n"
+
+msgid "Middle name"
+msgstr "اسمك الاوسط"
+
+msgid ""
+"Enter your middle/father name, the middle/father name must be less than 150 "
+"characters.\\n"
+msgstr "أدخل اسمك الأوسط/الأب، يجب أن يكون اسم الوسط/الأب أقل من 150 حرفًا. \\n"
+
+msgid "Last name"
+msgstr "الاسم الاخير"
+
+msgid ""
+"Enter your last/family name, the last/family name must be less than 150 "
+"characters.\\n"
+msgstr ""
+"أدخل اسم عائلتك/الأخير، يجب أن يكون اسم العائلة, يجب ان يكون أقل من 150 "
+"حرفًا. \\n"
+
+msgid "Phone number"
+msgstr "رقم الهاتف"
+
+msgid ""
+"Enter your phone number.\\nThe phone number must start with your country "
+"code.\\n"
+msgstr ""
+"أدخل رقم هاتفك. \\n\n"
+"يجب أن يبدأ رقم الهاتف برمز بلدك. \\n"
+
+msgid "Password"
+msgstr "كلمة السّر"
+
+msgid ""
+"Your password can’t be too similar to your other personal information."
+"\\nYour password must contain at least 8 characters.\\nYour password can’t "
+"be a commonly used password.\\nYour password can’t be entirely numeric.\\n"
+msgstr ""
+"لا يمكن أن تكون كلمة المرور الخاصة بك مشابهة جدًا لمعلوماتك الشخصية الأخرى. "
+"\\n\n"
+"يجب أن تحتوي كلمة المرور الخاصة بك على 8 أحرف على الأقل. \\n\n"
+"لا يمكن أن تكون كلمة المرور الخاصة بك كلمة مرور شائعة الاستخدام. \\n\n"
+"كلمة السر الخاصة بك لا يمكن أن تكون رقمية تماما. \\n"
+
+msgid "Confirm Password"
+msgstr "تأكيد كلمة  السر"
+
+msgid "Enter the same password as before, for verification.\\n"
+msgstr "أدخل نفس كلمة السر السابقة، للتحقق. \\n"
+
+msgid "Yes, i want"
+msgstr "نعم, ارغب"
+
+msgid "No, thanks"
+msgstr "لا, شكراً"
+
+#, python-format
+msgid ""
+"The username is not valid, because it's contain not allowed special "
+"character (%(not_allowed_char)s)"
+msgstr ""
+"اسم المستخدم غير صالح، لأنه يحتوي على رموز خاصة غير مسموح بها "
+"(%(not_allowed_char)s)"
+
+msgid "This username is already exists"
+msgstr "اسم المستخدم هذا موجود بالفعل"
+
+msgid "Please enter your first name, it's important."
+msgstr "من فضلك أدخل اسمك الأول، إنه مهم."
+
+msgid "Please enter your middle name, it's important."
+msgstr "من فضلك أدخل اسمك الأوسط، إنه مهم."
+
+msgid "Please enter your last name, it's important."
+msgstr "من فضلك أدخل اسمك الأخير، إنه مهم."
+
+msgid "This email is already exists"
+msgstr "هذا البريد مستخدم بالفعل"
+
+msgid "The email is not valid"
+msgstr "البريد الإلكتروني غير صالح"
+
+msgid "Please enter your email, it's important."
+msgstr "من فضلك أدخل بريدك الإلكتروني، إنه مهم."
+
+msgid "This phone number is already exists"
+msgstr "رقم الهاتف هذا موجود بالفعل"
+
+msgid "Please enter your phone number, it's important."
+msgstr "من فضلك أدخل رقم هاتفك، إنه مهم."
+
+msgid "You must agree to our policy to register."
+msgstr ""
+
+msgid "Please enter your password, it's important"
+msgstr "من فضلك أدخل كلمة السر الخاصة بك، فمن المهم."
+
+msgid "Your password must not contain any personal information"
+msgstr "يجب ألا تحتوي كلمة المرور الخاصة بك على أي معلومات شخصية."
+
+msgid ""
+"Your password must contain at least one uppercase letter, one lowercase "
+"letter, one number, and one special character"
+msgstr ""
+"يجب أن تحتوي كلمة المرور الخاصة بك على حرف كبير واحد على الأقل وحرف صغير "
+"ورقم واحد وحرف خاص واحد."
+
+msgid "Your password must contain at least 8 characters"
+msgstr "يجب أن تحتوي كلمة المرور الخاصة بك على 8 أحرف على الأقل."
+
+msgid "The two password dose not matches"
+msgstr "كلمة المرور لا تتطابق"
+
+msgid "Username or Email"
+msgstr "اسم المستخدم او البريد الالكترونى:"
+
+msgid "Enter your username or your email"
+msgstr "ادخل اسم المستخدم او البريد الالكترونى:"
+
+msgid "Enter your account password"
+msgstr "أدخل كلمة مرور حسابك"
+
+#, python-format
+msgid ""
+"\n"
+"                          Username/E-mail is not correct.\n"
+"                          Please enter a correct %(username)s or E-mail and "
+"password.\n"
+"                          Note that both fields are case-sensitive.\"\n"
+"                          "
+msgstr ""
+"\n"
+"اسم المستخدم او البريد الالكترونى او كلمة السر غير صحيحة\n"
+"رجائاً ادخل اسم المستخدم او البريد الالكترونى و كلمة السر صحيحين\n"
+"اذا كان اسم المستخدم او كلمة السر مكتوب بللغة الانجليزية يرجع مؤاعات الحروف "
+"الكبير و الصغير فلى هذه اللغة"
+
+msgid "This account is inactive."
+msgstr ""
+
+msgid "Old Password"
+msgstr "كلمة السّر القديمة"
+
+#, fuzzy
+#| msgid "Forget password"
+msgid "New password"
+msgstr "نسيت كلمة السر"
+
+#, fuzzy
+#| msgid "Email confirmation"
+msgid "New password confirmation"
+msgstr "تفعيل البريد الالكترونى"
+
+msgid "Make as Default"
+msgstr ""
+
+msgid "Additional instructions"
+msgstr ""
+
+#, python-format
+msgid ""
+"'%(phone_number)s' is not a valid phone number for the selected country."
+msgstr ""
+
+#, python-format
+msgid ""
+"\n"
+"                    Phone number prefix +%(prefix_entered)s does not match "
+"the selected country (expected +%(country_prefix)s).\n"
+"                    "
+msgstr ""
+
+#, python-format
+msgid ""
+"The postal code you entered (%(postal_code)s) does not belong to the "
+"selected locality"
+msgstr ""
+
+msgid "[CLIENT NAME]"
+msgstr "[أسم العميل]"
+
+msgid "[OTP CODE]"
+msgstr "[كلمة سر لحظية]"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Organization"
+msgstr ""
+
+msgid "Select the user on which you want to append this address."
+msgstr ""
+
+msgid ""
+"Enter the full name of the person receiving the package (e.g., Jane Doe)."
+"\\n\n"
+"                         This field is required.\\n"
+msgstr ""
+"أدخل الاسم الكامل للشخص الذي سيتسلم الطرد (مثلاً: سارة أحمد).\n"
+"\n"
+"هذا الحقل مطلوب."
+
+msgid ""
+"Enter the full name of the person receiving the package (e.g., Jane Doe)."
+msgstr "أدخل الاسم الكامل للشخص الذي سيتسلم الطرد (مثلاً: سارة أحمد)."
+
+msgid ""
+"Include your phone_number.\\n\n"
+"                         We’ll only call if there’s an issue with your "
+"delivery.\\n\n"
+"                         This field is required.\\n\n"
+"                         "
+msgstr ""
+
+msgid ""
+"Include your area code. We’ll only call if there’s an issue with your "
+"delivery."
+msgstr ""
+
+msgid ""
+"Help us find you: Is this a Residential (Home) or Commercial (Business) "
+"address?\\n\n"
+"                         This Field is required.\\n"
+msgstr ""
+
+msgid ""
+"Help us find you: Is this a Residential (Home) or Commercial (Business) "
+"address?"
+msgstr ""
+
+msgid ""
+"Enter your house number and street name (e.g., 123 Maple St).\\n\n"
+"                         You can also use this for P.O. boxes.\\n\n"
+"                         \\nThis field is required.\\n"
+msgstr ""
+
+msgid ""
+"Enter your house number and street name (e.g., 123 Maple St). You can also "
+"use this for P.O. boxes."
+msgstr ""
+
+msgid ""
+"Use this line for your apartment, suite, unit, or building number (e.g., Apt "
+"4B, Ste 200).\\n\n"
+"                         This Field is optional.\\n"
+msgstr ""
+
+msgid ""
+"Use this line for your apartment, suite, unit, or building number (e.g., Apt "
+"4B, Ste 200)."
+msgstr ""
+
+msgid ""
+"Select the destination country to update available provinces or states.\\n\n"
+"                         This Field is required.\\n"
+msgstr ""
+
+msgid "Select the destination country to update available provinces or states."
+msgstr ""
+
+msgid ""
+"Select your State, Province, or Region.\\n\n"
+"                         This field is required.\\n"
+msgstr ""
+
+msgid "Select your State, Province, or Region."
+msgstr ""
+
+msgid ""
+"Enter your City or Town.\\n\n"
+"                         This field is required"
+msgstr ""
+
+msgid "Enter your City or Town."
+msgstr ""
+
+msgid ""
+"Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA).\\n\n"
+"                         This field is required.\\n"
+msgstr ""
+
+msgid "Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA)."
+msgstr ""
+
+msgid "Set this as your primary address for future orders.\\n"
+msgstr ""
+
+msgid "Set this as your primary address for future orders."
+msgstr ""
+
+msgid ""
+"Provide specific delivery instructions, such as a gate code, hidden "
+"entrance, or where to leave the package if you’re not home.\\n"
+msgstr ""
+
+msgid ""
+"Provide specific delivery instructions, such as a gate code, hidden "
+"entrance, or where to leave the package if you’re not home."
+msgstr ""
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Gender"
+msgstr "النوع"
+
+msgid "Select your gender"
+msgstr ""
+
+msgid "Backup phone"
+msgstr ""
+
+#, fuzzy
+#| msgid "Change your name"
+msgid "Enter your backup phone number"
+msgstr "عدل أسمك"
+
+msgid "Default address"
+msgstr ""
+
+msgid "Do you want to make this address as default?"
+msgstr ""
+
+msgid "Select the user for this address"
+msgstr "اختار مستخدم لهذا العنوان"
+
+msgid "Recipient name"
+msgstr "أسم المستقبل"
+
+msgid "Address type"
+msgstr ""
+
+msgid "Address line 1"
+msgstr ""
+
+msgid "Address line 2"
+msgstr ""
+
+msgid "Admin Area"
+msgstr ""
+
+msgid "Locality"
+msgstr ""
+
+#, fuzzy
+#| msgid "OTP code"
+msgid "Postal code"
+msgstr "كلمة سر لحظية"
+
+msgid "Latitude"
+msgstr ""
+
+msgid "Enter the latitude"
+msgstr ""
+
+msgid "Longitude"
+msgstr ""
+
+msgid "Enter the longitude"
+msgstr ""
+
+#, fuzzy
+#| msgid "Email confirmation"
+msgid "Additional Information"
+msgstr "تفعيل البريد الالكترونى"
+
+msgid "OTP code"
+msgstr "كلمة سر لحظية"
+
+msgid "OTP valid until"
+msgstr "كلمة سر لحظية صالحة إلى"
+
+msgid "OTP expiration interval"
+msgstr "مدة صلاحية كلمة السر اللحظية"
+
+msgid "The OTP expiration interval is in minutes"
+msgstr "مدة صلاحية كلمة السر اللحظية تقاص بل دقائق"
+
+msgid "Email verification"
+msgstr "التحقق من البريد الألكترونى"
+
+msgid "Phone number verification"
+msgstr "التحقق من رقم الهاتف"
+
+msgid "Forget password verification"
+msgstr "التحقق لكلمة السر المنسية"
+
+msgid "Authentication"
+msgstr "لتسجيل الدخول"
+
+msgid "OTP verification type"
+msgstr "الغرض من كلمة السر اللحظية"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Message OTP sent to user"
+msgstr "الرسالة المرسلة المحتوية على كلمة السر اللحظية"
+
+msgid "OTP message sent at"
+msgstr "الرسالة المحتوية على كلمة السر اللحظية مرسلة فى تمام"
+
+msgid "Phone SMS"
+msgstr "عبر الرسائل القصيرة على الهاتف"
+
+msgid "OTP message sent via"
+msgstr "الرسالة المحتوية على كلمة السر اللحظية مرسله عبر"
+
+msgid "OTP verified at"
+msgstr "تم التحقق باستخدام كلمة سر لحظية فى تمام"
+
+msgid "Confirmed"
+msgstr "تم التحقق"
+
+msgid "On hold"
+msgstr "فى انتظار التحقق"
+
+msgid "Cancelled"
+msgstr "ملغاه"
+
+msgid "Expired"
+msgstr "منتهى الصلاحية"
+
+msgid "Error occurred during otp verification process (Invalid session error)"
+msgstr ""
+
+msgid "OTP status"
+msgstr "حالة كلمة السر اللحظية"
+
+#, python-format
+msgid "OTP number: (%(otp)s), for user (%(user)s)"
+msgstr ""
+
+msgid "Access and security"
+msgstr "الوصول و الأمان"
+
+msgid "OTP Verification"
+msgstr ""
+
+msgid "Insert OTP"
+msgstr "ادخل كلمة السر اللحظية"
+
+#, fuzzy
+#| msgid "Insert the otp sent to your email"
+msgid "Insert the otp sent to your phone number"
+msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى بريدك الإلكتروني"
+
+msgid "Resend OTP?"
+msgstr "أعاد إرسال كلمة السر اللحظية؟"
+
+msgid "Use another email?"
+msgstr "استخدام بريد الكترونى اخر؟"
+
+msgid "The otp will expire in:"
+msgstr "ستنتهي صلاحية كلمة السر اللحظية في:"
+
+msgid "Confirm"
+msgstr "تحقق"
+
+msgid "My addresses"
+msgstr "عناوينى"
+
+msgid "Change your name"
+msgstr "عدل أسمك"
+
+msgid "Change your username"
+msgstr "عدل أسم المستخدم"
+
+#, fuzzy
+#| msgid "Forget password"
+msgid "Change password"
+msgstr "نسيت كلمة السر"
+
+#, fuzzy
+#| msgid "Change your name"
+msgid "Change your phone number"
+msgstr "عدل أسمك"
+
+msgid "Email confirmation"
+msgstr "تفعيل البريد الالكترونى"
+
+msgid "Insert the otp sent to your email"
+msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى بريدك الإلكتروني"
+
+#, fuzzy
+#| msgid "Forget password"
+msgid "Forget Password"
+msgstr "نسيت كلمة السر"
+
+msgid "Forget password"
+msgstr "نسيت كلمة السر"
+
+msgid "E-mail or Phone number"
+msgstr "البريد الألكترونى او رقم الهاتف"
+
+msgid "Insert your e-mail or phone number"
+msgstr "أدخل بريدك الألكترونى او رقم هاتفك"
+
+msgid "Required Fields"
+msgstr ""
+
+#, fuzzy
+#| msgid "Username"
+msgid "Use your name"
+msgstr "اسم المستخدم"
+
+msgid "Optional Fields"
+msgstr ""
+
+msgid "Signup"
+msgstr "افتح حساب"
+
+msgid "Verify Access and Security"
+msgstr "التحقق لصفحة الوصول و الامان"
+
+msgid "Access and Security Verification"
+msgstr "تحقق صفحت الوصول و الامان"
+
+msgid "Insert your account password"
+msgstr "أدخل كلمة مرور حسابك"
+
+msgid "Change Email"
+msgstr "تغير البريد الالكترونى"
+
+#, fuzzy
+#| msgid "E-mail"
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Enter a new valid email"
+msgstr "أدخل بريدك الالكترونى الجديد"
+
+msgid "Change"
+msgstr "غير"
+
+msgid "The account is not activated"
+msgstr "الحساب غير مفعل"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "You have been successfully logged out"
+msgstr ""
+
+msgid "Your account"
+msgstr "حسابك"
+
+#, fuzzy
+#| msgid "Your have successfully verified your email"
+msgid "You have successfully added a new address"
+msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
+
+#, python-format
+msgid "You have successfully updated this address (%(address_obj)s)"
+msgstr ""
+
+#, python-format
+msgid ""
+"Sorry we cannot change this address (%(address_obj)s) to default, due to the "
+"following error (%(e)s)"
+msgstr ""
+
+#, python-format
+msgid "You have successfully changed this address (%(address_obj)s) to default"
+msgstr ""
+
+#, python-format
+msgid "You have successfully removed this address (%(address)s)"
+msgstr ""
+
+#, python-format
+msgid ""
+"The this address cannot be deleted (%(address)s) due to the following error "
+"%(e)s"
+msgstr ""
+
+msgid "No country founded"
+msgstr ""
+
+msgid "No admin area founded"
+msgstr ""
+
+msgid "No admin area found for the selected country"
+msgstr ""
+
+msgid "No locality found for the selected admin area"
+msgstr ""
+
+#, python-format
+msgid ""
+"Congratulations %(user)s you have successfully created your account.\n"
+"        You account now is not active.\n"
+"        To activate it you should verify you e-mail, so we have sent to your "
+"e-mail an OTP for verification"
+msgstr ""
+"مبروك %(user)s لقد فتحت حسابك بنجاح على موقعنا.\n"
+"ولاكن للأسف أنه حالياً غير مفعل.\n"
+"لتفعيل يجب التحقق من فاعلية بريدك الألكترونى, لذلك قمنا بأرسال كلمة سر لحظية "
+"عبر بريدك الألكترونى."
+
+msgid "Password not correct."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "We have successfully sent an OTP to your email"
+msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
+
+#, fuzzy
+#| msgid "This phone number already exists"
+msgid "The email or phone number not exists"
+msgstr "رقم الهاتف هذا موجود بالفعل"
+
+#, fuzzy
+#| msgid "We have successfully sent an OTP to your email"
+msgid "We have successfully sent an OTP via SMS your phone"
+msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
+
+#, fuzzy
+#| msgid "This phone number is already exists"
+msgid "This phone number is not active, you cannot  use it"
+msgstr "رقم الهاتف هذا موجود بالفعل"
+
+msgid "Password has been changed successfully."
+msgstr ""
+
+msgid "Password has been changed successfully"
+msgstr ""
+
+msgid "The name of this account holder has been changed successfully"
+msgstr "أسم صاحب الحساب تم تعديله بنجاح"
+
+msgid "Change your email"
+msgstr "غير بريدك الألكترونى"
+
+msgid ""
+"\n"
+"                                         You have successfully changed you e-"
+"mail.\n"
+"                                         You have to verify it to make it "
+"active, so we have sent to your email an OTP\n"
+"                                         "
+msgstr ""
+"\n"
+"لقد قمت بتعديل بريدك الالكترونى.\n"
+"ولاكن يجب تفعيله, لذلك قمنا بأرسال كلمة سر لحظيه, لتفعيله."
+
+msgid "Verification success, now you can change your password"
+msgstr ""
+
+msgid ""
+"\n"
+"                                                  Invalid OTP.\n"
+"                                                  Try agin\n"
+"                                                  "
+msgstr ""
+"\n"
+"كلمة السر اللحظية هذه غير صحيحة.\n"
+"اعد الموحاولة"
+
+msgid "The OTP has expired"
+msgstr "أنتهت صلاحية كلمة السر اللحظية"
+
+msgid "Invalid session OTP"
+msgstr "جلسة كلمة سر لحظية غير صالحة"
+
+msgid "We have sent a new OTP to your email."
+msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
+
+#, fuzzy
+#| msgid "We have sent a new OTP to your email."
+msgid "We have sent a new OTP to your phone number."
+msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني."
+
+msgid "Your have successfully verified your email"
+msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
+
+msgid "Invalid email"
+msgstr "البريد الالكترونى غير صالح"
+
+#, python-format
+msgid "We have sent a new OTP to your new email (%(email)s)"
+msgstr "لقد أرسلنا كلمة سر لحظية جديدة إلى بريدك الإلكتروني الجديد (%(email)s)"
+
+#, fuzzy
+#| msgid "Your have successfully verified your email"
+msgid "Your have successfully activate your phone number"
+msgstr "لقد نجحت في التحقق من بريدك الإلكتروني."
+
+#, fuzzy
+#| msgid "Insert the otp sent to your email"
+msgid "We are not able to send the otp via this phone number"
+msgstr "قم بإدخال كلمة السر اللحظية المرسل إلى بريدك الإلكتروني"
+
+msgid "This username already exists"
+msgstr "اسم المستخدم هذا موجود بالفعل"
+
+msgid "This username is available"
+msgstr "اسم المستخدم هذا متاح"
+
+msgid "This email already exists"
+msgstr "هذا البريد مستخدم بالفعل"
+
+msgid "This email is available"
+msgstr "هذا البريد الإلكتروني متاح"
+
+msgid "This phone number already exists"
+msgstr "رقم الهاتف هذا موجود بالفعل"
+
+msgid "This phone number is available"
+msgstr "رقم الهاتف هذا متاح"
+
+msgid ""
+"\n"
+"                                          \"Invalid image extension.\n"
+"                                          The image extension must be one of "
+"this (.jpg, .png, .jpeg).\n"
+"                                          Try again\"\n"
+"                                          "
+msgstr ""
+
+msgid "You have successfully add your profile image"
+msgstr ""
+
+msgid "The image has been successfully deleted"
+msgstr ""
+
+msgid "No image found to delete"
+msgstr ""

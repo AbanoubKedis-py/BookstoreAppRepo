@@ -1,5 +1,3 @@
-document.querySelectorAll('.custom-select').forEach(setupSelector);
-
 function setupSelector(selector) {
   selector.addEventListener('change', e => {
     console.log('changed', e.target.value)

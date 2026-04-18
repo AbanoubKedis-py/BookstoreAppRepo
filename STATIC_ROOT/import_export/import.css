@@ -27,23 +27,23 @@
 }
 
 html[data-theme="light"] .validation-error-container {
-  background-color: #ffc1c1;
+  background-color: #ffc1c1 !important;
 }
 
 table.import-preview tr.skip, html[data-theme="light"] table.import-preview tr.skip  {
-  background-color: #d2d2d2;
+  background-color: #d2d2d2 !important;
 }
 
 table.import-preview tr.new, html[data-theme="light"] table.import-preview tr.new {
-  background-color: #bdd8b2;
+  background-color: #bdd8b2 !important;
 }
 
 table.import-preview tr.delete, html[data-theme="light"] table.import-preview tr.delete {
-  background-color: #f9bebf;
+  background-color: #f9bebf !important;
 }
 
 table.import-preview tr.update, html[data-theme="light"] table.import-preview tr.update {
-  background-color: #fdfdcf;
+  background-color: #fdfdcf !important;
 }
 
 table.import-preview td ins, html[data-theme="light"] table.import-preview td ins {

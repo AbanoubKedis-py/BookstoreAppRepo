@@ -542,6 +542,10 @@
 <script src="{% static '/js/verify_signup_fields.js' %}"></script>
 <script src="{% static '/js/message-in-app.js' %}"></script>
 <script src="{% static '/js/custom-select.js' %}"></script>
+{% comment %} To activate the custom-select.js style {% endcomment %}
+<script>
+  document.querySelectorAll('.custom-select').forEach(setupSelector);
+</script>
 {% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
 {% get_current_language as LANGUAGE_CODE %}
 {% if LANGUAGE_CODE == "ar" %}

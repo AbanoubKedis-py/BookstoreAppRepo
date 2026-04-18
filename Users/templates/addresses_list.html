@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="{% static '/css/messages_from_backend.css' %}" />
 <link rel="stylesheet" href="{% static '/css/pagination_style.css' %}" />
 <link rel="stylesheet" href="{% static "/css/reusable-designs/modal_popup.css" %}">
+<link rel="stylesheet" href="{% static '/css/custom-select-tag.css' %}">
+<link rel="stylesheet" href="{% static '/css/login_signup.css' %}">
+<link rel="stylesheet" href="{% static '/css/add_update_address_style.css' %}">
+<link rel="stylesheet" href="{% static "/css/reusable-designs/search_field.css" %}">
+<link rel="stylesheet" href="{% static "/css/reusable-designs/circular_loader.css" %}">
+
+
 {% endblock %}
 {% block web_title %}
       <title>Book Store App| {% translate "My addresses" %}</title>
@@ -69,7 +76,12 @@
                 </div>
                 <div class="grid">
                     <div class="grid-cards add-address" >
-                        <a onclick="open_modal('add-address');" hx-get="{% url "Users:add-new-address" username=request.user.username %}" hx-trigger="click" hx-target="#container-add-address" hx-swap="innerHTML" class="add-address-link link-not-go-anywhere modal-open-btn">
+                        <a onclick="open_modal('add-address');" 
+                        hx-get="{% url "Users:add-new-address" username=request.user.username %}" 
+                        hx-trigger="click" 
+                        hx-target="#container-add-address" 
+                        hx-swap="innerHTML" 
+                        class="link-not-go-anywhere add-address-link modal-open-btn">
                             <div class="svg">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                                     <path fill="currentColor"
@@ -87,29 +99,48 @@
                             <div class="flex-column">
                                 <div class="address-details">
                                     <div class="address-property-name">
-                                        <h2>{{address.address_obj.full_name}}</h2>
+                                        <h2>{{address.address_obj.recipient_name}}| {{address.address_obj.get_address_type_choices}}</h2>
                                         {% if address.address_obj.is_default %}
                                         <small>{{user_addresses_list_default_address}}</small>
                                         {% endif %}
                                     </div>
                                     <div class="address-detailed">
                                         <p>
-                                            {% translate "Apartment n." %}{{address.address_obj.apartment_number}}, {{address.address_obj.floor_number}} {% translate "floor" %} <br>
-                                            {{address.address_obj.building_number}}, {{address.address_obj.street_name}}, {{address.address_obj.neighborhood}} <br>
-                                            {{address.address_city}}, {{address.address_governorate}} <br>
-                                            {{address.address_country}} <br>
+                                            {{address.address_obj.address_line1}}<br>
+                                            {% if address.address_obj.address_line2 %}
+                                            {{address.address_obj.address_line2}}
+                                            {% endif %}
+                                            {{address.address_obj.locality}}, {{address.address_obj.admin_area}} <br>
+                                            {{address.address_obj.country_code}} <br>
                                             {{address.address_obj.postal_code}}.
                                         </p>
                                     </div>
                                     <div class="phone-number">{{address.address_obj.phone_number}}</div>
                                 </div>
                                 <div class="address-actions">
-                                    <a href="" class="modify-address">{{user_addresses_list_actions_modify}}</a>
+                                    <a class="link-not-go-anywhere modify-address modal-open-btn" 
+                                    onclick="open_modal('update-address-{{address.address_obj.address_id}}')"
+                                    hx-get = "{% url "Users:update-address" username=request.user.username address_id=address.address_obj.address_id%}"
+                                    hx-target = "#container-update-address-{{address.address_obj.address_id}}"
+                                    hx-trigger = "click"
+                                    hx-swap="innerHTML"
+                                    >{{user_addresses_list_actions_modify}}</a>
                                     {% if address.address_obj.is_default|is_false %}
-                                    <a onclick="open_modal('make-default-{{address.address_obj.address_id}}');" hx-get="{% url "Users:make-address-default" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#container-make-default-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_make_default}}</a>
+                                    <a onclick="open_modal('make-default-{{address.address_obj.address_id}}');" 
+                                    hx-get="{% url "Users:make-address-default" username=request.user.username address_id=address.address_obj.address_id %}" 
+                                    hx-target="#container-make-default-{{address.address_obj.address_id}}" 
+                                    hx-trigger="click" 
+                                    hx-swap="innerHTML" 
+                                    class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_make_default}}</a>
                                     {% endif %}
                                     
-                                    <a class="link-not-go-anywhere remove-address" onclick="open_modal('remove-address-{{address.address_obj.address_id}}');" hx-get="{% url "Users:remove-address" username=request.user.username address_id=address.address_obj.address_id %}" hx-target="#container-remove-address-{{address.address_obj.address_id}}" hx-trigger="click" hx-swap="innerHTML" class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_remove}}</a>
+                                    <a class="link-not-go-anywhere remove-address" 
+                                    onclick="open_modal('remove-address-{{address.address_obj.address_id}}');" 
+                                    hx-get="{% url "Users:remove-address" username=request.user.username address_id=address.address_obj.address_id %}" 
+                                    hx-target="#container-remove-address-{{address.address_obj.address_id}}" 
+                                    hx-trigger="click" 
+                                    hx-swap="innerHTML" 
+                                    class="link-not-go-anywhere modal-open-btn make-address-default">{{user_addresses_list_actions_remove}}</a>
                                 </div>
                             </div>
                         </div>
@@ -129,6 +160,14 @@
                                 {% endwith %}
                             {% endwith %}
                         </div>
+                        {% comment %} modify address {% endcomment %}
+                        <div>
+                            {% with footer_btns_data2=modal_footer_btns_text_update_address|string_concatenate:".btn-round-warning#submit-trigger-update-address-" %}
+                                {% with footer_btns_data=footer_btns_data2|string_concatenate:address.address_obj.address_id %}
+                                    {% include "apply_modal.html" with modal_title=modal_update_address_modal_title modal_id_controllers="update-address-"|string_concatenate:address.address_obj.address_id footer_btns=footer_btns_data|return_list_from_string:"+" %}
+                                {% endwith %}
+                            {% endwith %}
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
@@ -140,9 +179,9 @@
         </div>
         {% comment %} Add new address side {% endcomment %}
         <div>
-            {% with footer_btns_data2=modal_footer_btns_text_yes|string_concatenate:".btn-round-success link-not-go-anywhere#submit-trigger-add-address" %}
+            {% with footer_btns_data2=modal_footer_btns_text_add_address|string_concatenate:".btn-round-success link-not-go-anywhere#submit-trigger-add-address" %}
               {% with footer_btns_data=footer_btns_data2 %}
-                {% include "apply_modal.html" with modal_title="Add address" modal_id_controllers="add-address" footer_btns=footer_btns_data|return_list_from_string:"+" %}
+                {% include "apply_modal.html" with modal_title=modal_add_address_modal_title modal_id_controllers="add-address" footer_btns=footer_btns_data|return_list_from_string:"+" %}
               {% endwith %}
             {% endwith %}
         </div>
@@ -170,6 +209,11 @@
 <script src="{% static '/js/htmx.min.js' %}"></script>
 {% comment %} for django messages {% endcomment %}
 <script src="{% static '/js/message-in-app.js' %}"></script>
+{% comment %} For modal add address {% endcomment %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static '/js/reusable-designs/search_field.js' %}"></script>
+{% comment %} Handel the custom select dorp down style {% endcomment %}
+<script src="{% static '/js/custom-select.js' %}"></script>
 {% comment %} for the slider opening direction when the menu at the navbar is clicked {% endcomment %}
 {% get_current_language as LANGUAGE_CODE %}
 {% if LANGUAGE_CODE == "ar" %}
@@ -177,7 +221,6 @@
 <script src="{% static '/js/arabic_js/arabic_main.js' %}"></script>
 {% else %}
 <script src="{% static '/js/main.js' %}"></script>
-<h1>{{LANGUAGE_CODE}}</h1>
 {% endif %}
 {% endblock %}
 

@@ -4,6 +4,7 @@
 {% block add_new_style %}
     {% get_current_language as LANGUAGE_CODE %}
     {% if LANGUAGE_CODE == "ar" %}
+        <link rel="stylesheet" href="{% static '/css/page_navigator.css' %}" />    
         <link rel="stylesheet" href="{% static '/css/arabic_css/page_navigator_arabic.css' %}" />
     {% else %}
         <link rel="stylesheet" href="{% static '/css/page_navigator.css' %}" />

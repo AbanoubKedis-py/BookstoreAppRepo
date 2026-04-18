@@ -1,15 +1,24 @@
-document.querySelectorAll('.custom-select').forEach(setupSelector);
-
 function setupSelector(selector) {
+  console.log("setupSelector connected");
+
   selector.addEventListener('change', e => {
     console.log('changed', e.target.value)
-  })
+  });
 
   selector.addEventListener('mousedown', e => {
-    if(window.innerWidth >= 420) {// override look for non mobile
+    console.log("mousedown: True");
+
+    if (window.innerWidth >= 420) { // override look for non mobile
       e.preventDefault();
 
+      // Check if the dropdown already exists to prevent duplicates
+      if (selector.querySelector('.selector-options')) {
+        return;
+      }
+
       const select = selector.children[0];
+      console.log("select:" + select.textContent);
+      
       const dropDown = document.createElement('ul');
       dropDown.className = "selector-options";
 
@@ -21,22 +30,31 @@ function setupSelector(selector) {
           e.stopPropagation();
           select.value = option.value;
           selector.value = option.value;
-          select.dispatchEvent(new Event('change'));
-          selector.dispatchEvent(new Event('change'));
+          
+          // Dispatch events so other listeners know the value changed
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          selector.dispatchEvent(new Event('change', { bubbles: true }));
+          
           dropDown.remove();
         });
 
-        dropDown.appendChild(dropDownOption);   
+        dropDown.appendChild(dropDownOption);
       });
 
       selector.appendChild(dropDown);
 
-      // handle click out
-      document.addEventListener('click', (e) => {
-        if(!selector.contains(e.target)) {
+      // Handle click out to close the menu
+      const handleOutsideClick = (event) => {
+        if (!selector.contains(event.target)) {
           dropDown.remove();
+          document.removeEventListener('click', handleOutsideClick);
         }
-      });
+      };
+
+      // Use a timeout to ensure the listener isn't triggered by the current click
+      setTimeout(() => {
+        document.addEventListener('click', handleOutsideClick);
+      }, 0);
     }
   });
 }

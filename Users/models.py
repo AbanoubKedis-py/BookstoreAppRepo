@@ -14,7 +14,7 @@ from django.core.cache import cache
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.timezone import timedelta
-from BooksStoreProjectSetting.models import Country, Governorate, Cites, LastStavedJSON, SupportedLanguages
+from BooksStoreProjectSetting.models import Country, Governorate, Cites, SupportedLanguages, AdminArea
 from django.dispatch import receiver
 from django.db.models.signals import post_save, pre_delete, pre_save
 from django.conf import settings
@@ -46,6 +46,7 @@ def get_formal_messages_from_cache(message_title):
     all_formal_messages = cache.get(name)
     if all_formal_messages is not None:
         return all_formal_messages[message_title]
+    
 def send_otp_to_email_or_phone_when_user_ask(user, expiration_interval_time, for_email_confirmation=True, for_phone_confirmation=False, for_forget_password=False, send_by_email=True, set_task_schedule_time_minutes=10, cache_custom_key=""):
     """
     This function ta as a parameters the user_id and the expiration interval time 
@@ -218,7 +219,7 @@ def get_model_instance_as_dict(instance):
              data[str(field_name)] = str(field_value)
      return data
 
-# DB Model Manage class
+# DB Model Manager class
 class ExtendedUserManger(models.Manager):
     def get_all_supported_languages(self):
         get_get_all_supported_languages_from_cache = cache.get("supported_languages")
@@ -232,7 +233,86 @@ class ExtendedUserManger(models.Manager):
                 pass_to_dic_supported_languages[f'{db_obj.language_slug}'] = db_obj.language_name
             cache.set("supported_languages", pass_to_dic_supported_languages, timeout=None)
             return pass_to_dic_supported_languages
+
+class AddressManager(models.Manager):
+    def address_type(self):
+        return (
+            ("HOM", _("Home")),
+            ("ORG", _("Organization")),
+        )
     
+    def help_text(self, field_name, form_admin=False):
+        help_text_dict = {
+            'user': {
+                True: _("""Select the user on which you want to append this address.""")
+            },
+            'recipient_name': {
+                False: _("""Enter the full name of the person receiving the package (e.g., Jane Doe).\\n
+                         This field is required.\\n"""),
+                True: _("""Enter the full name of the person receiving the package (e.g., Jane Doe).""")
+            },
+            'phone_number': {
+                False: _("""Include your phone_number.\\n
+                         We’ll only call if there’s an issue with your delivery.\\n
+                         This field is required.\\n
+                         """),
+                True: _("""Include your area code. We’ll only call if there’s an issue with your delivery.""")
+            },
+            'address_type': {
+                False: _("""Help us find you: Is this a Residential (Home) or Commercial (Business) address?\\n
+                         This Field is required.\\n"""),
+                True: _("""Help us find you: Is this a Residential (Home) or Commercial (Business) address?""")
+            },
+            'address_line1': {
+                False: _("""Enter your house number and street name (e.g., 123 Maple St).\\n
+                         You can also use this for P.O. boxes.\\n
+                         \\nThis field is required.\\n"""),
+                True: _("""Enter your house number and street name (e.g., 123 Maple St). You can also use this for P.O. boxes.""")
+            },
+            'address_line2': {
+                False: _("""Use this line for your apartment, suite, unit, or building number (e.g., Apt 4B, Ste 200).\\n
+                         This Field is optional.\\n"""),
+                True: _("""Use this line for your apartment, suite, unit, or building number (e.g., Apt 4B, Ste 200).""")
+            },
+            'country_code': {
+                False: _("""Select the destination country to update available provinces or states.\\n
+                         This Field is required.\\n"""),
+                True: _("""Select the destination country to update available provinces or states.""")
+            },
+            'country_code': {
+                False: _("""Select the destination country to update available provinces or states.\\n
+                         This Field is required.\\n"""),
+                True: _("""Select the destination country to update available provinces or states.""")
+            },
+            'admin_area': {
+                False: _("""Select your State, Province, or Region.\\n
+                         This field is required.\\n"""),
+                True: _("""Select your State, Province, or Region.""")
+            },
+            'locality': {
+                False: _("""Enter your City or Town.\\n
+                         This field is required"""),
+                True: _("""Enter your City or Town.""")
+            },
+            'postal_code': {
+                False: _("""Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA).\\n
+                         This field is required.\\n"""),
+                True: _("""Enter your ZIP or Postal code (e.g., 90210 or SW1A 1AA).""")
+            },
+            'is_default': {
+                False: _("""Set this as your primary address for future orders.\\n"""),
+                True: _("""Set this as your primary address for future orders.""")
+            },
+            'metadata': {
+                False: _("""Provide specific delivery instructions, such as a gate code, hidden entrance, or where to leave the package if you’re not home.\\n"""),
+                True: _("""Provide specific delivery instructions, such as a gate code, hidden entrance, or where to leave the package if you’re not home.""")
+            },
+
+        }
+        try:
+            return help_text_dict[field_name][form_admin]
+        except:
+            return ""
 
     
 
@@ -308,14 +388,14 @@ class ExtendedUser(AbstractUser):
                 # will return a list of addresses that belong to that user
                 return addresses_list_dict
             else:
-                # will return empty list, which means that there is no addresses found for that user
-                return []
+                # will return empty dict, which means that there is no addresses found for that user
+                return {}
         #default address            
         else:
             # get the default address for that user
             user_default_address = class_obj.objects.select_related("user").filter(user__user_id=user_id).filter(is_default=True)
             if user_default_address.exists():
-                return ExtendedUser.make_all_relations_object_in_address_in_dict(user_default_address)
+                return ExtendedUser.make_all_relations_object_in_address_in_dict(user_default_address.first())
             else:
                 return {}
 
@@ -349,9 +429,9 @@ class ExtendedUser(AbstractUser):
         # Update the address wanted to be default
         new_address_obj.is_default = True
         # this is block the signal post save, to resolve the conflict if been called from inside the post save signal
-        post_save.disconnect(update_user_address_list_in_user_data_cache, sender=UserAddress)
+        post_save.disconnect(update_user_address_list_in_user_data_cache, sender=Address)
         new_address_obj.save()
-        post_save.connect(update_user_address_list_in_user_data_cache, sender=UserAddress)
+        post_save.connect(update_user_address_list_in_user_data_cache, sender=Address)
         # get all user data from cache
         address_data_dict = cache.get(str(user_id))
         if address_data_dict["user_default_address"] is not None:
@@ -416,7 +496,8 @@ class ExtendedUser(AbstractUser):
             return None
 
     @staticmethod
-    def add_new_address_to_user_data_cache(address_obj, user_id):
+    def add_new_address_to_user_data_cache(address_obj, user_id, return_ = False):
+
         """
         This method is used to add a new address obj to a specific user second to the following criteria:
         1. check if the the address is default
@@ -427,8 +508,11 @@ class ExtendedUser(AbstractUser):
         else:
             user_data = cache.get(str(user_id))
             user_data["user_addresses"][str(address_obj.address_id)] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
-        cache.delete(str(user_id))
-        cache.set(str(user_id), user_data, None)
+            if not return_:
+                cache.delete(str(user_id))
+                cache.set(str(user_id), user_data, None)
+            else:
+                return user_data
 
     @staticmethod    
     def update_address_in_cache(address_obj, user_id):
@@ -443,10 +527,11 @@ class ExtendedUser(AbstractUser):
         if user_data["user_default_address"] is not None:
             # check if the address updated exists was default but changed to be not
             if user_data["user_default_address"]["address_obj"].address_id == address_obj.address_id and not address_obj.is_default:
+                # add the user not default obj to the user_address dict and save it in user_data dict
+                user_data = ExtendedUser.add_new_address_to_user_data_cache(address_obj, user_id, return_= True)
                 # but null
                 user_data["user_default_address"] = None
                 # add that address to the non default user addresses dict
-                ExtendedUser.add_new_address_to_user_data_cache(address_obj, user_id)
             # check if the updated address is changed to be default
             elif user_data["user_default_address"]["address_obj"].address_id != address_obj.address_id and address_obj.is_default:
                 # change the default address
@@ -464,6 +549,11 @@ class ExtendedUser(AbstractUser):
             # add the updated default address to the default address data that was empty
             if address_obj.is_default:
                 user_data["user_default_address"] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
+                # remove the default user for the normal addresses if exists
+                try:
+                    user_data["user_addresses"].pop(str(address_obj.address_id))
+                except:
+                    pass
             # add it normally to the non default address dict
             else:
                 user_data["user_addresses"][str(address_obj.address_id)] = ExtendedUser.make_all_relations_object_in_address_in_dict(address_obj)
@@ -482,12 +572,9 @@ class ExtendedUser(AbstractUser):
         user_data  = cache.get(str(user_id))
         # check if the address is default
         if address_obj.is_default:
-            print("*deleted default address*")
             user_data["user_default_address"] = None
         else:
-            print("*deleted not default address*")
             user_data["user_addresses"].pop(str(address_obj.address_id))
-        
         # update the cache
         cache.delete(str(user_id))
         cache.set(str(user_id), user_data, None)
@@ -551,72 +638,29 @@ class UserAddress(models.Model):
     #     super(UserAddress, self).save(*args, **kwargs)
     
 class Address(models.Model):
-    """
-    CREATE TABLE addresses (
-    id BIGSERIAL PRIMARY KEY,
-
-    -- Who / what is this address for
-    recipient_name VARCHAR(255),                  -- Person or business name
-    organization   VARCHAR(255),                  -- Optional company/org name
-
-    -- Core address lines
-    address_line1  VARCHAR(255) NOT NULL,          -- Street number + name, PO Box, etc.
-    address_line2  VARCHAR(255),                   -- Apartment, suite, floor
-    address_line3  VARCHAR(255),                   -- Extra line (common in some countries)
-
-    -- Locality & region
-    locality       VARCHAR(255) NOT NULL,          -- City, town, district
-    sub_locality    VARCHAR(255),                   -- Neighborhood, ward, sub-city
-    admin_area     VARCHAR(255),                   -- State, province, prefecture, region
-    sub_admin_area VARCHAR(255),                   -- County, municipality, etc.
-
-    -- Postal & sorting info
-    postal_code    VARCHAR(50),                    -- Zip/postal code
-    sorting_code   VARCHAR(50),                    -- For certain countries (e.g., Ireland)
-
-    -- Country
-    country_code   CHAR(2) NOT NULL,                -- ISO 3166-1 alpha-2 (e.g., 'US', 'JP')
-
-    -- Coordinates (optional)
-    latitude       DECIMAL(9,6),
-    longitude      DECIMAL(9,6),
-
-    -- Meta
-    full_address   TEXT,                           -- Original address as entered by user
-    address_format_version SMALLINT DEFAULT 1,     -- For formatting rules changes
-    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-    """
+    objects = AddressManager()
     address_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
-    recipient_name = models.CharField(max_length=255, verbose_name=_("Recipient name"), help_text=_("Enter the recipient name"), blank=False, null=False)
-    organization = models.CharField(max_length=255, verbose_name=_("Organization"), help_text=_("""
-                                                                                                Enter the organization name
-                                                                                                It's optional
-                                                                                                """), blank=True, null=True)
-    address_line1 = models.CharField(max_length=255, verbose_name=_("Address line 1"), help_text=_("Enter the first line of the address"), blank=False, null=False)
-    address_line2 = models.CharField(max_length=255, verbose_name=_("Address line 2"), help_text=_("""
-                                                                                                   Enter the second line of the address
-                                                                                                   It's optional
-                                                                                                   """), blank=True, null=True)
-    address_line3 = models.CharField(max_length=255, verbose_name=_("Address line 3"), help_text=_("""
-                                                                                                   Enter the third line of the address
-                                                                                                   It's optional
-                                                                                                   """), blank=True, null=True)
-    locality = models.CharField(max_length=255, verbose_name=_("Locality"), help_text=_("Enter the locality (city, town, etc.)"), blank=False, null=False)
-    sub_locality = models.CharField(max_length=255, verbose_name=_("Sub-locality"), help_text=_("Enter the sub-locality (neighborhood, ward, etc.)"), blank=True, null=True)
-    admin_area = models.CharField(max_length=255, verbose_name=_("Administrative area"), help_text=_("Enter the administrative area (state, province, etc.)"), blank=False, null=False)
-    sub_admin_area = models.CharField(max_length=255, verbose_name=_("Sub-administrative area"), help_text=_("Enter the sub-administrative area (county, municipality, etc.)"), blank=True, null=True)
-    postal_code = models.CharField(max_length=50, verbose_name=_("Postal code"), help_text=_("Enter the postal code"), blank=False, null=False)
-    sorting_code = models.CharField(max_length=50, verbose_name=_("Sorting code"), help_text=_("Enter the sorting code"), blank=True, null=True)
-    country_code = models.CharField(max_length=2, verbose_name=_("Country code"), help_text=_("Enter the country code (ISO 3166-1 alpha-2)"), blank=False, null=False)
+    user = models.ForeignKey(ExtendedUser, blank=False, null=False, on_delete=models.CASCADE, verbose_name=_("Username"), help_text=_("Select the user for this address"))
+    recipient_name = models.CharField(max_length=255, verbose_name=_("Recipient name"), help_text=objects.help_text('recipient_name', True),blank=False, null=False)
+    phone_number = PhoneNumberField(blank=True, null=True, verbose_name=_("Backup phone"), help_text=objects.help_text('phone_number', True))
+    address_type = models.CharField(max_length=3, verbose_name=_("Address type"), help_text=objects.help_text('address_type',True), choices=objects.address_type, blank=False)
+    address_line1 = models.CharField(max_length=255, verbose_name=_("Address line 1"), help_text=objects.help_text('address_line1',True), blank=False, null=False)
+    address_line2 = models.CharField(max_length=255, verbose_name=_("Address line 2"), help_text=objects.help_text('address_line2',True), blank=True, null=True)
+    country_code = models.ForeignKey(Country, verbose_name=_("Country"), help_text=objects.help_text('country_code',True), on_delete=models.DO_NOTHING, blank=False)
+    admin_area = models.ForeignKey(AdminArea, verbose_name=_("Admin Area"), help_text=objects.help_text('admin_area',True), limit_choices_to={'aa_type__aat_level': 1}, on_delete=models.DO_NOTHING, blank=False, related_name="address_admin_area")
+    locality = models.ForeignKey(AdminArea, verbose_name=_("Locality"), help_text=objects.help_text('locality',True), limit_choices_to={'aa_type__aat_level__gt': 1}, on_delete=models.DO_NOTHING, blank=False, related_name="address_locality")
+    postal_code = models.CharField(max_length=50, verbose_name=_("Postal code"), help_text=objects.help_text('postal_code',True), blank=False, null=False)
     latitude = models.DecimalField(max_digits=9, decimal_places=6, verbose_name=_("Latitude"), help_text=_("Enter the latitude"), blank=True, null=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, verbose_name=_("Longitude"), help_text=_("Enter the longitude"), blank=True, null=True)
-    full_address = models.TextField(verbose_name=_("Full address"), help_text=_("Enter the full address"), blank=False, null=False)
-    address_format_version = models.SmallIntegerField(default=1, verbose_name=_("Address format version"), help_text=_("Enter the address format version"), blank=False, null=False)
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"), help_text=_("Enter the creation date"), blank=False, null=False)
-    updated_at = models.DateTimeField(auto_now=True, verbose_name=_("Updated at"), help_text=_("Enter the last update date"), blank=False, null=False)
+    metadata = models.JSONField(verbose_name=_("Additional Information"), help_text=objects.help_text('metadata',True), blank=True, null=True)
+    is_default = models.BooleanField(blank=False, null=False, default=False, verbose_name=objects.help_text('is_default',True), help_text=_("Do you want to make this address as default?"))
+
+    def get_address_type_choices(self):
+        get_all_types = tuple(Address.objects.address_type())
+        for type in get_all_types:
+            if type[0] == self.address_type:
+                return type[1]
+        return "None"
 
 
 class OTPVerifications(models.Model):
@@ -664,7 +708,7 @@ class OTPVerifications(models.Model):
 # DB Signals
 # Post save signals
 # Post save signal for update the field "number_of_addressed" in db model "ExtendedUser", when the user add new address
-@receiver(post_save, sender=UserAddress)
+@receiver(post_save, sender=Address)
 def update_num_of_addresses_on_create_new_address_for_user(sender, instance, **kwargs):
     # Increase the number of address the user have, when create new address
     get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
@@ -676,7 +720,7 @@ def update_num_of_addresses_on_create_new_address_for_user(sender, instance, **k
 
         del get_recent_number_of_addressed
 
-@receiver(post_save, sender=UserAddress)      
+@receiver(post_save, sender=Address)      
 def update_user_address_list_in_user_data_cache(sender, instance, **kwargs):
     """
     In this db signal the user list addresses inside the user data cache dict will be update on create and updated
@@ -728,7 +772,7 @@ def create_otp_and_send_email_when_user_created(sender, instance, created, **kwa
             # cache.set(f"otp_{instance.username}", cache_dictionary_otp, timeout=None)
         
 # Pre delete signals
-@receiver(pre_delete, sender=UserAddress)
+@receiver(pre_delete, sender=Address)
 def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
     # Decrease the number of address the user have, when delete an address
     get_recent_number_of_addressed = ExtendedUser.objects.get(pk=instance.user.pk).number_of_addressed
@@ -736,7 +780,7 @@ def update_num_of_addresses_on_user_delete(sender, instance, **kwargs):
     ExtendedUser.objects.filter(pk=instance.user.pk).update(number_of_addressed=get_recent_number_of_addressed)
     del get_recent_number_of_addressed
     
-@receiver(pre_delete, sender=UserAddress)
+@receiver(pre_delete, sender=Address)
 def store_all_user_address_when_user_delete(sender, instance, **kwargs):
     user_id = instance.user.user_id
     if UserDeletedData.objects.filter(user_id = user_id).exists():

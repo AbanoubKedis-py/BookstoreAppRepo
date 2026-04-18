@@ -36,12 +36,12 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "cb97-109-52-179-220.ngrok-free.app",
+    "wanetta-submerged-tirelessly.ngrok-free.dev",
     "127.0.0.1",
 ]
 # you mus put here also the host link to make the csrf token work
 CSRF_TRUSTED_ORIGINS = [
-    'https://cb97-109-52-179-220.ngrok-free.app',
+    'https://wanetta-submerged-tirelessly.ngrok-free.dev',
 ]
 
 
@@ -89,6 +89,8 @@ INSTALLED_APPS = [
     # Message broker for production
     "django_celery_beat",
     "django_celery_results",
+    # Tolls to translate the django.po files doc link: https://github.com/waseem-hamoolaila/django-po-translator
+    "django_po_translator",
     # "background_task", # you should change it to celery beat that use raddis in deployment
     
     # that help to log all the changes that the user made on the system and a tons of useful information
@@ -206,10 +208,31 @@ CACHES = {
         'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
         'LOCATION': BASE_DIR / "cache_dir",
         "TIMEOUT": None,
+    },
+    'site-pages': {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379",
     }
+    
 }
 
 SESSION_ENGINE = "django.contrib.sessions.backends.cache"
+
+# My cache settings Dict for handling the caching of the site pages to reduce the load on the server
+MY_CACHE_SITE_PAGE_TIME_DICT = {
+    # Basic timing
+    "1s": 1,
+    "1m": 60,
+    "1h": 3600,
+    
+    "login": 10, # 5 minutes
+    "signup": 60*15, # 15minutes
+    "account": 3600, # until the user logged out
+    "address-list": 60*15, # until the user go to another page,
+    "home": 60*10,
+
+
+}
 
 
 # Internationalization
@@ -578,4 +601,6 @@ CELERY_BEAT_SCHEDULER = 'django_celery_beat.scheduler:DatabaseScheduler'
 # EASY_AUDIT_CELERY_MAX_RETRIES = 3
 # EASY_AUDIT_CELERY_BACKEND = 'django-db'
 # EASY_AUDIT_CELERY_RESULT_BACKEND = 'django-db'
+
+
 

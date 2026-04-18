@@ -70,6 +70,35 @@ a {
     text-decoration: none;
 }
 
+.btn-round-success {
+    font-size: 1.6rem;
+    border-radius: 0.5rem;
+    padding: 1rem 2rem;
+    color: var(--white);
+    background-color: var(--success);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-round-success:hover {
+    background-color: green;
+}
+.btn-round-danger {
+    font-size: 1.6rem;
+    border-radius: 0.5rem;
+    padding: 1rem 2rem;
+    color: var(--white);
+    background-color: var(--danger);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-round-danger:hover {
+    background-color: red;
+}
+
+
+
+
+
 .display-none {
     display: none !important;
 }
@@ -283,7 +312,6 @@ button {
 
 .slider-btns-dots {
     width: 100%;
-    margin-bottom: 10rem;
     margin-top: var(--size-20);
     display: none;
     justify-content: center;
@@ -296,6 +324,7 @@ button {
     border-radius: 100%;
     background-color: var(--secondary-gray-1080);
     margin: 0 1rem;
+    color: transparent;
     cursor: pointer;
 }
 

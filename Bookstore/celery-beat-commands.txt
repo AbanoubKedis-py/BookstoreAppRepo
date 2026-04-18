@@ -1,5 +1,5 @@
-celery -A Bookstore worker --pool=solo  --loglevel=info
-celery -A Bookstore beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+python -m celery -A Bookstore worker --pool=solo --loglevel=info
+python -m celery -A Bookstore beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
 
 
 requirements

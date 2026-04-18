@@ -1,0 +1,640 @@
+{% load static %}
+{% load i18n %}
+{% load django_htmx %}
+{% load coustome_template_filter %}
+{% comment %} For custom select tag {% endcomment %}
+<script>
+  document.querySelectorAll("#address_type_custom_select").forEach(setupSelector);
+  search_field('country-search','search-results','#id_country_code', 'country-code-search-result');
+  search_field('admin-area-search','search-results-admin-area','#id_admin_area', 'admin-area-search-result');
+  search_field('locality-search','search-results-locality','#id_locality', 'locality-search-result');
+  
+  {% comment %} search_field('locality-search','search-results-locality','#id_locality', 'locality-search-result'); {% endcomment %}
+</script>
+<div class="container-modal" id="update-address-form-{{address_id}}">
+    <h1>{{h1_title_text}}</h1>
+    <div class="body-form">
+          <form class="singuo-form-when-valid" hx-swap="innerHTML" hx-target="#update-address-form-{{address_id}}" hx-post="{% url "Users:update-address" username=request.user.username address_id=address_id %}" action="{% url "Users:update-address" username=request.user.username address_id=address_id  %}">
+              {% csrf_token %}
+              <div class="input-sections">
+                <div class="section-title">
+                  <p>{% translate "Required Fields" %}</p>
+                </div>
+                <div class="section-body-input">
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.recipient_name.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.recipient_name.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                      <div class="input-up-frame">
+                          <div class="input-frame">
+                              {{ form.recipient_name}}
+                              <label for="id_recipient_name" id="recipient_name_id">{{ form.recipient_name.label }}</label>
+                          </div>
+                          <a class="server-request-btn" hx-get="{% url "Users:get-user-profile-name" %}" hx-trigger="click", hx-swap="textContent" hx-target="#id_recipient_name" hx-on::after-request="if(event.detail.successful){
+                          document.getElementById('id_recipient_name').value = event.detail.xhr.responseText;
+                          }">{{modal_add_address_modal_form_user_your_name}}</a>
+                      </div>
+                    
+                    <ul class="help_text_ul">
+                      {% if form.recipient_name.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.recipient_name.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.recipient_name.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.phone_number.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.phone_number.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                      {% if user.is_have_active_phone %}
+                      <div class="input-up-frame">
+                        <div class="input-frame">
+                          {{ form.phone_number}}
+                          <label for="id_phone_number" id="phone_number_id">{{ form.phone_number.label }}</label>
+                        </div>
+                        <a class="server-request-btn" hx-get="{% url "Users:get-user-phone-number" %}" hx-trigger="click", hx-swap="textContent" hx-target="#id_phone_number" hx-on::after-request="if(event.detail.successful){
+                        document.getElementById('id_phone_number').value = event.detail.xhr.responseText;
+                        }">{{modal_add_address_modal_form_user_your_phone_number}}</a>
+                      </div>
+                      {% else %}
+                      <div class="input-frame">
+                        {{form.phone_number}}
+                        <label for="id_phone_number" id="phone_number_id">{{ form.phone_number.label }}</label>
+                      </div>
+                      {% endif %}
+                    
+                    
+                    <ul class="help_text_ul">
+                      {% if form.phone_number.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.phone_number.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.phone_number.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                      {% if form.address_type.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.address_type.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <div class="custom-select" id="address_type_custom_select">
+                        {{form.address_type.label}}
+                        {{form.address_type}}
+                      </div>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.address_type.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.address_type.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.address_type.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.address_line1.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.address_line1.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                            {{ form.address_line1}}
+                            <label for="id_address_line1" id="address_line1_id">{{ form.address_line1.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.address_line1.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.address_line1.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.address_line1.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                      {% if form.country_code.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.country_code.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <label for="country-search">{{ form.country_code.label }}</label>
+                        <div class="custom-select">
+                            
+                            <input type="text" 
+                                id="country-search" 
+                                placeholder="Search country..." 
+                                autocomplete="off"
+                                class="select-search-input"
+                                name="country-code-search"
+                                hx-post="{% url "Users:get-admin-areas-for-country-code-selected" %}"
+                                hx-trigger="input changed delay:500ms"
+                                hx-target="#admin-area-search-result"
+                                hx-swap="innerHTML"
+                                hx-on::after-request = "search_field('admin-area-search','search-results-admin-area','#id_admin_area', 'admin-area-search-result');"
+                                >
+
+                            <div style="display:none;">
+                                {{ form.country_code }}
+                            </div>                         
+                            <ul class="selector-options" id="search-results" style="display: none;">
+                              <li class="search-loader">
+                                <div class="search-field-loader-container">
+                                  <div class="circular-loader"></div>
+                                </div>
+                                Searching...
+                              </li>
+                              <div id="country-code-search-result">
+                                {% for country in form.country_code.field.queryset %}
+                                    <li data-value="{{ country.pk }}">{{ country }}</li>
+                                {% endfor %}
+                              </div>
+                            </ul>
+                        </div>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.country_code.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.country_code.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.country_code.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                      {% if form.admin_area.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.admin_area.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <label for="admin-area-search">{{ form.admin_area.label }}</label>
+                        <div class="custom-select">
+                            <input type="text" 
+                                id="admin-area-search" 
+                                placeholder="Search country..." 
+                                autocomplete="off"
+                                class="select-search-input"
+                                name="admin-area-search"
+                                hx-post="{% url "Users:get-localites-for-selected-admin-area" %}"
+                                hx-trigger="focus, input changed delay:0.5s"
+                                hx-target="#locality-search-result"
+                                hx-swap="innerHTML"
+                                hx-on::after-request = "search_field('locality-search','search-results-locality','#id_locality', 'locality-search-result');"
+                                >
+
+                            <div style="display:none;">
+                                {{ form.admin_area }}
+                            </div>                         
+                            <ul class="selector-options" id="search-results-admin-area" style="display: none;">
+                              <li class="search-loader">
+                                <div class="search-field-loader-container">
+                                  <div class="circular-loader"></div>
+                                </div>
+                                Searching...
+                              </li>
+                              <div id="admin-area-search-result">
+                                {% for area in form.admin_area.field.queryset %}
+                                    <li data-value="{{ area.pk }}">{{ area }}</li>
+                                {% endfor %}
+                              </div>
+                            </ul>
+                        </div>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.admin_area.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.admin_area.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.admin_area.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                      {% if form.locality.errors %}
+                      <div class="message-from-data-base">
+                        <div class="error-message-for-checking animation-fade">
+                          <ul>
+                            {% for error in form.locality.errors %}
+                            <li>{{error}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                        <label for="locality-search">{{ form.locality.label }}</label>
+                        <div class="custom-select">
+                            <input type="text" 
+                                id="locality-search" 
+                                placeholder="Search country..." 
+                                autocomplete="off"
+                                class="select-search-input"
+                                name="locality-search"
+                                hx-post="{% url "Users:get-localites-for-selected-admin-area" %}"
+                                hx-trigger="focus, input changed delay:0.5s"
+                                hx-target="#locality-search-result"
+                                hx-swap="innerHTML"
+                                hx-on::after-request = "search_field('locality-search','search-results-locality','#id_locality', 'locality-search-result');"
+                                >
+
+                            <div style="display:none;">
+                                {{ form.locality }}
+                            </div>                         
+                            <ul class="selector-options" id="search-results-locality" style="display: none;">
+                              <li class="search-loader" id="admin-area-code-loader">
+                                <div class="search-field-loader-container">
+                                  <div class="circular-loader"></div>
+                                </div>
+                                Searching...
+                              </li>
+                              <div id="locality-search-result">
+                                {% for locality in form.locality.field.queryset %}
+                                    <li data-value="{{ locality.pk }}">{{ locality }}</li>
+                                {% endfor %}
+                              </div>
+                            </ul>
+                        </div>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.locality.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.locality.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} 
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.locality.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-gender correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-gender wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.postal_code.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.postal_code.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                            {{ form.postal_code}}
+                            <label for="id_postal_code" id="postal_code_id">{{ form.postal_code.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.postal_code.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.postal_code.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.postal_code.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.is_default.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.is_default.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                      <div class="radio-row">
+                        <p id="is_default_id">{{ form.is_default.label }} |</p>
+                        {% for radio in form.is_default %}
+                        <div>{{radio}}</div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.is_default.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.is_default.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.is_default.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="input-sections">
+                <div class="section-title">
+                  <p>{% translate "Optional Fields" %}</p>
+                </div>
+                <div class="section-body-input">
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.address_line2.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.address_line2.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame">
+                            {{ form.address_line2}}
+                            <label for="id_address_line2" id="address_line2_id">{{ form.address_line2.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.address_line2.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.address_line2.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.address_line2.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                  <div class="input-external-frame margin-bottom-1rem">
+                    <div id="htmx-result-message" class="message-from-data-base"></div>
+                    {% if form.metadata.errors %}
+                    <div class="message-from-data-base">
+                      <div class="error-message-for-checking animation-fade">
+                        <ul>
+                          {% for error in form.metadata.errors %}
+                          <li>{{error}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      </div>
+                      {% else %}
+                      <div class="message-from-data-base"></div>
+                      {% endif %}
+                    <div class="input-frame textarea-frame">
+                            {{ form.metadata}}
+                            <label for="id_metadata" id="metadata_id" class="label-of-signup-page">{{ form.metadata.label }}</label>
+                    </div>
+                    <ul class="help_text_ul">
+                      {% if form.metadata.help_text|striptags|split:"\\n"|length > 2 %}
+                        {% for help_text_line in form.metadata.help_text|striptags|split:"\\n"  %}
+                        <li>{{help_text_line}} <span class="correct-svg-for-username correct-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                        </span>
+                        <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                        </span></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>{{form.metadata.help_text|slice:"0:-2"}}
+                          <span class="correct-svg-for-username correct-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M42 20v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h21"/><path d="m16 20l10 8L41 7"/></g></svg>
+                          </span>
+                          <span class="wrong-svg-for-username wrong-input display-none animation-fade">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m4.3 14.3a.996.996 0 0 1-1.41 0L12 13.41L9.11 16.3a.996.996 0 1 1-1.41-1.41L10.59 12L7.7 9.11A.996.996 0 1 1 9.11 7.7L12 10.59l2.89-2.89a.996.996 0 1 1 1.41 1.41L13.41 12l2.89 2.89c.38.38.38 1.02 0 1.41"/></svg>
+                          </span></li>
+                        </li>
+                      {% endif %}
+                      
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" id="submit-trigger-update-address-{{address_id}}" class="display-none" onclick="submitClickBtn('update-address-form-{{address_id}}', 'add-address')"></button>
+          </form>
+    </div>
+</div>
+{% block add_js %}
+<script >
+
+    
+function submitFunc(id) {
+        document.getElementById(id).click();
+}
+
+function submitClickBtn(target_id,modal_id) {
+    console.log("submitClickBtn called");
+    console.log("target_id: " + target_id);
+    console.log("modal_id: " + modal_id);
+    controlHTMXSWAP(target_id, modal_id);
+}
+
+</script>
+
+{% endblock %}
+
+
+

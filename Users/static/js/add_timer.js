@@ -33,7 +33,6 @@ function startTimer(duration, display) {
         seconds;
     
     // we don't want to wait a full second before the timer starts
-    console.log("some modifications ");
     my_intervale = setInterval(timer, 1000, duration, start, diff, minutes, seconds, display);
     
         
@@ -41,7 +40,6 @@ function startTimer(duration, display) {
 
 
 window.onload = function () {
-    console.log("Here");
     var time_text = document.getElementById("time_otp").innerHTML;
     var regex_for_timer_format = /([0-9][0-9]:[0-9][0-9])/g;
     if(regex_for_timer_format.test(time_text)) {

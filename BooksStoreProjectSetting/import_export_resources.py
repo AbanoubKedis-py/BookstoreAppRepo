@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _, get_language_info
 from tablib import Dataset
 from .utils import get_translatable_field_with_language_code
 import pandas as pd
+import uuid
 
 
 def remove_column(dataset=None, column_name=None):
@@ -43,10 +44,13 @@ def remove_column(dataset=None, column_name=None):
 class AdminAreaResource(resources.ModelResource):
     country = Field(attribute="country", column_name="country", widget=ForeignKeyWidget(Country, 'country_numeric_code'))
     aa_type = Field(attribute="aa_type", column_name="admin_area_type", widget=ForeignKeyWidget(AdminAreaType, 'aat_id'))
+    aa_parent = Field(attribute="aa_parent", column_name="Part of", widget=ForeignKeyWidget(AdminArea, "aa_id"))
     add_helper_row = Field(attribute="add_helper_row")
     add_translations = Field(attribute="add_translations")
+    add_parent_name_or_id = Field(attribute="Add parent name or id")
     is_add_helper = True
     is_add_translation = True
+    is_add_parent_name_or_id = True
     is_modified = False
     
     
@@ -54,7 +58,7 @@ class AdminAreaResource(resources.ModelResource):
     class Meta:
         model = AdminArea
         import_id_fields = ["aa_id"]
-        fields = ("add_translations","add_helper_row","aa_id", "country", "aa_type", "aa_code", "aa_name", "aa_local_name", "aa_description")
+        fields = ("add_parent_name_or_id","add_translations","add_helper_row","aa_id", "country", "aa_type", "aa_code", "aa_name", "aa_local_name", "aa_description", "aa_parent", "aa_postal_code_list")
         skip_unchanged = True
         report_skipped = True
         
@@ -112,9 +116,21 @@ class AdminAreaResource(resources.ModelResource):
         try:
             self.add_translations = True
             kwargs["export_fields"].remove("add_translations")
+            
         except:
             self.is_add_translation = False
+
+        # Check before export if add_parent_name_or_id is checked or not
+        # so we can add the admin area parent name of parent id
+        try:
+            kwargs["export_fields"].remove("add_parent_name_or_id")
+            self.fields.pop("add_parent_name_or_id")
+            # change the aa_parent to display ony the name
+            self.fields['aa_parent'].widget.field = "aa_name"
+        except:
+            self.is_add_parent_name_or_id = False
         return super().before_export(queryset, **kwargs)
+    
     
 
     

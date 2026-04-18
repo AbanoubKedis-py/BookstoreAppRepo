@@ -41,7 +41,9 @@ class AdminAreaForm(forms.ModelForm):
             "aa_name": forms.TextInput(attrs={"onInput": "copyInputTextValueTo('id_aa_name','id_aa_name_en')"}),
             "aa_local_name": forms.TextInput(attrs={"onInput": "copyInputTextValueTo('id_aa_local_name','id_aa_local_name_en')"}),
             "aa_description": forms.Textarea(attrs={"class":"vLargeTextField","onInput": "copyInputTextValueTo('id_aa_description','id_aa_description_en')"}),
+            "aa_type": autocomplete.ModelSelect2(url="BSPS:admin-area-type-reduced-on-parent-selected", forward=["aa_parent"])
         }
+
     
 
 

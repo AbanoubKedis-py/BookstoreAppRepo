@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
   {% load static %}
   {% load i18n %}
 
@@ -4128,7 +4128,7 @@
             </div>
           </div>
           <div class="slider-frame">
-            <div class="frame-to-move" id="bestselling-slider">
+            <div class="frame-to-move">
               <div class="slider-item">
                 <div class="upper">
                   <div class="img">
@@ -4462,61 +4462,8 @@
               </div>
             </div>
           </div>
-          <div
-            class="bestselling-slider-btns bestselling-slider-btns-3 slider-btns-dots"
-            id="slider-row-btns"
-          >
-            <span
-              class="bestselling-slider-btn slider-btn-dots active-slider-btn-dots"
-              onclick="slider_btns_with_dots_3(0);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_3(1);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_3(2);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_3(3);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_3(4);"
-            ></span>
-          </div>
-
-          <div
-            class="bestselling-slider-btns bestselling-slider-btns-2 slider-btns-dots"
-            id="slider-row-btns"
-          >
-            <span
-              class="bestselling-slider-btn slider-btn-dots active-slider-btn-dots"
-              onclick="slider_btns_with_dots_2(0);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_2(1);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_2(2);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_2(3);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_2(4);"
-            ></span>
-            <span
-              class="bestselling-slider-btn slider-btn-dots"
-              onclick="slider_btns_with_dots_2(5);"
-            ></span>
-          </div>
+          <div class="slider-btns-dots">
+          </div>          
         </div>
       </div>
     </section>
@@ -6682,33 +6629,9 @@
               </div>
             </div>
           </div>
+          <div class="slider-btns-dots">
+          </div>
         </div>
-      </div>
-      <div
-        class="best-of-the-weak-slider-btns slider-btns-dots"
-        id="best-of-the-weak-slider-btns-id"
-      >
-        <span
-          class="best-of-the-weak-slider-btn slider-btn-dots active-slider-btn-dots"
-          onclick="best_of_week_slider_to_move_using_dots_btns(0);"
-        ></span>
-        <span
-          class="best-of-the-weak-slider-btn slider-btn-dots"
-          onclick="best_of_week_slider_to_move_using_dots_btns(1);"
-        ></span>
-        <span
-          class="best-of-the-weak-slider-btn slider-btn-dots"
-          onclick="best_of_week_slider_to_move_using_dots_btns(2);"
-        ></span>
-        <span
-          class="best-of-the-weak-slider-btn slider-btn-dots"
-          onclick="best_of_week_slider_to_move_using_dots_btns(3);"
-        ></span>
-        <span
-          class="best-of-the-weak-slider-btn slider-btn-dots"
-          onclick="best_of_week_slider_to_move_using_dots_btns(4);"
-          id="best-of-the-weak-slider-btn-last"
-        ></span>
       </div>
     </section>
     <section class="new-releases" id="new-releases-section">
@@ -8703,32 +8626,7 @@
             </div>
           </div>
         </div>
-      </div>
-      <div
-        class="biographies-books-slider-btns slider-btns-dots"
-        id="biographies-books-slider-btns-id"
-      >
-        <span
-          class="biographies-books-slider-btn slider-btn-dots active-slider-btn-dots"
-          onclick="biographies_books_slider_to_move_using_dots_btns(0);"
-        ></span>
-        <span
-          class="biographies-books-slider-btn slider-btn-dots"
-          onclick="biographies_books_slider_to_move_using_dots_btns(1);"
-        ></span>
-        <span
-          class="biographies-books-slider-btn slider-btn-dots"
-          onclick="biographies_books_slider_to_move_using_dots_btns(2);"
-        ></span>
-        <span
-          class="biographies-books-slider-btn slider-btn-dots"
-          onclick="biographies_books_slider_to_move_using_dots_btns(3);"
-        ></span>
-        <span
-          class="biographies-books-slider-btn slider-btn-dots"
-          onclick="biographies_books_slider_to_move_using_dots_btns(4);"
-          id="biographies-books-slider-btn-last"
-        ></span>
+        <div class="slider-btns-dots"></div>
       </div>
     </section>
     <section class="favorite-authors" id="favorite-authors-section">
@@ -9152,12 +9050,8 @@
     {% block js_files %}
     <script src="{% static '/js/head-promotions-slider.js' %}"></script>
     <script src="{% static '/js/message-in-app.js' %}"></script>
-    <script src="{% static '/js/bestselling-slider.js' %}"></script>
-    <script src="{% static '/js/best-of-week-slider.js' %}"></script>
-    <script src="{% static '/js/featured-books-slider.js' %}"></script>
     <script src="{% static '/js/new-releases-slider.js' %}"></script>
-    <script src="{% static '/js/biographies-books-slider.js' %}"></script>
-    <script src="{% static '/js/favorite-authors-slider.js' %}"></script>
+    <script src="{% static '/js/slider-obj.js'%}"></script>
     <script src="{% static '/js/main.js' %}"></script>
     {% endblock  %}
     {% block add_extra_js %}{% endblock  %}
