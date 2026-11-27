@@ -1,5 +1,5 @@
 from dal import autocomplete
-from BooksStoreProjectSetting.models import Country, Governorate, Cites, AdminArea
+from BooksStoreProjectSetting.models import Country, AdminArea
 
 class CountryAutocomplete(autocomplete.Select2QuerySetView):
     def get_queryset(self):

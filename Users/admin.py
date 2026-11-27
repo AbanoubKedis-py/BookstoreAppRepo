@@ -1,41 +1,8 @@
 from django.contrib import admin
-from .models import ExtendedUser, UserAddress, UserDeletedData, OTPVerifications, Address
-from .forms import UserAddressAdminForm, AddressAdminForm, UserAuthenticationForm
-
-
-
-class UserAddressInline(admin.StackedInline):
-    model = UserAddress
-    form = UserAddressAdminForm
-    fk_name = "user"
-    extra = 0
-    fieldsets = [("Selected Fields",
-                  {'description': "Please select",
-                   'fields': ["user","country", "governorate", "city",],
-                   }
-                  ),
-                 (
-                    "Inserted Fields", {
-                        'description': "Please insert all data",
-                        'fields': ["full_name","phone_number","building_number","floor_number","apartment_number","street_name","postal_code","neighborhood",],
-                    }
-                     
-                     ),
-                 (
-                     "Additional Instruction", {
-                         'description': "Additional instruction to find your address",
-                         'fields': ["additional_instruction",],
-                         'classes': ["collapse",]
-                     }
-                     ),
-                 ]
-    verbose_name_plural = "Address"
-        
-class UserAddressesModelAdmin(admin.ModelAdmin):
-    form = UserAddressAdminForm
+from .models import ExtendedUser, Address, UserDeletedData, OTPVerifications, Address
+from .forms import AddressAdminForm, UserAuthenticationForm
     
 class UserModelAdmin(admin.ModelAdmin):
-    inlines = [UserAddressInline,]
     list_display = ['username', 'number_of_addressed']
     
 class ModelDeactivateDeletePermission(admin.ModelAdmin):
@@ -61,7 +28,6 @@ class AddressAdmin(admin.ModelAdmin):
 
 # Register your models here.
 admin.site.register(ExtendedUser, UserModelAdmin)
-admin.site.register(UserAddress, UserAddressesModelAdmin)
 admin.site.register(UserDeletedData, ModelDeactivateDeletePermission)
 admin.site.register(OTPVerifications, OTPVerificationsModelAdmin)
 admin.site.register(Address, AddressAdmin)

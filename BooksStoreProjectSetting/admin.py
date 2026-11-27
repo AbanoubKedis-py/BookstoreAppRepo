@@ -16,7 +16,7 @@ from django.http import HttpResponseRedirect
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import get_language
-from .models import Country,Governorate,Cites, Policy, DefaultTextInWebpage, WebSiteImages, WebsitePagesName, SupportedLanguages, AdminAreaType, AdminArea
+from .models import Country, AdminAreaType, AdminArea, Policy, DefaultTextInWebpage, WebSiteImages, WebsitePagesName, SupportedLanguages
 from .language_json_method import create_get_update_delete_language_from_json_file
 from .admin_supplement import return_translations_fields_to_fieldsets
 from .forms import DefaultTextInWebpageForm, WebSiteImagesFrom, AdminAreaTypeForm, AdminAreaForm
@@ -82,7 +82,7 @@ class BooksStoreProjectSettingAddressesAdminArea(AdminSite):
         # ]
         # ***
         new_list = []
-        addresses_models_ref = ["Country", "Governorate", "Cites", "AdminAreaType"]
+        addresses_models_ref = ["Country","AdminArea", "AdminAreaType"]
         website_text_models_ref = ["DefaultTextInWebpage"]
         for app in app_list:
             if app["app_label"] == "BooksStoreProjectSetting":
@@ -464,17 +464,16 @@ class SupportedLanguageAdmin(ModelAdmin):
     
 
 
-admin.site.register([Governorate, Cites], ModelAdminDeletePermissionNo)
-admin.site.register(AdminAreaType, AdminAreaTypeModelAdmin)
-admin.site.register(AdminArea, AdminAreaModelAdmin)
-bookstore_project_setting_addresses_admin_area.register(AdminAreaType, AdminAreaTypeModelAdmin)
-bookstore_project_setting_addresses_admin_area.register(AdminArea, AdminAreaModelAdmin)
-bookstore_project_setting_addresses_admin_area.register([Governorate, Cites], ModelAdminDeletePermissionNo)
-admin.site.register(Policy)
-bookstore_project_setting_addresses_admin_area.register(DefaultTextInWebpage, DefaultTextInWebpageAdmin)
-admin.site.register(SupportedLanguages, SupportedLanguageAdmin)
-admin.site.register(Country, CountryAdmin)
 bookstore_project_setting_addresses_admin_area.register(Country, CountryAdmin)
+bookstore_project_setting_addresses_admin_area.register(AdminArea, AdminAreaModelAdmin)
+bookstore_project_setting_addresses_admin_area.register(AdminAreaType, AdminAreaTypeModelAdmin)
+
+# admin.site.register(Country, CountryAdmin)
+# admin.site.register(AdminArea, AdminAreaModelAdmin)
+# admin.site.register(AdminAreaType, AdminAreaTypeModelAdmin)
+
+admin.site.register(Policy)
+admin.site.register(SupportedLanguages, SupportedLanguageAdmin)
 admin.site.register(WebsitePagesName, WebsitePagesNameAdmin)
 admin.site.register(WebSiteImages, WebsiteImageAdmin)
 admin.site.register(DefaultTextInWebpage, DefaultTextInWebpageAdmin)

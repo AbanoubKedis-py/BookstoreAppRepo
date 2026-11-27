@@ -602,5 +602,10 @@ CELERY_BEAT_SCHEDULER = 'django_celery_beat.scheduler:DatabaseScheduler'
 # EASY_AUDIT_CELERY_BACKEND = 'django-db'
 # EASY_AUDIT_CELERY_RESULT_BACKEND = 'django-db'
 
+# ############################################
+#           Payments App Attributes          #
+# ############################################
+ACCOUNT_WALLET_UPLOAD_DOCUMENT_TYPE = '.pdf'
+ACCOUNT_WALLET_UPLOAD_DOCUMENT_SIZE = 5
 
 

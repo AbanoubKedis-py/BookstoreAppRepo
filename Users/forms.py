@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.base_user import AbstractBaseUser
-from .models import UserAddress, ExtendedUser, create_user_data_dictionary_cache, Address
+from .models import ExtendedUser, create_user_data_dictionary_cache, Address
 from dal import autocomplete
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import get_user_model
@@ -18,15 +18,15 @@ import re
 from BooksStoreProjectSetting.language_country_system import get_supported_languages_for_country
 from BooksStoreProjectSetting.models import Country, AdminArea
 
-class UserAddressAdminForm(forms.ModelForm):
-    class Meta:
-        model = Address
-        fields = ('__all__')
-        widgets = {
-            'country': autocomplete.ModelSelect2(url='Users:country-autocomplete-form'),
-            'governorate': autocomplete.ModelSelect2(url='Users:governorate-country-autocomplete-form', forward=['country']),
-            'city': autocomplete.ModelSelect2(url='Users:cites-governorate-autocomplete-form', forward=['governorate']),
-        }
+# class UserAddressAdminForm(forms.ModelForm):
+#     class Meta:
+#         model = Address
+#         fields = ('__all__')
+#         widgets = {
+#             'country': autocomplete.ModelSelect2(url='Users:country-autocomplete-form'),
+#             'governorate': autocomplete.ModelSelect2(url='Users:governorate-country-autocomplete-form', forward=['country']),
+#             'city': autocomplete.ModelSelect2(url='Users:cites-governorate-autocomplete-form', forward=['governorate']),
+#         }
 
 
 class NewUserCreationForm(UserCreationForm):

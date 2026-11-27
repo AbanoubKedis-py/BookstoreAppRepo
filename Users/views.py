@@ -27,7 +27,7 @@ from django.core.exceptions import ValidationError
 from django.core.cache import cache
 from django.db.models import F
 from django.urls import reverse, reverse_lazy
-from .models import ExtendedUser, UserAddress, Address
+from .models import ExtendedUser, Address
 from django.http import HttpRequest, HttpResponse, Http404
 from django.contrib import messages
 from .forms import NewUserCreationForm, UserAuthenticationForm, ChangeForgottenPasswordForm, UserChangePasswordForm, ChangeAccountHolderNameForm, ChangeUsernameForm, ChangeEmailForm,ChangePhoneNumberForm, AddressForm
@@ -406,7 +406,8 @@ class UserUpdateAddress(UpdateView, BookstoreHome):
         context_data["address_id"] = self.kwargs["address_id"]
         return context_data
 
-
+class UserAccountWallet(DetailView, BookstoreHome):
+    pass
     
 # HTMX views
 class MakeAddressAsDefault(BookstoreHome, UpdateView):

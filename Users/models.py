@@ -14,7 +14,7 @@ from django.core.cache import cache
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.timezone import timedelta
-from BooksStoreProjectSetting.models import Country, Governorate, Cites, SupportedLanguages, AdminArea
+from BooksStoreProjectSetting.models import Country, SupportedLanguages, AdminArea
 from django.dispatch import receiver
 from django.db.models.signals import post_save, pre_delete, pre_save
 from django.conf import settings
@@ -579,11 +579,6 @@ class ExtendedUser(AbstractUser):
         cache.delete(str(user_id))
         cache.set(str(user_id), user_data, None)
 
-
-
-
-
-        
 class UserDeletedData(models.Model):
     user_deleted_data_id = models.UUIDField(primary_key=True, null=False, default=uuid.uuid4, editable=False)
     user_id = models.UUIDField(blank=False, null=False, verbose_name="User_id", unique=True)
@@ -597,46 +592,6 @@ class UserDeletedData(models.Model):
     def __str__(self):
         return f"{self.user_id} | {self.user_deleted_addresses[f'{self.user_id}'][0]['username']}"
         
-        
-class UserAddress(models.Model):
-    address_id = models.UUIDField(primary_key=True, null=False, editable=False, default=uuid.uuid4)
-    user = models.ForeignKey(ExtendedUser, on_delete=models.CASCADE, blank=False, null=True, verbose_name="Select User", help_text="Select the user", related_name="address_user")
-    full_name = models.CharField(max_length=30, blank=False, null=False, verbose_name="Full name", help_text="Enter your full name for the owner of the address")
-    phone_number = PhoneNumberField(blank=True, null=True, verbose_name=_("Backup phone"), help_text=_("Enter your backup phone number"))
-    building_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Building number", help_text="Enter your building number")
-    floor_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Floor number", help_text="Enter your floor number")
-    apartment_number = models.CharField(max_length=30, blank=False, null=False, verbose_name="Apartment number", help_text="Enter your apartment number")
-    street_name = models.CharField(max_length=200, blank=False, null=False, verbose_name="Street name", help_text="Enter your street number")
-    postal_code = models.CharField(max_length=30, blank=False, null=False, verbose_name="Postal code", help_text="Enter your postal code")
-    neighborhood = models.CharField(max_length=200, blank=False, null=False, verbose_name="Neighborhood/Zone name", help_text="Enter your neighborhood/zone name")
-    city = models.ForeignKey(Cites, blank=False, null=False, verbose_name="Select city", help_text="Select your city", on_delete=models.PROTECT)
-    country = models.ForeignKey(Country, on_delete=models.PROTECT, verbose_name="Select country", related_name="address_country", blank=False, null=False)
-    governorate = models.ForeignKey(Governorate, on_delete=models.PROTECT, verbose_name="Select governorate", related_name="address_country_governorate", blank=False, null=False)
-    additional_instruction = models.TextField(max_length=10000, blank=True, null=True, verbose_name="Additional instruction", help_text="Add additional instruction")
-    is_default = models.BooleanField(blank=False, null=False, default=False, verbose_name=_("Default address"), help_text=_("Do you want to make this address as default?"))
-    
-    class Meta:
-        verbose_name_plural = "User Addresses"
-        verbose_name = "Address"
-        
-        
-    def __str__(self):
-        return f"{self.user.username}| {self.full_name}, {self.street_name}, {self.governorate}, {self.country}"
-    
-    # give the option to stop the dispatch signals
-    def save(self, dispatch_signal=True, **kwargs):
-        self.save_base(raw=not dispatch_signal, **kwargs)
-    
-
-    
-        
-        
-    
-    # def save(self, *args, **kwargs):
-    #     num_of_addresses = self.user.number_of_addressed
-    #     ExtendedUser.objects.filter(self.user.)
-    #     super(UserAddress, self).save(*args, **kwargs)
-    
 class Address(models.Model):
     objects = AddressManager()
     address_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
@@ -661,7 +616,6 @@ class Address(models.Model):
             if type[0] == self.address_type:
                 return type[1]
         return "None"
-
 
 class OTPVerifications(models.Model):
     # the otp secret key will be the primary key of this table as it's unique
@@ -698,11 +652,7 @@ class OTPVerifications(models.Model):
      
      def __str__(self):
          return _("OTP number: (%(otp)s), for user (%(user)s)") % {"otp": self.otp, "user":self.otp_user.username}
-   
-  
 
-    
-    
 
 
 # DB Signals

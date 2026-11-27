@@ -117,8 +117,7 @@ class AdminAreaType(models.Model):
             return  self.i18n[f"aat_name_{get_language()}"]
         except:
             return  self.aat_name
-        
-       
+          
 class AdminArea(models.Model):
     """
     aa ==> AdminArea
@@ -182,6 +181,7 @@ class AdminArea(models.Model):
     def return_model_cache_key():
         return "aa_objects_dict"    
 
+
 # To handel the supported languages 
 class SupportedLanguages(models.Model):
     language_code = models.SlugField(primary_key=True ,max_length=100, editable=False) # this is the primary key for this table, which is the name  of the language, but slug (hallo world->slug-> hallo-world)
@@ -222,99 +222,8 @@ class SupportedLanguages(models.Model):
         except:
             pass
         return super(SupportedLanguages, self).save(args, kwargs)
-        
-        
-        
 
-class Governorate(models.Model):
-    governorate_id = models.UUIDField(default=uuid.uuid1, primary_key=True, editable=False)
-    country = models.ForeignKey(Country, null=False, blank=False, verbose_name=_("Country"), help_text=_("Select the country"), on_delete=models.PROTECT, related_name="country_governorate")
-    governorate_abbreviation = models.CharField(max_length=50, unique=True, blank=False, null=False, verbose_name=_("Enter the governorate abbreviation"), help_text=_("Enter the governorate abbreviation"))
-    governorate_name = models.CharField(max_length=255, null=False, blank=False, verbose_name=_("Governorate name"), help_text=_("Enter the governorate name"))
-    governorate_phone_code = models.CharField(max_length=10, null=False, blank=False , verbose_name=_("Governorate phone code"), help_text=_("Enter the governorate phone code"))
-    governorate_location_link = models.URLField(max_length=3000, null=False, blank=False, verbose_name=_("Governorate location"), help_text=_("Enter the governorate location link"))
-    
-    class Meta:
-        verbose_name = _("Governorates") # For add button in the admin panel
-        verbose_name_plural = _("Governorates") # For the model name on left side admin panel
-        
-        
-    def __str__(self):
-        return _("Governorate:") + _(self.governorate_name)
-    
-    def clean(self, *args, **kwargs):
-        if len(self.governorate_name) < 3:
-            raise ValidationError({
-                "governorate_name":_("The governorate name must be greater than 3 letters")
-            })
-        if len(self.governorate_abbreviation) < 2: 
-            raise ValidationError({
-                "governorate_abbreviation":_("The governorate abbreviation must be greater than 2 letters")
-            })
-        super(Governorate, self).clean(*args, **kwargs)
-        
-    def save(self, *args, **kwargs):
-        # if its created
-        if self.governorate_abbreviation.split("-").__len__() > 1:
-            # here is updated
-            if self.governorate_abbreviation.split("-")[0].upper() != self.country.country_abbreviation.upper():
-                take_old_country_abbreviation = self.governorate_abbreviation.split("-")[0].upper()
-                self.governorate_abbreviation = self.governorate_abbreviation.replace(f"{take_old_country_abbreviation}",f"{self.country.country_abbreviation}")
-                del take_old_country_abbreviation
-        else:
-            self.governorate_abbreviation = (self.country.country_abbreviation + "-" + self.governorate_abbreviation).upper()
-            
-        self.governorate_abbreviation = self.governorate_abbreviation.upper()
-        self.governorate_name = self.governorate_name.capitalize()
-        super(Governorate, self).save(*args, **kwargs)
-        
-        
-        
-class Cites(models.Model):
-    city_id = models.UUIDField(default=uuid.uuid1, primary_key=True, editable=False)
-    governorate = models.ForeignKey(Governorate, null=False, blank=False, verbose_name=_("Governorate"), help_text=_("Select the Governorate"), on_delete=models.PROTECT, related_name="city_governorate")
-    city_abbreviation = models.CharField(max_length=50, unique=True, blank=False, null=False, verbose_name=_("Enter the city abbreviation"), help_text=_("Enter the city abbreviation"))
-    city_name = models.CharField(max_length=255, null=False, blank=False, verbose_name=_("City name"), help_text=_("Enter the city name"))
-    city_location_link = models.URLField(max_length=3000, null=False, blank=False, verbose_name=_("City location"), help_text=_("Enter the city location link"))
-    postal_code = models.CharField(max_length=50, blank=False, null=False, verbose_name=_("City postal code"), help_text=_("please entre the city postal code"), unique=True)
-    
-    class Meta:
-        verbose_name = _("Cites") # For add button in the admin panel
-        verbose_name_plural = _("Cites") # For the model name on left side admin panel
-        
-        
-    def __str__(self):
-        return _("City:") + _(self.city_name)
-    
-    def clean(self, *args, **kwargs):
-        if len(self.city_name) < 3:
-            raise ValidationError({
-                "city_name":_("The city name must be greater than 3 letters")
-            })
-        if len(self.city_abbreviation) < 2: 
-            raise ValidationError({
-                "city_abbreviation":_("The city abbreviation must be greater than 2 letters")
-            })
-        super(Cites, self).clean(*args, **kwargs)
-        
-    def save(self, *args, **kwargs):
-        if self.city_abbreviation.split("-").__len__() > 1:
-            if self.city_abbreviation.split("-")[0] != self.governorate.country.country_abbreviation or self.city_abbreviation.split("-")[1] != self.governorate.governorate_abbreviation.split("-")[1]:
-                # if only the country_abbreviation  is being changed
-                if self.city_abbreviation.split("-")[0] != self.governorate.country.country_abbreviation:
-                    take_old_country_abbreviation = self.city_abbreviation.split("-")[0]
-                    self.city_abbreviation = self.city_abbreviation.replace(f"{take_old_country_abbreviation}",f"{self.governorate.country.country_abbreviation}")
-                    del take_old_country_abbreviation
-                # if only the governorate_abbreviation  is being changed
-                if self.city_abbreviation.split("-")[1] != self.governorate.governorate_abbreviation.split("-")[1]:
-                    take_old_governorate_abbreviation = self.city_abbreviation.split("-")[1]
-                    self.city_abbreviation = self.city_abbreviation.replace(f"{take_old_governorate_abbreviation}",f"{self.governorate.governorate_abbreviation}")
-                    del take_old_governorate_abbreviation
-        else:
-            self.city_abbreviation = (self.governorate.governorate_abbreviation + "-" + self.city_abbreviation).upper()
-        self.city_name = self.city_name.capitalize()
-        super(Cites, self).save(*args, **kwargs)
-   
+
 # Handel the user benefits   
 class UserBenefits(models.Model):
     # ub = User Benefits
@@ -336,7 +245,7 @@ class TypeOfUsers(models.Model):
     def __str__(self):
         return _("Type of user:") + _(self.tou_name)
     
-
+    
 # Handle the text and images displayed on website inside the webpages  
 class WebsitePagesName(models.Model):
     # WPN, Website Pages Name
@@ -445,27 +354,6 @@ class Policy(models.Model):
         
 # DB signals
 # Pre save signals
-# Pre save signal for country, to change the abbreviation in its child table
-@receiver(pre_save, sender=Country)
-def update_governorate_cites_abbreviation_on_save(sender, instance,**kwargs):
-    # if the you want to update the country table
-    if not instance._state.adding:
-        # retrieve the instance, going to be saved, form the model using instance pk
-        get_on_saving_instance = Country.objects.get(pk=instance.pk)
-        # check if the instance is updated
-        if get_on_saving_instance.country_abbreviation != instance.country_abbreviation:
-            # Gets all the governorate related with the country instance
-            get_all_governorate_related_with_country = Governorate.objects.filter(country = instance)
-            # loop to update all governorate_abbreviation related with this country instance
-            for governorate in get_all_governorate_related_with_country:
-                updated_governorate_abbreviation = governorate.governorate_abbreviation.replace(f"{get_on_saving_instance.country_abbreviation}",f"{instance.country_abbreviation}")
-                get_all_governorate_related_with_country.filter(pk=governorate.pk).update(governorate_abbreviation=updated_governorate_abbreviation)
-                del updated_governorate_abbreviation
-                
-            del get_all_governorate_related_with_country, get_on_saving_instance
-        else:
-            del get_on_saving_instance
-
 # update the cache when the before SupportedLanguages changes
 @receiver(pre_save, sender=SupportedLanguages)
 def update_the_cache_when_the_supported_languages_added_updated(sender, instance,**kwargs):
@@ -582,11 +470,6 @@ def update_languages(sender, instance, **kwargs):
 # Post ave signals          
 @receiver(post_save, sender=Country)
 def update_governorate_abbreviation_after_saving_country(sender, instance,created,**kwargs):
-    # get all governorate related with the updated country instance
-    get_all_governorate_related_with_country = Governorate.objects.filter(country = instance)
-    # loop to update all governorate_abbreviation related with this country instance
-    for governorate in get_all_governorate_related_with_country:
-        governorate.save()
     if created:
         get_language = SupportedLanguages.objects.get(pk="english")
         get_language.country.add(instance)
@@ -598,17 +481,6 @@ def update_governorate_abbreviation_after_saving_country(sender, instance,create
             cache.set("supported_countries", get_cache_counties, timeout=None)
         
     # update the translation system (django.po files)
-
-    
-        
-        
-@receiver(post_save, sender=Governorate)
-def update_cites_abbreviation_after_governorate_being_updated(sender, instance,**kwargs):
-    # get all cites related with the updated governorate instance
-    get_all_cites_related_with_governorate = Cites.objects.filter(governorate = instance)
-    # loop to update all cites_abbreviation related with this governorate instance
-    for city in get_all_cites_related_with_governorate:
-        city.save()
         
         
 @receiver(post_save, sender=DefaultTextInWebpage)

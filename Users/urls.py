@@ -44,16 +44,6 @@ urlpatterns = [
     path("logout/<str:username>/", Logout.as_view(), name="logout"),
     # path("email_verification_otp_page/",verify_user_email_with_otp, name="email-verification-otp"),
     # Auto complete fields fro user address
-    re_path('country-autocomplete/$',
-        CountryAutocomplete.as_view(),
-        name='country-autocomplete-form',),
-    re_path('governorate-country-autocomplete/$',
-        GovernorateDependentCountry.as_view(),
-        name='governorate-country-autocomplete-form',),
-    re_path('cites-governorate-autocomplete/$',
-        CityDependentGovernorate.as_view(),
-        name='cites-governorate-autocomplete-form',),
-
     re_path('country_autocomplete/$', CountryAutocomplete.as_view(), name="country-autocomplete"),
     re_path('admin_area_country_autocomplete/$', AdminAreaCountry.as_view(), name="admin-area-country-autocomplete"),
     re_path('admin_area_locality_autocomplete/$', AdminAreaLocality.as_view(), name="admin-area-locality-autocomplete"),
